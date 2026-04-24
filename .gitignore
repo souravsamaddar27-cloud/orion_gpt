@@ -46,7 +46,7 @@ data/faiss_meta.json
 # --- Business data: not committed. Teammates receive it out-of-band. ---
 # The sample schema at plan/entity_template.json is a safe stand-in for the pipeline.
 data/orion_data.json
-data/raw 
+data/raw/
 
 # --- HuggingFace / torch caches (rarely inside repo, but guard anyway) ---
 .cache/
