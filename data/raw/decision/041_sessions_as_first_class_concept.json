@@ -1,0 +1,50 @@
+{
+  "entity_id": "orion:decision:sessions_as_first_class_concept",
+  "entity_type": "decision",
+  "name": "Sessions as First-Class Concept",
+  "aliases": [
+    "Explicit Session Management"
+  ],
+  "description": "This decision establishes sessions as explicit, first-class entities within the Orion platform, serving as the primary unit for tracking and managing user and system interactions. This approach supports traceability, safety-critical workflows, and audit requirements, but introduces additional modeling and state management overhead. Implicit or stateless session handling is not permitted, as it creates ambiguity and traceability gaps.",
+  "owner": "orion:product:orion",
+  "decision_statement": "Make sessions a first-class concept in the platform.",
+  "rationale": [
+    "Enables traceability of interactions",
+    "Supports safety-critical workflows",
+    "Simplifies audit and compliance",
+    "Provides a natural unit of reasoning",
+    "Improves failure recovery logic"
+  ],
+  "tradeoffs_accepted": [
+    "Increased upfront modeling effort",
+    "Additional state management overhead",
+    "More constraints on application design"
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Implicit or inferred sessions",
+      "rejection_reason": "Rejected due to ambiguity"
+    },
+    {
+      "option": "Stateless interaction models",
+      "rejection_reason": "Rejected due to traceability gaps"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:decision:cloud_first_not_cloud_only_architecture",
+      "context": "Session management depends on the hybrid cloud-edge architecture for distributed tracking."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:decision:safety_first_failure_handling",
+      "context": "Explicit sessions enable safety-first failure handling by providing clear state boundaries."
+    }
+  ],
+  "source_document": "chunk 11, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

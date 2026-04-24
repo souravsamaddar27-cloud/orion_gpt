@@ -1,0 +1,112 @@
+{
+  "entity_id": "orion:product:carelink_network_remote_monitoring_services",
+  "entity_type": "product",
+  "name": "CareLink Network Remote Monitoring Services",
+  "aliases": [
+    "CareLink Network",
+    "Remote Monitoring Services"
+  ],
+  "description": "CareLink Network Remote Monitoring Services is a cloud-native platform service for secure, policy-driven remote monitoring of medical devices and patient data. It enforces strict governance, identity anchoring, and audit-centric controls to ensure long-term compliance and privacy. The platform does not provide real-time guarantees or automate clinical decisions, and is intentionally limited to prevent broad, ungoverned access and implicit data reuse. Boundaries are enforced to maintain safety and compliance.",
+  "product_type": "platform_service",
+  "orion_tier": "tier_1",
+  "deployment_model": "cloud",
+  "status": "active",
+  "purpose": "CareLink Network Remote Monitoring Services addresses the challenge of securely managing patient and device data over long time horizons. It solves the problem of maintaining compliance, privacy, and governance in remote monitoring scenarios where real-time actions are not required, and where strict boundaries are necessary to prevent misuse or unauthorized access.",
+  "relationships": [
+    {
+      "type": "owns",
+      "target_id": "orion:data_concept:device_generated_data",
+      "context": "CareLink Network Remote Monitoring Services ingests and governs device-generated data for remote review."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:no_in_clinic_edge_execution",
+      "context": "CareLink Network Remote Monitoring Services enforces the constraint of no in-clinic edge execution."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:problem:remote_longitudinal_device_oversight",
+      "context": "CareLink Network Remote Monitoring Services solves the challenge of remote longitudinal device oversight."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "CareLink Network Remote Monitoring Services is complementary to SmartSync Astra and does not overlap in functionality."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:carelink_network_explicit_non_goals",
+      "context": "CareLink Network Explicit Non-Goals defines boundaries for the product, preventing overlap with in-clinic and real-time systems."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:problem:remote_longitudinal_device_data_management",
+      "context": "The product addresses the challenge of remote, longitudinal device data management for continuity of care."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:problem:reliable_remote_ingestion_of_device_generated_data",
+      "context": "CareLink Network Remote Monitoring Services owns the problem of reliable remote ingestion of device-generated data, which it is designed to solve."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:generic_data_platforms_non_goal",
+      "context": "CareLink Network Remote Monitoring Services is constrained by the explicit non-goal of using generic data platforms for remote device data ingestion."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "CareLink Network Remote Monitoring Services operates outside clinics, contrasting with SmartSync Astra's in-clinic focus."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:carelink_network_explicit_architectural_anti_patterns",
+      "context": "CareLink Network owns the constraint that defines architectural anti-patterns to avoid."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:data_concept:remote_monitoring_data_lifecycle_state",
+      "context": "CareLink Network owns the data concept modeling lifecycle states for remote monitoring."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:decision:cloud_first_non_real_time_architecture_decision",
+      "context": "CareLink Network owns the architectural decision for cloud-first, non-real-time design."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:carelink_network_data_flow_principles",
+      "context": "CareLink Network enforces foundational principles governing data flows."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:workflow:remote_device_data_generation_flow",
+      "context": "CareLink Network manages the workflow for device data generation."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:data_concept:remote_device_data_lifecycle_state",
+      "context": "CareLink Network defines explicit lifecycle states for device data."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:ink_network_owns",
+      "context": "CareLink Network Remote Monitoring Services contains the Ink Network Owns component for enforcing governance and access controls."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:carelink_network_explicit_non_capabilities",
+      "context": "CareLink Network Remote Monitoring Services is limited by explicit non-capabilities to maintain compliance and safety."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:carelink_network_anti_patterns_prevented",
+      "context": "CareLink Network Remote Monitoring Services is restricted by anti-pattern prevention constraints to protect privacy and governance."
+    }
+  ],
+  "source_document": "chunk 0, chunk 13, chunk 2, chunk 3, chunk_14_pages_0_0, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

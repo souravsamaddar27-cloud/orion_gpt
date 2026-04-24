@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:prevents_overclaiming_and_speculative_answers",
+  "entity_type": "constraint",
+  "name": "Prevents Overclaiming And Speculative Answers",
+  "aliases": [],
+  "description": "This constraint ensures that Orion GPT avoids unsafe reasoning, speculative answers, and over-claiming capabilities. These boundaries are as important as positive capabilities, defining where Orion GPT stops and what it refuses or cannot safely do. This prevents hallucinations and clarifies the limits of automated reasoning.",
+  "owner": "orion:product:orion_gpt",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT provide speculative answers",
+    "does NOT over-claim capabilities",
+    "does NOT perform unsafe reasoning"
+  ],
+  "why_it_exists": "This constraint is necessary to prevent hallucinations and ensure safe, reliable responses from Orion GPT. It clarifies responsibility and limits the scope of automated reasoning.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion_gpt",
+      "context": "This constraint restricts Orion GPT from providing speculative or unsafe responses."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:does_not_eliminate_organizational_responsibility",
+      "context": "Both constraints define boundaries, but this one focuses on technical reasoning while the other addresses organizational roles."
+    }
+  ],
+  "source_document": "chunk_26_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

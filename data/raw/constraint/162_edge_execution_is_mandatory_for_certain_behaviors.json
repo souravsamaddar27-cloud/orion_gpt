@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:constraint:edge_execution_is_mandatory_for_certain_behaviors",
+  "entity_type": "constraint",
+  "name": "Edge Execution Mandatory For Safety-Critical Behaviors",
+  "aliases": [
+    "Edge Execution Is Mandatory For Certain Behaviors"
+  ],
+  "description": "This constraint enforces that specific safety-critical behaviors within the CareLink SmartSync Azure Astra Application must execute at the edge, not in the cloud. It prevents critical clinical functions from relying on cloud services, ensuring safety and responsiveness even without connectivity. The boundary guarantees local control for safety-critical operations, prohibiting optional edge execution for mandatory behaviors.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow safety-critical behaviors to execute only in the cloud",
+    "does NOT permit edge execution to be optional for mandatory behaviors"
+  ],
+  "why_it_exists": "Edge execution is necessary for certain clinical behaviors to ensure safety, responsiveness, and independence from cloud connectivity. This constraint exists to maintain local control over critical operations.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:cloud_services_must_never_be_on_the_critical_path_for_safety",
+      "context": "Edge execution constraint reinforces the prohibition of cloud services on the critical path for safety."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:failures_must_resolve_into_safe_explainable_states",
+      "context": "Mandatory edge execution supports predictable and safe failure resolution."
+    }
+  ],
+  "source_document": "chunk 11, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

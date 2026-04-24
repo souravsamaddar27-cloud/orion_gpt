@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:enforced_sessions_constraint",
+  "entity_type": "constraint",
+  "name": "Enforced Sessions Constraint",
+  "aliases": [],
+  "description": "The Enforced Sessions Constraint requires the CareLink SmartSync Azure Astra Application to enforce session-based workflows, disallowing ad-hoc or unsupervised actions. Users must operate within defined sessions, and the system prohibits bypassing session controls. This boundary ensures all actions are properly contextualized and auditable, maintaining regulatory compliance and preventing unauthorized or contextless clinical actions.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow ad-hoc actions outside of sessions",
+    "does NOT permit bypassing session enforcement"
+  ],
+  "why_it_exists": "Session enforcement is required to maintain auditability and regulatory compliance, preventing unauthorized or contextless clinical actions.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_smartsync_azure_astra_application",
+      "context": "Session enforcement limits user flexibility and ad-hoc actions."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:platform_guarantees_reliance_constraint",
+      "context": "Session enforcement is distinct from platform reliance, though both restrict local flexibility."
+    }
+  ],
+  "source_document": "chunk 17, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

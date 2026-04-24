@@ -1,0 +1,42 @@
+{
+  "entity_id": "orion:capability:identity_and_authorization",
+  "entity_type": "capability",
+  "name": "Identity And Authorization",
+  "aliases": [
+    "Identity Semantics"
+  ],
+  "description": "Identity And Authorization is a shared platform capability that provides uniform identity semantics and access control across all Orion-integrated products. It enforces security posture and compliance, managing authentication and authorization for platform users. This capability does not interpret domain-specific data or enable product features, focusing solely on platform-level identity and access control.",
+  "owner": "orion:product:orion",
+  "responsibility_class": "Manages authentication, identity, and authorization for platform users.",
+  "what_it_owns": [
+    "User authentication",
+    "Access control enforcement",
+    "Identity semantics"
+  ],
+  "what_it_does_not_own": [
+    "Domain-specific data interpretation",
+    "Feature enablement"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:product:in_clinic_interaction_products",
+      "context": "Enables secure access control for in-clinic interaction products."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:product:remote_monitoring_cloud_first_products",
+      "context": "Provides identity and authorization for remote monitoring workflows."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:product:platform_adjacent_services",
+      "context": "Supports secure access for platform-adjacent services."
+    }
+  ],
+  "source_document": "chunk 28, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

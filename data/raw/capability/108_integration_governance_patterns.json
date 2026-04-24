@@ -1,0 +1,43 @@
+{
+  "entity_id": "orion:capability:integration_governance_patterns",
+  "entity_type": "capability",
+  "name": "Integration Governance Patterns",
+  "aliases": [
+    "Integration Standards",
+    "Governance Rules"
+  ],
+  "description": "Integration Governance Patterns are platform-level constructs owned by Orion to manage and standardize how products integrate with the platform and each other. These patterns enforce architectural consistency and prevent divergence, but do not control product-specific workflows or clinical logic. They are critical for maintaining platform scalability and reliability.",
+  "owner": "orion:product:orion_platform",
+  "responsibility_class": "Standardizes integration approaches and governance for Orion-based products.",
+  "what_it_owns": [
+    "Integration standards",
+    "Governance rules"
+  ],
+  "what_it_does_not_own": [
+    "Product-specific workflows",
+    "Clinical logic",
+    "UI/UX decisions"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:capability:cross_product_consistency_guarantees",
+      "context": "Integration governance patterns enable cross-product consistency guarantees by standardizing integration approaches."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:product_innovation_within_platform_constraints",
+      "context": "Integration governance patterns constrain product innovation by enforcing platform boundaries."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:capability:platform_level_security_and_compliance_enforcement",
+      "context": "Integration governance patterns use platform-level security enforcement to ensure secure integrations."
+    }
+  ],
+  "source_document": "chunk_27_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

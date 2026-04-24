@@ -1,0 +1,41 @@
+{
+  "entity_id": "orion:capability:shared_observability_scaffolding",
+  "entity_type": "capability",
+  "name": "Shared Observability Scaffolding",
+  "aliases": [],
+  "description": "Shared Observability Scaffolding is a platform capability that provides consistent correlation and visibility across multiple products. It enables proactive risk detection and improves incident response by supporting system-level reasoning, but does not own product-specific metrics or local-only observability. The capability must operate across product boundaries and is constrained to platform-level mechanisms.",
+  "owner": "orion:product:platform",
+  "responsibility_class": "Provides consistent observability and correlation across products.",
+  "what_it_owns": [
+    "Correlation across products",
+    "Proactive risk detection",
+    "System-level reasoning",
+    "Incident response improvement"
+  ],
+  "what_it_does_not_own": [
+    "Product-specific metrics",
+    "Local-only observability"
+  ],
+  "relationships": [
+    {
+      "type": "solves",
+      "target_id": "orion:problem:lack_of_cross_product_observability",
+      "context": "Shared Observability Scaffolding solves the lack of cross-product observability by enabling system-level reasoning."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:cross_product_observability_boundary",
+      "context": "Shared Observability Scaffolding depends on the cross-product observability boundary to ensure products do not implement their own observability solutions."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:failure_semantics_consistency",
+      "context": "Shared Observability Scaffolding constrains failure semantics consistency by enforcing platform-level observability."
+    }
+  ],
+  "source_document": "chunk_17_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

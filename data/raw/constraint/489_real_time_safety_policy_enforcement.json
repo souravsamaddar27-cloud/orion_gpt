@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:real_time_safety_policy_enforcement",
+  "entity_type": "constraint",
+  "name": "Real-Time Safety Policy Enforcement",
+  "aliases": [],
+  "description": "This constraint ensures safety in CareLink Network is achieved through policy, audit, and access control mechanisms rather than immediate blocking of actions. Enforcement is continuous and correctness is determined retrospectively, allowing operational delays but requiring uncompromised data integrity. Safety is not enforced before execution, and misuse of access is the primary risk.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT enforce safety before execution",
+    "does NOT block actions immediately upon risk detection"
+  ],
+  "why_it_exists": "This constraint exists to allow retrospective governance and continuous enforcement, accepting operational delays while prioritizing data integrity and auditability.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_network",
+      "context": "This constraint governs CareLink Network's safety enforcement model, prioritizing retrospective governance."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "SmartSync Astra enforces safety before execution, while CareLink Network relies on retrospective governance."
+    }
+  ],
+  "source_document": "chunk 6, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

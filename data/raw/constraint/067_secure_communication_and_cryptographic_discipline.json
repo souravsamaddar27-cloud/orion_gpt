@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:constraint:secure_communication_and_cryptographic_discipline",
+  "entity_type": "constraint",
+  "name": "Secure Communication And Cryptographic Discipline",
+  "aliases": [
+    "Cryptographic Discipline",
+    "Secure Communication"
+  ],
+  "description": "This constraint mandates that all sensitive data is protected in transit and at rest using strong, centrally governed cryptographic mechanisms. Communication endpoints must be authenticated, and weak or deprecated cryptography is strictly avoided. Hard-coded secrets are prohibited, and cryptographic failures invalidate workflows. The constraint ensures that key management is treated as critical infrastructure and that internal traffic is never assumed safe by default.",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow use of weak or deprecated cryptographic mechanisms",
+    "does NOT permit hard-coded secrets",
+    "does NOT assume internal traffic is safe"
+  ],
+  "why_it_exists": "This constraint exists to ensure the integrity and confidentiality of sensitive data, with key management treated as critical infrastructure and cryptographic standards centrally governed.",
+  "owner": "orion:product:system",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:privacy_controls",
+      "context": "This constraint enforces that privacy controls use strong cryptography for all sensitive data handling."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:auditability_and_non_repudiation",
+      "context": "This constraint requires audit records to be protected by robust cryptographic mechanisms."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:data_minimization_and_retention_governance",
+      "context": "This constraint ensures that data minimization and retention processes use secure communication and storage."
+    }
+  ],
+  "source_document": "chunk 18, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

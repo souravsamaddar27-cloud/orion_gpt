@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:data_concept:remote_monitoring_identity_model",
+  "entity_type": "data_concept",
+  "name": "Remote Monitoring Identity Model",
+  "aliases": [],
+  "description": "Remote Monitoring Identity Model is a persistent data entity representing long-lived trust anchors for remote monitoring workflows. Unlike in-clinic models, identity validity must persist across extended periods and is not tied to live sessions. The model is constrained by enforcement characteristics that support asynchronous actions and delayed regulatory review, ensuring durable trust and compliance.",
+  "owner": "orion:product:longitudinal_remote_monitoring",
+  "concept_type": "entity",
+  "represents": "A persistent identity anchor for remote monitoring workflows, enabling durable trust and compliance.",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:carelink_network",
+      "context": "The identity model relies on CareLink Network for data persistence and enforcement."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:remote_monitoring_governance_constraint",
+      "context": "The identity model is shaped by governance constraints requiring persistent enforcement."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:problem:governance_drift_in_remote_monitoring",
+      "context": "The identity model helps address governance drift by supporting durable trust."
+    }
+  ],
+  "source_document": "chunk 19, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

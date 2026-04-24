@@ -1,0 +1,35 @@
+{
+  "entity_id": "orion:constraint:carelink_network_does_not_hide_failure_or_uncertainty",
+  "entity_type": "constraint",
+  "name": "CareLink Network Surfaces Failure And Uncertainty",
+  "aliases": [
+    "CareLink Network Does Not Hide Failure Or Uncertainty"
+  ],
+  "description": "This constraint mandates that CareLink Network must expose ambiguity, incomplete, late, or missing data, rather than masking it. Recovery actions are traceable, and uncertainty is not obscured, supporting deliberate governance. The boundary prevents the platform from hiding failures, distinguishing it from systems that block action on failure. This ensures clinicians are aware of uncertainty and incomplete information, enabling explicit review and traceable recovery. The constraint prohibits masking ambiguity, incomplete data, missing data, and blocking traceability of recovery actions.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT mask ambiguity",
+    "does NOT obscure incomplete data",
+    "does NOT hide missing data",
+    "does NOT block traceability of recovery actions"
+  ],
+  "why_it_exists": "To ensure clinicians are aware of uncertainty and incomplete information, supporting deliberate governance and explicit review. It prevents the platform from hiding failures, enabling traceable recovery.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_network",
+      "context": "CareLink Network must surface ambiguity and failure, not hide them."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "SmartSync Astra blocks action on failure, while CareLink Network surfaces failure for governance."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

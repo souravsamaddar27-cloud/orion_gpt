@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:component:audit_first_propagation",
+  "entity_type": "component",
+  "name": "Audit First Propagation",
+  "aliases": [],
+  "description": "Audit First Propagation is a module in CareLink Network responsible for attaching governance metadata to data as it moves through the system. This ensures traceability and compliance for all data flows, supporting auditability and regulatory requirements. The component does not handle data normalization or clinician review, and is enabled by explicit domain boundaries to maintain separation of concerns.",
+  "owner": "orion:product:carelink_network",
+  "responsibilities": [
+    "Attaches governance metadata to data",
+    "Ensures auditability of data propagation"
+  ],
+  "non_responsibilities": [
+    "Does not normalize data",
+    "Does not review clinical data"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:explicit_domain_boundaries",
+      "context": "Audit First Propagation depends on explicit domain boundaries to maintain separation of governance and clinical review."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:workflow:remote_device_data_flow",
+      "context": "Audit First Propagation enables Remote Device Data Flow by ensuring traceability and compliance."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

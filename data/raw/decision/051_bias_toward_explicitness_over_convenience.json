@@ -1,0 +1,52 @@
+{
+  "entity_id": "orion:decision:bias_toward_explicitness_over_convenience",
+  "entity_type": "decision",
+  "name": "Bias Toward Explicitness Over Convenience",
+  "aliases": [
+    "Explicit Models",
+    "Explicit Workflows"
+  ],
+  "description": "This architectural decision mandates the use of explicit models, workflows, and constraints, even if it increases complexity. The approach reduces ambiguity and hidden coupling, supporting explainability and consistent reasoning. The boundary is that implicit conventions are rejected due to their fragility, and all system logic must be explicit and documented.",
+  "owner": "orion:product:orion_platform",
+  "decision_statement": "Prefer explicit models, workflows, and constraints even when they increase complexity.",
+  "rationale": [
+    "Reduces ambiguity",
+    "Improves explainability",
+    "Supports safe reasoning",
+    "Enables consistent mental models",
+    "Reduces hidden coupling"
+  ],
+  "tradeoffs_accepted": [
+    "More verbose designs",
+    "Higher learning curve",
+    "Slower initial development"
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Implicit conventions",
+      "rejection_reason": "Rejected due to fragility"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:decision:immutability_and_append_only_audit_records",
+      "context": "Explicitness addresses ambiguity, while immutability addresses integrity; both are foundational but serve different purposes."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:decision:centralize_configuration_and_policy_management",
+      "context": "Explicitness constrains configuration management by requiring explicit documentation and models."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:decision:observability_as_a_first_class_concern",
+      "context": "Explicitness constrains observability by requiring explicit instrumentation and workflows."
+    }
+  ],
+  "source_document": "chunk 14, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:carelink_network_intentional_limitation",
+  "entity_type": "constraint",
+  "name": "CareLink Network Intentional Limitation",
+  "aliases": [],
+  "description": "This constraint intentionally limits CareLink Network's scope compared to real-time clinical applications. It prohibits real-time device actions and clinical decision support, focusing instead on governance and compliance for remote monitoring. The boundary is absolute, ensuring the system remains audit-centric and avoids entering real-time safety domains, which are reserved for other products.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT provide real-time device actions",
+    "does NOT support clinical decision making"
+  ],
+  "why_it_exists": "The limitation exists to maintain audit-centric governance and compliance, preventing the system from overstepping into real-time safety domains.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_network",
+      "context": "This constraint defines the operational boundaries of CareLink Network, restricting it to observational and compliance-focused functions."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:problem:security_and_compliance_for_long_horizon_monitoring",
+      "context": "Intentional limitation supports solving security and compliance challenges by restricting real-time actions."
+    }
+  ],
+  "source_document": "chunk 3, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

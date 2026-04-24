@@ -1,0 +1,34 @@
+{
+  "entity_id": "orion:constraint:firmware_operates_under_separate_safety_and_regulatory_regim",
+  "entity_type": "constraint",
+  "name": "Firmware Operates Under Separate Safety and Regulatory Regimes",
+  "aliases": [
+    "Firmware Regulatory Boundary",
+    "Device Safety Separation"
+  ],
+  "description": "This constraint indicates that firmware is subject to distinct safety and regulatory requirements compared to Orion. Orion must adapt to device constraints and cannot override or bypass firmware-level boundaries. The platform is limited in its ability to control or modify firmware behavior, ensuring compliance with device-level safety and regulatory standards.",
+  "owner": "orion:product:orion",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT override firmware safety constraints",
+    "does NOT bypass regulatory requirements imposed on firmware"
+  ],
+  "why_it_exists": "Firmware operates under separate safety and regulatory regimes, requiring Orion to respect device-level boundaries and constraints.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion",
+      "context": "This constraint ensures Orion respects device-level safety and regulatory boundaries, preventing control or modification of firmware."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:orion_does_not_control_device_firmware_or_therapy_logic",
+      "context": "Both constraints address firmware boundaries, but this one emphasizes regulatory separation while the other focuses on control and modification."
+    }
+  ],
+  "source_document": "chunk 23, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

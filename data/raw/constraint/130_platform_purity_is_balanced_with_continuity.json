@@ -1,0 +1,38 @@
+{
+  "entity_id": "orion:constraint:platform_purity_is_balanced_with_continuity",
+  "entity_type": "constraint",
+  "name": "Platform Purity Is Balanced With Continuity",
+  "aliases": [
+    "Purity-Continuity Limitation",
+    "Migration Balance Constraint"
+  ],
+  "description": "This constraint establishes that strict platform purity is not enforced at the expense of operational continuity. It defines a boundary where migration and legacy coexistence are managed pragmatically, ensuring purity goals do not disrupt ongoing operations. The limitation is that platform purity is pursued only when it does not introduce operational risk, supporting gradual migration.",
+  "owner": "orion:product:orion_gpt",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT enforce platform purity over continuity"
+  ],
+  "why_it_exists": "Maintaining continuity during migration is critical, so platform purity is pursued without causing operational risk.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:mixed_architectures_are_tolerated_temporarily",
+      "context": "It allows temporary tolerance of mixed architectures to maintain operational continuity."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:orion_gpt_must_never_invent_future_platform_capabilities",
+      "context": "It limits platform modeling to current capabilities, supporting continuity during migration."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:orion_gpt_must_never_collapse_legacy_behavior_into_current_d",
+      "context": "It ensures legacy behaviors are managed distinctly for continuity during migration."
+    }
+  ],
+  "source_document": "chunk_30_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

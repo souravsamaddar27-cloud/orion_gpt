@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:constraint:reference_not_universal_template_constraint",
+  "entity_type": "constraint",
+  "name": "Reference Not Universal Template Constraint",
+  "aliases": [
+    "Non-Universal Template Reference Constraint"
+  ],
+  "description": "This constraint establishes that the CareLink SmartSync Azure Astra Application is a safety reference but cannot be generalized as a universal template for all Orion products. It explicitly prevents the extension of its design or guarantees to other products, thereby maintaining strict boundaries between product-specific and platform-wide assurances. The constraint ensures that platform guarantees are not over-claimed and that safety references remain product-specific. It is enforced to avoid misapplication of safety standards and overgeneralization.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow generalization of CareLink SmartSync Azure Astra Application as a universal template",
+    "does NOT guarantee cross-product platform assurances"
+  ],
+  "why_it_exists": "The constraint exists to prevent over-claiming of platform guarantees and to ensure that safety references are not misapplied to other products.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_smartsync_azure_astra_application",
+      "context": "Prevents the application from being used as a universal template for all Orion products."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:cross_product_guarantee_limitation",
+      "context": "Reinforces the limitation that cross-product guarantees cannot be assumed from the reference application."
+    }
+  ],
+  "source_document": "chunk 15, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

@@ -1,0 +1,28 @@
+{
+  "entity_id": "orion:data_concept:successful_device_communication_rate",
+  "entity_type": "component",
+  "name": "Successful Device Communication Rate",
+  "aliases": [],
+  "description": "Successful Device Communication Rate is a metric measuring the proportion of device interactions that succeed. It reflects the health of edge-device integration and is bounded to environmental or compatibility issues, not business performance or user experience.",
+  "responsibilities": [
+    "Monitor the percentage of successful device communications",
+    "Support assessment of edge-device integration health"
+  ],
+  "non_responsibilities": [
+    "Measure business performance",
+    "Assess user experience"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:orion_platform",
+      "context": "Successful Device Communication Rate is tracked and reported by the Orion Platform."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.95,
+  "owner": "orion:product:orion_platform",
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.744,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

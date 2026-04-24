@@ -1,0 +1,52 @@
+{
+  "entity_id": "orion:decision:explicit_intent_capture_before_device_programming",
+  "entity_type": "decision",
+  "name": "Explicit Intent Capture Before Device Programming",
+  "aliases": [],
+  "description": "This decision mandates that intent capture be separated from execution during device programming, introducing a clear safety checkpoint before any configuration changes are applied. It prevents accidental changes, enables validation, and improves audit clarity. The constraint is that one-click programming and auto-apply changes are not permitted, resulting in additional confirmation steps and slightly longer workflows.",
+  "owner": "orion:product:smartsync_astra",
+  "decision_statement": "Separate intent capture from execution for device programming.",
+  "rationale": [
+    "Prevents accidental configuration changes.",
+    "Provides a clear safety checkpoint.",
+    "Improves audit clarity.",
+    "Enables validation before execution.",
+    "Reduces cognitive slips under pressure."
+  ],
+  "tradeoffs_accepted": [
+    "Additional confirmation steps.",
+    "Slightly longer workflows."
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "One-click programming",
+      "rejection_reason": "Does not provide a safety checkpoint or prevent accidental changes."
+    },
+    {
+      "option": "Auto-apply changes",
+      "rejection_reason": "Reduces audit clarity and increases risk of unintended configuration."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "This decision constrains SmartSync Astra by requiring explicit intent capture before device programming."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:decision:no_automated_therapy_suggestions",
+      "context": "This decision contrasts with the prohibition of automated therapy suggestions, as both prioritize clinician control but through different mechanisms."
+    },
+    {
+      "type": "rejects",
+      "target_id": "orion:decision:strict_separation_of_product_logic_and_platform_responsibili",
+      "context": "This decision rejects approaches that would bypass explicit intent capture, reinforcing separation of responsibilities."
+    }
+  ],
+  "source_document": "chunk 13, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

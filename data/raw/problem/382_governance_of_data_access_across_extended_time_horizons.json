@@ -1,0 +1,45 @@
+{
+  "entity_id": "orion:problem:governance_of_data_access_across_extended_time_horizons",
+  "entity_type": "problem",
+  "name": "Governance Of Data Access Across Extended Time Horizons",
+  "aliases": [],
+  "description": "This problem concerns the need to govern remote monitoring data access long after its initial collection. Access patterns, roles, and permissions change over time, and compliance audits may occur well after events. Manual governance does not scale, and the risk of data misuse increases as time passes. Governance must be product-aware, not just platform-based, to ensure consistent access control and prevent privilege drift.",
+  "owner": "orion:product:carelink_network",
+  "why_hard": [
+    "Access patterns change over time",
+    "Roles and permissions evolve",
+    "Compliance audits may occur long after events",
+    "Data misuse risk increases with time",
+    "Manual governance does not scale"
+  ],
+  "consequences_without": [
+    "Inconsistent access control",
+    "Increased risk of privilege drift",
+    "Potential compliance violations",
+    "Difficulty in auditing historical access"
+  ],
+  "how_solved": [
+    "Enforces role-based access consistently",
+    "Applies Orion authorization policies",
+    "Audits all access and review actions",
+    "Supports post-hoc compliance review",
+    "Prevents privilege drift over time"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:carelink_network",
+      "context": "Governance of data access depends on CareLink Network's enforcement of product-aware access semantics."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "CareLink Network's governance contrasts with SmartSync Astra's manual, session-bound access control."
+    }
+  ],
+  "source_document": "chunk 5, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

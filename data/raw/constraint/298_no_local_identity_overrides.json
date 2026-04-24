@@ -1,0 +1,30 @@
+{
+  "entity_id": "orion:constraint:no_local_identity_overrides",
+  "entity_type": "constraint",
+  "name": "No Local Identity Overrides",
+  "aliases": [],
+  "description": "This constraint prohibits local identity overrides on devices or endpoints in SmartSync Astra. All identity assertions must be centrally validated, preventing circumvention of authentication controls. The system does not allow local modifications to identity context, maintaining centralized security enforcement and consistent audit trails.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow local identity overrides"
+  ],
+  "why_it_exists": "Local identity overrides would undermine centralized security enforcement and could lead to unauthorized access or inconsistent audit trails.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "This constraint ensures SmartSync Astra maintains centralized identity validation, preventing local overrides."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:identity_enforcement_constraint",
+      "context": "No local identity overrides is a specific aspect of the broader identity enforcement constraint."
+    }
+  ],
+  "source_document": "chunk 1, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

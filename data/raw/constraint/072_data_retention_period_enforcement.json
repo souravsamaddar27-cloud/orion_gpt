@@ -1,0 +1,36 @@
+{
+  "entity_id": "orion:constraint:data_retention_period_enforcement",
+  "entity_type": "constraint",
+  "name": "Data Retention Period Enforcement",
+  "aliases": [],
+  "description": "Data retention periods are explicitly defined and strictly enforced, preventing indefinite or unjustified storage of data. This constraint ensures that transient data is not persisted by default and that any retention exceptions require clear justification. It prohibits data hoarding and retention beyond justified periods, supporting compliance and reducing risk.",
+  "owner": "orion:product:nd_default",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT allow indefinite data retention",
+    "does NOT permit unjustified retention exceptions"
+  ],
+  "why_it_exists": "Explicit retention periods minimize risk and cost associated with excess data and ensure compliance with governance requirements.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:nd_default",
+      "context": "Retention enforcement constrains the product's data storage practices."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:data_collection_purpose_limitation",
+      "context": "Retention periods are constrained by the original purpose of data collection."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:audit_record_append_only",
+      "context": "Retention enforcement constrains how long audit records are kept."
+    }
+  ],
+  "source_document": "chunk 19, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

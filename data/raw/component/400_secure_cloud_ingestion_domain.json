@@ -1,0 +1,47 @@
+{
+  "entity_id": "orion:component:secure_cloud_ingestion_domain",
+  "entity_type": "component",
+  "name": "Secure Cloud Ingestion Domain",
+  "aliases": [],
+  "description": "The Secure Cloud Ingestion Domain is the entry point for remote device data, authenticating sources, validating integrity, and normalizing payloads. It applies governance and policy checks, rejects malformed or unauthorized input, and records ingestion events for audit. The domain is security-critical, tolerates retries, idempotency, and unordered input, but is not responsible for real-time safety-critical enforcement or guaranteeing delivery.",
+  "owner": "orion:product:carelink_network",
+  "responsibilities": [
+    "Authenticate ingestion sources",
+    "Validate data integrity",
+    "Normalize device-specific payloads",
+    "Apply governance and policy checks",
+    "Reject malformed or unauthorized input",
+    "Record ingestion events for audit",
+    "Identity verification",
+    "Authorization enforcement",
+    "Audit scaffolding"
+  ],
+  "non_responsibilities": [
+    "Real-time safety-critical enforcement",
+    "Assuming ordered input",
+    "Guaranteeing delivery"
+  ],
+  "execution_context": "cloud",
+  "relationships": [
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:secure_cloud_ingestion_idempotency",
+      "context": "The Secure Cloud Ingestion Domain enforces idempotency as a core architectural constraint."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:device_independent_safety_certification",
+      "context": "The Secure Cloud Ingestion Domain depends on device independent safety certification to ensure robust handling of unreliable devices."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:component:longitudinal_data_management_domain",
+      "context": "The Secure Cloud Ingestion Domain enables the Longitudinal Data Management Domain by providing validated and normalized device data."
+    }
+  ],
+  "source_document": "chunk 10, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

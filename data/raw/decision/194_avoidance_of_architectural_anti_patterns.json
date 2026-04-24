@@ -1,0 +1,70 @@
+{
+  "entity_id": "orion:decision:avoidance_of_architectural_anti_patterns",
+  "entity_type": "decision",
+  "name": "Avoidance of Architectural Anti-Patterns",
+  "aliases": [],
+  "description": "This decision documents the explicit avoidance of several architectural anti-patterns in SmartSync Astra. The architecture deliberately rejects cloud-only device interaction, stateless workflows, implicit authorization, shared mutable state, direct enterprise dependencies, best-effort safety, and opaque automation. These rejections establish boundaries that maintain safety, auditability, and explicit control. The decision accepts increased complexity and implementation effort as trade-offs for improved safety and trust.",
+  "owner": "orion:product:smartsync_astra",
+  "decision_statement": "SmartSync Astra explicitly avoids a set of architectural anti-patterns to preserve safety and trust.",
+  "rationale": [
+    "Avoiding these anti-patterns reduces the blast radius of defects.",
+    "Explicit boundaries improve clarity and enforce safety.",
+    "Prevents accidental complexity from undermining trust."
+  ],
+  "tradeoffs_accepted": [
+    "Increased architectural complexity.",
+    "Potentially higher implementation effort."
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Cloud-only device interaction",
+      "rejection_reason": "Would undermine edge safety and resilience."
+    },
+    {
+      "option": "Stateless clinical workflows",
+      "rejection_reason": "Would prevent session-centric safety and traceability."
+    },
+    {
+      "option": "Implicit authorization checks",
+      "rejection_reason": "Would risk unauthorized access and audit gaps."
+    },
+    {
+      "option": "Shared mutable state across domains",
+      "rejection_reason": "Would introduce data consistency and safety risks."
+    },
+    {
+      "option": "Direct enterprise dependencies",
+      "rejection_reason": "Would reduce modularity and increase coupling."
+    },
+    {
+      "option": "Best-effort safety guarantees",
+      "rejection_reason": "Would not meet strict safety requirements."
+    },
+    {
+      "option": "Opaque automation",
+      "rejection_reason": "Would reduce transparency and auditability."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:no_cloud_only_device_interaction",
+      "context": "This decision constrains the architecture by prohibiting cloud-only device interaction."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:no_layer_bypasses_another",
+      "context": "This decision constrains the architecture by enforcing sequential layer processing."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "The decision is implemented within the SmartSync Astra product."
+    }
+  ],
+  "source_document": "chunk 16, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

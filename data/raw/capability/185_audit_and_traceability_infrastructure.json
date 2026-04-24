@@ -1,0 +1,29 @@
+{
+  "entity_id": "orion:capability:audit_and_traceability_infrastructure",
+  "entity_type": "capability",
+  "name": "Audit and Traceability Infrastructure",
+  "aliases": [],
+  "description": "Audit and Traceability Infrastructure is a platform capability that provides centralized logging, audit trails, and traceability for actions performed by Orion platform consumers. It ensures regulatory defensibility and consistent observability, supporting compliance and operational transparency. The capability does not manage identity or enforce authorization policies, and is constrained to logging and traceability functions only.",
+  "owner": "orion:product:orion_platform_services",
+  "responsibility_class": "Provides audit trails and traceability for actions across products.",
+  "what_it_owns": [
+    "audit logging",
+    "traceability"
+  ],
+  "what_it_does_not_own": [
+    "identity management",
+    "policy enforcement"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "Audit and Traceability Infrastructure is consumed by SmartSync Astra for regulatory defensibility."
+    }
+  ],
+  "source_document": "chunk_14_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.778,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

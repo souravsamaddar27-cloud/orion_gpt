@@ -1,0 +1,48 @@
+{
+  "entity_id": "orion:decision:centralized_platform_logic",
+  "entity_type": "decision",
+  "name": "Centralized Platform Logic",
+  "aliases": [],
+  "description": "This architectural decision requires Orion Cloud Platform Services to implement platform logic as centralized services rather than reusable libraries. Centralization ensures authoritative enforcement, global observability, and prevents policy drift, with audits relying on a single source of truth. Distributed libraries are rejected due to their inability to guarantee auditability and enforcement, which would compromise compliance and system integrity.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "decision_statement": "Platform logic must be implemented as centralized services, not reusable libraries.",
+  "rationale": [
+    "Enforcement must be authoritative",
+    "Policies must be updated centrally",
+    "Behavior must be observable globally",
+    "Drift must be prevented",
+    "Audits must rely on a single source of truth"
+  ],
+  "tradeoffs_accepted": [
+    "Increased complexity in service management",
+    "Potential performance overhead from centralization"
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Reusable libraries",
+      "rejection_reason": "Libraries can be bypassed and do not guarantee authoritative enforcement or global observability."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion_cloud_platform_services",
+      "context": "Mandates centralized implementation of platform logic, restricting product-level alternatives."
+    },
+    {
+      "type": "rejects",
+      "target_id": "orion:constraint:products_must_not_replace_platform_services",
+      "context": "Rejects distributed enforcement by products, reinforcing centralized platform boundaries."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:platform_vs_product_canonical_distinction",
+      "context": "Relies on clear separation between platform and product responsibilities to enforce centralization."
+    }
+  ],
+  "source_document": "chunk 11, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:data_concept:persistence_success_rate",
+  "entity_type": "data_concept",
+  "name": "Persistence Success Rate",
+  "aliases": [],
+  "description": "Persistence Success Rate is a metric indicating the proportion of successful data persistence operations within the Orion platform. It reflects the trustworthiness and reliability of stored data, bounded to platform-level reliability and not business performance. This metric is critical for operational assurance and compliance.",
+  "concept_type": "metric",
+  "represents": "The percentage of successful data persistence operations.",
+  "owner": "orion:product:orion_platform",
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:data_concept:trustworthiness_of_stored_data",
+      "context": "Persistence Success Rate enables assessment of the trustworthiness of stored data by measuring reliability."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:orion_metrics_non_goals",
+      "context": "Persistence Success Rate is constrained by the non-goals, excluding clinical and business outcomes."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:data_concept:platform_reliability_metrics",
+      "context": "Persistence Success Rate depends on platform reliability metrics to ensure accurate measurement."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:component:implanted_device_domain",
+  "entity_type": "component",
+  "name": "Implanted Device Domain",
+  "aliases": [],
+  "description": "The Implanted Device Domain consists of implanted cardiac rhythm devices and their firmware, operating outside the direct control of SmartSync Astra. It enforces hard safety limits, communicates only through validated protocols, and accepts only defined command sets. This domain cannot be modified by SmartSync Astra and acts as a hard architectural boundary, ensuring device safety and integrity. It generates telemetry and diagnostics but does not guarantee device availability or responsiveness.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Operate under independent safety certification",
+    "Enforce hard safety limits",
+    "Communicate through constrained, validated protocols",
+    "Accept only defined command sets",
+    "Generate telemetry and diagnostics"
+  ],
+  "non_responsibilities": [
+    "Cannot be modified by SmartSync Astra",
+    "Does not mirror or duplicate device logic in the cloud",
+    "Does not guarantee device availability or responsiveness"
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "The Implanted Device Domain imposes safety and protocol boundaries on SmartSync Astra."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:component:clinical_edge_programmer_domain",
+      "context": "The Implanted Device Domain limits the Clinical Edge / Programmer Domain to operate only through validated device protocols."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

@@ -42,17 +42,34 @@ def _sentence(label: str, value: str | None) -> str:
 
 
 def _header(entity: dict) -> str:
-    """Opening sentence: '<Name> is a <Type Label>[ owned by <owner_name>].'
+    """Opening block: name-dominant prefix so the embedding is strongly anchored
+    on the entity's identity, not its generic description.
 
-    The owner entity_id is rendered as-is; Phase 2 does not resolve IDs to
-    names (that would require whole-dataset context and is deferred).
+    Pattern:
+        "<Name>. <Name> is a <Type Label>[ owned by <owner>].
+         Also known as: <aliases>. Topic: <Name>."
+
+    The name is intentionally repeated 3-4 times. On a 622-entity corpus,
+    name-based queries ("What is Orion?") must dominate over generic keyword
+    overlap with descriptions of other entities.
     """
     name = entity["name"]
     type_label = ENTITY_TYPE_MAP.get(entity["entity_type"], entity["entity_type"].title())
     owner = entity.get("owner")
+    aliases = entity.get("aliases") or []
+
+    head = f"{name}. {name} is a {type_label}"
     if owner:
-        return f"{name} is a {type_label} owned by {owner}. "
-    return f"{name} is a {type_label}. "
+        head += f" owned by {owner}"
+    head += ". "
+
+    if aliases:
+        alias_str = ", ".join(str(a).strip() for a in aliases if str(a).strip())
+        if alias_str:
+            head += f"Also known as: {alias_str}. "
+
+    head += f"Topic: {name}. "
+    return head
 
 
 def render_relationships(entity: dict) -> str:

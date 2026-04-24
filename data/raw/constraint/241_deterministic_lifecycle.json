@@ -1,0 +1,35 @@
+{
+  "entity_id": "orion:constraint:deterministic_lifecycle",
+  "entity_type": "constraint",
+  "name": "Deterministic Lifecycle",
+  "aliases": [],
+  "description": "Deterministic Lifecycle is a constraint requiring explicit and auditable transitions between data states in SmartSync Astra. This ensures that all data changes are traceable and prevents ambiguous or hidden state changes, supporting regulatory compliance and operational transparency. It constrains session and device data to maintain auditability.",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "Does NOT allow implicit or unauditable data state transitions"
+  ],
+  "why_it_exists": "This constraint exists to ensure traceability and auditability of data state changes, supporting safety and compliance requirements.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:clinical_session",
+      "context": "Deterministic Lifecycle constrains Clinical Session by enforcing explicit state transitions and auditability."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:device_context",
+      "context": "Deterministic Lifecycle constrains Device Context by requiring traceable device state changes."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:device_programming_intent",
+      "context": "Deterministic Lifecycle constrains Device Programming Intent by ensuring intent capture and execution are auditable."
+    }
+  ],
+  "owner": "orion:product:smartsync_astra",
+  "source_document": "chunk 6, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

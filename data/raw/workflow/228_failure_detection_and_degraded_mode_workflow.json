@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:workflow:failure_detection_and_degraded_mode_workflow",
+  "entity_type": "workflow",
+  "name": "Failure Detection And Degraded Mode Workflow",
+  "aliases": [],
+  "description": "The Failure Detection And Degraded Mode Workflow governs the system response to component, connectivity, or device failures. It ensures safety by halting unsafe actions, entering a degraded mode, and informing clinicians of the situation. The workflow only activates upon explicit failure detection and does not address recovery beyond offering a path. It is constrained by workflow invariants to prevent unsafe operations.",
+  "owner": "orion:product:smartsync_astra",
+  "trigger": "A failure is detected in a component, connectivity, or device.",
+  "steps": [
+    "Failure detected",
+    "Failure classified",
+    "Unsafe actions halted",
+    "System enters degraded mode",
+    "Clinician is informed",
+    "Recovery path is offered"
+  ],
+  "completion_condition": "Clinician is informed and a recovery path is offered.",
+  "relationships": [
+    {
+      "type": "solves",
+      "target_id": "orion:problem:safe_failure_handling",
+      "context": "This workflow addresses the challenge of maintaining safety during failures."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:workflow_invariants",
+      "context": "Failure detection workflow depends on workflow invariants to ensure only safe actions are performed during failures."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:workflow:abnormal_session_termination_workflow",
+      "context": "Failure detection workflow contrasts with abnormal session termination by handling explicit failures rather than unexpected terminations."
+    }
+  ],
+  "source_document": "chunk 4, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

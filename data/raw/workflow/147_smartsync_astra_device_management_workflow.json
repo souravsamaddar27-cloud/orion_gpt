@@ -1,0 +1,48 @@
+{
+  "entity_id": "orion:workflow:smartsync_astra_device_management_workflow",
+  "entity_type": "workflow",
+  "name": "SmartSync Astra Device Management Workflow",
+  "aliases": [],
+  "description": "This workflow governs real-time, in-clinic device management using SmartSync Astra under hybrid edge-cloud constraints. It consists of explicit steps including clinician authentication, secure session establishment, device interaction, audit recording, and safety-critical failure handling. The workflow is strictly bounded by regulatory and clinical safety requirements, preventing unsafe automation and technical shortcuts.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "trigger": "Clinician initiates device management session in clinic.",
+  "steps": [
+    "Authenticate clinician identity and authorization.",
+    "Establish secure session with device.",
+    "Execute device interaction and management tasks.",
+    "Audit and record session activity.",
+    "Handle failures according to safety-critical protocols."
+  ],
+  "completion_condition": "Session completes with all device management tasks executed and audit records finalized.",
+  "safety_gates": [
+    "Identity verification",
+    "Session audit",
+    "Failure handling"
+  ],
+  "failure_handling": [
+    "Abort session on safety violation",
+    "Log incident for compliance review"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:smartsync_astra_clinical_safety_constraint",
+      "context": "The workflow depends on clinical safety constraints to enforce explicit steps and prevent unsafe automation."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:problem:accountability_and_traceability_in_clinical_context",
+      "context": "The workflow uses accountability and traceability requirements to shape audit and session management."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:problem:safety_critical_device_management",
+      "context": "The workflow solves the challenge of safety-critical device management through explicit, conservative operations."
+    }
+  ],
+  "source_document": "chunk 5, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

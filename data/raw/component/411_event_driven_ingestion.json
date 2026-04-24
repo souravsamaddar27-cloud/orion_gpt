@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:component:event_driven_ingestion",
+  "entity_type": "component",
+  "name": "Event-Driven Ingestion",
+  "aliases": [],
+  "description": "Event-Driven Ingestion is a functional unit within CareLink Network that initiates processing when device transmissions occur, rather than relying on user sessions. This component ensures that data flows are triggered by actual device events, not periodic polling or manual actions. It does not handle session management or provide direct device feedback, focusing solely on event-based data authentication and validation.",
+  "owner": "orion:product:carelink_network",
+  "responsibilities": [
+    "Initiates processing upon device transmission events",
+    "Authenticates and validates incoming device data"
+  ],
+  "non_responsibilities": [
+    "Does not manage user sessions",
+    "Does not provide direct feedback to devices"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:idempotent_processing",
+      "context": "Event-Driven Ingestion relies on idempotent processing to avoid duplicate meaning from duplicate data."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:product:carelink_network",
+      "context": "Event-Driven Ingestion enables CareLink Network to process device data reliably and asynchronously."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

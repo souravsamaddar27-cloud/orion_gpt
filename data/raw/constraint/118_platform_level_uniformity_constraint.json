@@ -1,0 +1,39 @@
+{
+  "entity_id": "orion:constraint:platform_level_uniformity_constraint",
+  "entity_type": "constraint",
+  "name": "Platform-Level Uniformity Constraint",
+  "aliases": [],
+  "description": "The Platform-Level Uniformity Constraint requires consistent security posture, compliance enforcement, identity semantics, session invariants, and audit expectations across all Orion-integrated products. This constraint prevents divergence in these areas, ensuring platform-wide reliability and compliance. It does not restrict product-specific workflow or UX choices, focusing solely on platform-level uniformity.",
+  "owner": "orion:product:orion",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow divergence in security posture",
+    "does NOT allow divergence in compliance enforcement",
+    "does NOT allow divergence in identity semantics",
+    "does NOT allow divergence in session invariants",
+    "does NOT allow divergence in audit expectations"
+  ],
+  "why_it_exists": "Uniformity in these areas is necessary to maintain compliance, security, and operational consistency across the platform.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:session_management",
+      "context": "Constrains session management to enforce uniform session invariants and audit expectations."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:identity_and_authorization",
+      "context": "Constrains identity and authorization to ensure consistent identity semantics and access control."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:audit_and_traceability",
+      "context": "Constrains audit and traceability to maintain uniform audit expectations across products."
+    }
+  ],
+  "source_document": "chunk 28, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

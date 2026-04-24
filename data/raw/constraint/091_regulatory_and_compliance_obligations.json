@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:regulatory_and_compliance_obligations",
+  "entity_type": "constraint",
+  "name": "Regulatory and Compliance Obligations",
+  "aliases": [],
+  "description": "This constraint mandates that Orion operates under strict regulatory and compliance requirements, enforcing explainability, impact analysis, and documentation for all system changes. Informal behavior, undocumented modifications, and unvalidated optimizations are strictly prohibited. The system's speed, flexibility, and autonomy are limited to ensure legal and operational compliance, with all actions traceable and auditable for regulatory review.",
+  "owner": "orion:product:orion",
+  "constraint_type": "regulatory",
+  "what_is_prevented": [
+    "does NOT allow informal behavior",
+    "does NOT permit undocumented changes",
+    "does NOT allow unvalidated optimizations"
+  ],
+  "why_it_exists": "Regulatory requirements mandate explainability, documentation, and validation to ensure legal and operational compliance.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:rapid_experimentation_at_platform_level",
+      "context": "Regulatory obligations limit the ability to experiment rapidly at the platform level due to required documentation and validation."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:optimizing_for_developer_convenience",
+      "context": "Regulatory compliance constrains developer convenience by enforcing explicitness and mandatory guardrails."
+    }
+  ],
+  "source_document": "chunk 24, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

@@ -1,0 +1,43 @@
+{
+  "entity_id": "orion:component:cloud_ingestion_layer",
+  "entity_type": "component",
+  "name": "Cloud Ingestion Layer",
+  "aliases": [],
+  "description": "The Cloud Ingestion Layer is responsible for receiving incoming data from external networks, performing authentication, integrity validation, device identity verification, format normalization, metadata attachment, and audit event emission. It is constrained by the requirement to not mutate the meaning of data and to tolerate retries, ensuring data integrity and traceability. It does not clinically contextualize data or reject data due to lateness.",
+  "owner": "orion:product:system_control",
+  "responsibilities": [
+    "Authenticate source",
+    "Validate payload integrity",
+    "Verify device identity",
+    "Normalize formats",
+    "Attach governance metadata",
+    "Emit ingestion audit events"
+  ],
+  "non_responsibilities": [
+    "Does not clinically contextualize data",
+    "Does not reject data due to lateness",
+    "Does not alter meaning of data"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:workflow:data_normalization_and_contextualization",
+      "context": "The Cloud Ingestion Layer enables the workflow by providing validated and normalized data."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:ingestion_idempotency",
+      "context": "The Cloud Ingestion Layer depends on the constraint to ensure idempotent ingestion."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:data_concept:timestamp_fidelity",
+      "context": "The Cloud Ingestion Layer uses Timestamp Fidelity to record accurate arrival and generation times."
+    }
+  ],
+  "source_document": "chunk 15, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

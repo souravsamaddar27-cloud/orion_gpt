@@ -1,0 +1,41 @@
+{
+  "entity_id": "orion:constraint:orion_is_not_a_clinical_decision_making_system",
+  "entity_type": "constraint",
+  "name": "Orion Is Not a Clinical Decision-Making System",
+  "aliases": [
+    "Clinical Decision Boundary",
+    "No Clinical Judgment"
+  ],
+  "description": "This constraint establishes that Orion does not provide clinical judgment, diagnosis, or therapy recommendations. Orion is explicitly prevented from interpreting clinical data, suggesting therapy changes, or automating clinical decisions. The boundary exists because clinical decision-making introduces regulatory, ethical, and liability obligations that Orion is not designed to assume. Orion must not replace clinician expertise or embed clinical guidelines, ensuring it remains outside regulated clinical domains.",
+  "owner": "orion:product:orion",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT interpret clinical meaning of data",
+    "does NOT suggest therapy changes",
+    "does NOT rank or prioritize clinical actions",
+    "does NOT replace clinician expertise",
+    "does NOT embed clinical guidelines",
+    "does NOT infer patient conditions",
+    "does NOT assess patient risk",
+    "does NOT perform outcome prediction",
+    "does NOT automate clinical decisions"
+  ],
+  "why_it_exists": "Clinical decision-making introduces regulatory, ethical, and liability obligations that Orion is not designed to assume.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion",
+      "context": "This constraint limits Orion's scope to non-clinical functions, preventing it from acting as a clinical decision-making system."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:not_a_user_experience_or_ui_platform",
+      "context": "Both constraints define boundaries, but this one focuses on clinical decision-making while the other addresses UI responsibilities."
+    }
+  ],
+  "source_document": "chunk 22, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

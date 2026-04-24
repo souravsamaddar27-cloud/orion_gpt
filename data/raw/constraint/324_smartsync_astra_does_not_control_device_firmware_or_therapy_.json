@@ -1,0 +1,35 @@
+{
+  "entity_id": "orion:constraint:smartsync_astra_does_not_control_device_firmware_or_therapy_",
+  "entity_type": "constraint",
+  "name": "SmartSync Astra Does Not Control Device Firmware Or Therapy Algorithms",
+  "aliases": [],
+  "description": "This constraint ensures SmartSync Astra cannot modify device firmware or therapy algorithms. It blocks overriding device safeguards, bypassing safety interlocks, changing therapy algorithms, correcting firmware defects, or simulating device internals. The boundary exists to prevent interference with certified device behavior, maintaining device safety and regulatory certification, and avoiding architectural instability.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT modify firmware logic",
+    "does NOT override device safeguards",
+    "does NOT bypass safety interlocks",
+    "does NOT change therapy algorithms",
+    "does NOT correct firmware defects",
+    "does NOT simulate device internals"
+  ],
+  "why_it_exists": "Altering device firmware or therapy algorithms would compromise device safety and regulatory certification, introducing architectural instability.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "This constraint ensures SmartSync Astra cannot interfere with device firmware or therapy algorithms."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:smartsync_astra_is_not_clinical_decision_support",
+      "context": "This constraint addresses device firmware and therapy control, while the other addresses clinical decision support."
+    }
+  ],
+  "source_document": "chunk 6, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

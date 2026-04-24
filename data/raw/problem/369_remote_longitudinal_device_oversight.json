@@ -1,0 +1,45 @@
+{
+  "entity_id": "orion:problem:remote_longitudinal_device_oversight",
+  "entity_type": "problem",
+  "name": "Remote Longitudinal Device Oversight",
+  "aliases": [],
+  "description": "Remote longitudinal device oversight is the challenge of monitoring implanted cardiac devices outside the clinic, where data is generated asynchronously and clinicians are not present at the time of data generation. The absence of real-time clinical action and the need for secure, compliant data handling create boundaries for oversight. This problem is constrained by the lack of immediate intervention and the requirement for persistent data governance.",
+  "owner": "orion:product:carelink_network_remote_monitoring_services",
+  "why_hard": [
+    "No clinician is present at the time of device data generation",
+    "Data arrives asynchronously and over time",
+    "Clinical value is derived from patterns and trends, not real-time control"
+  ],
+  "consequences_without": [
+    "Loss of long-term device history",
+    "Inability to review device information outside live sessions",
+    "Reduced compliance and traceability"
+  ],
+  "how_solved": [
+    "Remote data reception and secure ingestion",
+    "Governance and preservation of device history",
+    "Asynchronous review by clinicians"
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:no_in_clinic_edge_execution",
+      "context": "The problem of remote oversight is bounded by the constraint of no in-clinic edge execution."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:data_concept:device_generated_data",
+      "context": "Remote longitudinal device oversight depends on device-generated data for clinical review."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:product:carelink_network_remote_monitoring_services",
+      "context": "CareLink Network Remote Monitoring Services addresses the challenge of remote oversight."
+    }
+  ],
+  "source_document": "chunk 0, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "entity_id": "orion:problem:unsafe_integration_patterns_with_external_systems",
+  "entity_type": "problem",
+  "name": "Unsafe Integration Patterns With External Systems",
+  "aliases": [],
+  "description": "Unsafe Integration Patterns With External Systems arise when products integrate independently with external systems, leading to inconsistent data exposure, weak contract enforcement, and security gaps. Uncontrolled data sharing and compliance violations may result, making integration governance at the platform level essential. The problem is difficult due to the risk surface, compliance, and security challenges.",
+  "owner": "orion:product:platform",
+  "why_hard": [
+    "Inconsistent data exposure",
+    "Weak contract enforcement",
+    "Security gaps",
+    "Uncontrolled data sharing",
+    "Compliance violations"
+  ],
+  "consequences_without": [
+    "Risk surface increases",
+    "Compliance violations occur",
+    "Security gaps remain unaddressed"
+  ],
+  "how_solved": [
+    "Enforces secure API gateways",
+    "Governs integration contracts",
+    "Controls data exposure",
+    "Isolates external failures",
+    "Audits all integration activity"
+  ],
+  "relationships": [
+    {
+      "type": "solves",
+      "target_id": "orion:capability:secure_api_gateway_and_integration_governance",
+      "context": "Secure API Gateway And Integration Governance solves unsafe integration patterns by enforcing platform-level controls."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:integration_as_system_level_risk_surface",
+      "context": "Unsafe Integration Patterns With External Systems are constrained by Integration As System-Level Risk Surface to prevent independent product integrations."
+    }
+  ],
+  "source_document": "chunk_17_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

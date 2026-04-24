@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:workflow:trolled_device_interaction",
+  "entity_type": "workflow",
+  "name": "Trolled Device Interaction Workflow",
+  "aliases": [
+    "Device Interaction Workflow",
+    "Trolled Device Workflow"
+  ],
+  "description": "The Trolled Device Interaction Workflow manages device interactions while maintaining session integrity and enforcing compatibility and safety checks. It verifies device availability, establishes secure communication, issues commands or data requests, and validates responses. Device state remains unchanged on failure, and errors are surfaced without ambiguity, ensuring safety and preventing unintended device changes.",
+  "owner": "orion:product:trolled_device_interaction",
+  "trigger": "A session initiates device interaction requiring compatibility and safety enforcement.",
+  "steps": [
+    "Device availability and compatibility are verified.",
+    "Secure communication channels are established.",
+    "Commands or data requests are issued.",
+    "Responses are validated and contextualized.",
+    "Interaction results are associated with the session."
+  ],
+  "completion_condition": "Device interaction completes successfully or fails safely.",
+  "relationships": [
+    {
+      "type": "uses",
+      "target_id": "orion:workflow:session_initialization_workflow",
+      "context": "Device interaction workflow uses session initialization to associate device interactions with session context."
+    }
+  ],
+  "source_document": "chunk 2, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.778,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

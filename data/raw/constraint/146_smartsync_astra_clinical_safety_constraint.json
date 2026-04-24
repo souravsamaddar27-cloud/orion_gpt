@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:constraint:smartsync_astra_clinical_safety_constraint",
+  "entity_type": "constraint",
+  "name": "SmartSync Astra Clinical Safety Constraint",
+  "aliases": [],
+  "description": "This constraint mandates that SmartSync Astra must prioritize clinical safety over technical optimization, speed, or convenience. It enforces explicit, conservative workflows and prohibits automation or shortcuts that could compromise patient safety. The constraint is regulatory in nature and ensures strict guarantees for device management in clinical environments.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "constraint_type": "regulatory",
+  "what_is_prevented": [
+    "does NOT optimize for speed or convenience alone",
+    "does NOT allow automation over explicit workflows",
+    "does NOT permit technical shortcuts that compromise clinical safety"
+  ],
+  "why_it_exists": "Clinical safety is paramount in device management workflows, requiring explicit, conservative operations and strict guarantees. This constraint exists to prevent unsafe optimizations and ensure accountability in clinical environments.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:workflow:smartsync_astra_device_management_workflow",
+      "context": "The clinical safety constraint limits workflow automation and enforces explicit steps."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:problem:safety_critical_device_management",
+      "context": "The constraint prevents unsafe device management practices and ensures regulatory compliance."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:problem:accountability_and_traceability_in_clinical_context",
+      "context": "Enforcing clinical safety enables accountability and traceability in clinical workflows."
+    }
+  ],
+  "source_document": "chunk 5, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

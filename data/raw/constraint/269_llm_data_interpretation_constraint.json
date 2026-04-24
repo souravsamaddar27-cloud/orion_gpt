@@ -1,0 +1,27 @@
+{
+  "entity_id": "orion:constraint:llm_data_interpretation_constraint",
+  "entity_type": "constraint",
+  "name": "LLM Data Interpretation Constraint",
+  "aliases": [],
+  "description": "LLM Data Interpretation Constraint prevents the LLM from inventing metrics, assuming clinical interpretation, or over-generalizing product capabilities. It ensures the LLM operates strictly within explicit data definitions, avoiding unsafe or misleading outputs. The boundary prohibits extrapolation beyond what is modeled, preserving clinical safety and trust.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT invent metrics",
+    "does NOT assume clinical interpretation",
+    "does NOT over-generalize product capabilities"
+  ],
+  "why_it_exists": "This constraint exists to preserve clinical safety and trust by ensuring the LLM does not hallucinate features or interpretations that are not explicitly defined or allowed.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:llm_data_model_explanation_capability",
+      "context": "This constraint limits the LLM Data Model Explanation Capability to prevent metric invention and clinical misinterpretation."
+    }
+  ],
+  "source_document": "chunk 11, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

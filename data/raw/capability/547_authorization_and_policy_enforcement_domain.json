@@ -1,0 +1,48 @@
+{
+  "entity_id": "orion:capability:authorization_and_policy_enforcement_domain",
+  "entity_type": "capability",
+  "name": "Authorization And Policy Enforcement Domain",
+  "aliases": [
+    "Authorization Domain",
+    "Policy Enforcement"
+  ],
+  "description": "The Authorization and Policy Enforcement Domain is a platform capability responsible for determining what authenticated actors are permitted to do within Orion. It owns policy definition and evaluation, role and attribute interpretation, least-privilege enforcement, context-aware authorization logic, policy versioning, and explainable authorization outcomes. It does not handle identity issuance, workflow sequencing, product feature logic, or UI feedback behavior. Authorization decisions are centralized, but enforcement occurs within individual products, preserving governance while allowing product autonomy.",
+  "owner": "orion:product:orion_platform",
+  "responsibility_class": "Decides what an authenticated actor is allowed to do.",
+  "what_it_owns": [
+    "Policy definition and evaluation",
+    "Role and attribute interpretation",
+    "Least-privilege enforcement",
+    "Context-aware authorization logic",
+    "Policy versioning and evolution",
+    "Explainable authorization outcomes"
+  ],
+  "what_it_does_not_own": [
+    "Identity issuance",
+    "Workflow sequencing",
+    "Product feature logic",
+    "UI feedback behavior"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:component:identity_integrity_guarantees",
+      "context": "Authorization and Policy Enforcement Domain enables Identity Integrity Guarantees by providing policy enforcement mechanisms."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:decision:centralized_authorization_decisions",
+      "context": "Authorization and Policy Enforcement Domain depends on the Centralized Authorization Decisions to maintain consistent governance."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:session_semantics_and_context_domain",
+      "context": "Authorization and Policy Enforcement Domain constrains session context to ensure authorization is context-aware."
+    }
+  ],
+  "source_document": "chunk 1, pages 0–30",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

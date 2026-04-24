@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:constraint:regulatory_alignment",
+  "entity_type": "constraint",
+  "name": "Regulatory Alignment",
+  "aliases": [],
+  "description": "Regulatory alignment is a strict constraint requiring that all platform behavior is explainable to regulators and that compliance requirements directly influence system architecture. Informal or undocumented behavior is prohibited, and compliance must be continuous rather than episodic. This constraint prevents the platform from operating in ways that cannot be validated or explained to regulatory bodies, ensuring systemic risk is minimized.",
+  "owner": "orion:product:platform",
+  "constraint_type": "regulatory",
+  "what_is_prevented": [
+    "does NOT allow informal or undocumented platform behavior",
+    "does NOT permit episodic compliance",
+    "does NOT allow non-explainable system actions"
+  ],
+  "why_it_exists": "Regulatory requirements are non-negotiable and must be met to avoid systemic risk and ensure platform predictability. Non-compliance risk is treated as a system risk, requiring continuous validation and explainability.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:platform",
+      "context": "Regulatory alignment constrains the platform's design and operation."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:separation_of_duties_and_oversight",
+      "context": "Regulatory alignment constrains oversight and role separation requirements."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:problem:regulatory_compliance_management",
+      "context": "Regulatory alignment addresses the challenge of continuous compliance management."
+    }
+  ],
+  "source_document": "chunk_20_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

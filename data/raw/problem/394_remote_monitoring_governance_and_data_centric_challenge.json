@@ -1,0 +1,42 @@
+{
+  "entity_id": "orion:problem:remote_monitoring_governance_and_data_centric_challenge",
+  "entity_type": "problem",
+  "name": "Remote Monitoring Governance and Data-Centric Challenge",
+  "aliases": [],
+  "description": "Remote monitoring systems must address the challenge of managing device-generated data in a governance-heavy, longitudinal context. The problem is difficult because it requires durable, scalable, and traceable data handling without real-time clinician interaction. Session-driven and latency-critical approaches are not suitable, creating boundaries for architectural choices and requiring cloud-first, asynchronous solutions.",
+  "owner": "orion:product:carelink_network",
+  "why_hard": [
+    "Requires durable and scalable data management",
+    "Must support governance-heavy workflows",
+    "Cannot rely on immediate clinician actions",
+    "Needs traceability over long periods"
+  ],
+  "consequences_without": [
+    "Loss of data traceability",
+    "Inability to scale monitoring across many devices",
+    "Failure to meet governance requirements",
+    "Potential gaps in longitudinal patient records"
+  ],
+  "how_solved": [
+    "Cloud-first architecture for scale and durability",
+    "Asynchronous workflows for longitudinal data access",
+    "Governance-centric design for traceability"
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_network",
+      "context": "This problem defines the architectural boundaries that CareLink Network must address for remote monitoring."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:no_real_time_safety_gates_constraint",
+      "context": "The challenge prevents CareLink Network from supporting real-time safety gates, enforcing asynchronous workflows."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

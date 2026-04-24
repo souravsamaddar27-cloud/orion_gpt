@@ -1,0 +1,39 @@
+{
+  "entity_id": "orion:data_concept:workflow_friction_metrics",
+  "entity_type": "component",
+  "name": "Workflow Friction Metrics",
+  "aliases": [],
+  "description": "Workflow Friction Metrics measure usability under safety constraints by tracking workflow interruptions, cancellations, and repeated steps. They identify complexity or poor guidance in user workflows, focusing solely on usability signals. These metrics do not reflect clinical or financial outcomes, maintaining a technical scope. The boundaries ensure only workflow inefficiencies are captured.",
+  "owner": "orion:product:smartsync_astra",
+  "represents": "The frequency and nature of workflow interruptions and inefficiencies.",
+  "key_attributes": [
+    "cancellation_count",
+    "step_repetition",
+    "workflow_id"
+  ],
+  "data_constraints": [
+    "Does not measure clinical or financial outcomes"
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:metrics_non_clinical_and_non_financial_scope",
+      "context": "Workflow Friction Metrics are limited by the constraint that excludes clinical and financial scope."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:product_data_anti_patterns_explicitly_avoided",
+      "context": "These metrics are designed to avoid data anti-patterns as specified by product constraints."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:llm_data_model_explanation_capability",
+      "context": "Workflow Friction Metrics depend on the LLM Data Model Explanation Capability for accurate explanation and attribution."
+    }
+  ],
+  "source_document": "chunk 10, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:capability:authorization_services",
+  "entity_type": "capability",
+  "name": "Authorization Services",
+  "aliases": [],
+  "description": "Authorization Services determine and enforce authorization decisions for product actions by evaluating submitted action context against platform policy. Products must enforce these decisions locally and communicate outcomes to users. The capability prohibits products from defining their own authorization rules, inferring permissions from past actions, bypassing authorization, or hard-coding role logic. Authorization Services maintain centralized, consistent, and secure access control, preventing fragmented or insecure product-level logic.",
+  "owner": "orion:product:platform",
+  "responsibility_class": "Determines and enforces authorization decisions for product actions.",
+  "what_it_owns": [
+    "Policy-based authorization decision",
+    "Action context evaluation"
+  ],
+  "what_it_does_not_own": [
+    "Local authorization rule definition",
+    "Permission inference from past actions",
+    "Authorization bypass",
+    "Hard-coded role logic"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:constraint:product_authorization_consumption_constraint",
+      "context": "Authorization Services enable the enforcement of the product authorization consumption constraint."
+    }
+  ],
+  "source_document": "chunk 11, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.778,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:constraint:every_interaction_must_be_attributable_and_auditable",
+  "entity_type": "constraint",
+  "name": "Attributable And Auditable Interactions",
+  "aliases": [
+    "Every Interaction Must Be Attributable And Auditable"
+  ],
+  "description": "This constraint requires all interactions within the CareLink SmartSync Azure Astra Application to be attributable to specific users or systems and auditable. It prevents anonymous or untraceable actions, ensuring accountability and regulatory compliance. The boundary enforces traceability for every clinical and operational event, supporting safety and oversight.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "constraint_type": "regulatory",
+  "what_is_prevented": [
+    "does NOT allow anonymous or untraceable interactions",
+    "does NOT permit actions without audit trails"
+  ],
+  "why_it_exists": "Regulatory requirements and clinical accountability demand that every interaction is traceable and auditable. This constraint exists to support compliance and safety in clinical workflows.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:failures_must_resolve_into_safe_explainable_states",
+      "context": "Auditable interactions support explainable failure states and accountability."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:system_must_be_evolvable_under_regulatory_constraints",
+      "context": "Traceability is required for regulatory evolution and compliance."
+    }
+  ],
+  "source_document": "chunk 11, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

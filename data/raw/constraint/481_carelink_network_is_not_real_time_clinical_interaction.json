@@ -1,0 +1,34 @@
+{
+  "entity_id": "orion:constraint:carelink_network_is_not_real_time_clinical_interaction",
+  "entity_type": "constraint",
+  "name": "CareLink Network Is Not Real-Time Clinical Interaction",
+  "aliases": [],
+  "description": "This constraint prohibits CareLink Network from supporting real-time clinician-to-device interaction. It excludes live device interrogation, immediate feedback, real-time workflow enforcement, millisecond-level guarantees, and instant device state confirmation. The boundary is absolute, ensuring asynchronous and latency-tolerant operation for safety and regulatory compliance.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT support live device interrogation",
+    "does NOT provide immediate clinician feedback loops",
+    "does NOT enforce real-time workflow",
+    "does NOT guarantee millisecond-level latency",
+    "does NOT confirm device state immediately"
+  ],
+  "why_it_exists": "Remote monitoring requires asynchronous operation to address clinical, safety, and regulatory concerns distinct from real-time device management. Real-time interaction is excluded to prevent unsafe or non-compliant use.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_network",
+      "context": "This constraint ensures CareLink Network remains asynchronous and avoids real-time clinical workflows."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:carelink_network_intentional_limitation",
+      "context": "This constraint reinforces the intentional limitation by prohibiting real-time clinical interaction."
+    }
+  ],
+  "source_document": "chunk 4, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

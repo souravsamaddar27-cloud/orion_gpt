@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:data_concept:authentication_failure_frequency",
+  "entity_type": "component",
+  "name": "Authentication Failure Frequency",
+  "aliases": [],
+  "description": "Authentication Failure Frequency is a metric tracking the rate of failed authentication attempts. It is used to detect early signs of security issues and assess the effectiveness of identity controls. The metric is limited to system-level health and does not reflect business outcomes.",
+  "responsibilities": [
+    "Monitor the frequency of failed authentication attempts",
+    "Support detection of security issues related to authentication"
+  ],
+  "non_responsibilities": [
+    "Measure business outcomes",
+    "Track successful authentication attempts"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:orion_platform",
+      "context": "Authentication Failure Frequency is monitored by the Orion Platform."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:data_concept:authentication_success_rate",
+      "context": "Authentication Failure Frequency tracks failures, contrasting with Authentication Success Rate."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.95,
+  "owner": "orion:product:orion_platform",
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

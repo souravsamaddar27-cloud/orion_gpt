@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:component:session_anchoring",
+  "entity_type": "component",
+  "name": "Session Anchoring",
+  "aliases": [],
+  "description": "Session Anchoring is a functional unit within SmartSync Astra that ties user actions and workflow steps to a specific authenticated session. It ensures that all clinical workflow activities are traceable to a session origin, preventing unauthorized or ambiguous actions. The component does not manage session persistence across platform boundaries or issue session tokens, focusing on session-level traceability.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Bind workflow actions to authenticated sessions",
+    "Enable traceability of user actions"
+  ],
+  "non_responsibilities": [
+    "Session persistence across platform boundaries",
+    "Issuing session tokens"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:component:identity_attribution",
+      "context": "Session Anchoring enables Identity Attribution by providing session context for user actions."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:component:audit_completeness",
+      "context": "Session Anchoring enables Audit Completeness by ensuring actions are tied to authenticated sessions."
+    }
+  ],
+  "source_document": "chunk_4_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "entity_id": "orion:constraint:application_agnostic_platform_constraint",
+  "entity_type": "constraint",
+  "name": "Application-Agnostic Platform Constraint",
+  "aliases": [
+    "Platform Agnostic Constraint"
+  ],
+  "description": "The Application-Agnostic Platform Constraint requires Orion to avoid assumptions about the presence or requirements of any specific product. This ensures platform stability and prevents failures in individual products from destabilizing Orion. The constraint prohibits ownership of product-specific workflows or clinical logic, maintaining platform independence.",
+  "owner": "orion:product:orion_platform",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "Does NOT assume presence of any specific product",
+    "Does NOT depend on product-specific workflows",
+    "Does NOT destabilize if a product fails"
+  ],
+  "why_it_exists": "This constraint ensures Orion remains stable and usable by multiple products, regardless of individual product failures or requirements.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:decision:strict_dependency_direction_between_platform_and_products",
+      "context": "The application-agnostic constraint constrains the decision to enforce strict dependency direction between platform and products."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:audit_and_traceability_mechanisms",
+      "context": "The constraint depends on audit and traceability mechanisms to ensure platform independence and accountability."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:platform_level_security_and_compliance_enforcement",
+      "context": "The constraint constrains platform-level security enforcement to avoid product-specific logic."
+    }
+  ],
+  "source_document": "chunk_27_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

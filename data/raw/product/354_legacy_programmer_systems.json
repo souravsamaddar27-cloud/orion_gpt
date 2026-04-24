@@ -1,0 +1,24 @@
+{
+  "entity_id": "orion:product:legacy_programmer_systems",
+  "entity_type": "product",
+  "name": "Legacy Programmer Systems",
+  "aliases": [],
+  "description": "Legacy Programmer Systems are older Orion products that provide device programming and management in environments lacking strict session or real-time safety enforcement. Operating under transitional architectures, these systems support gradual migration to newer platforms, but their mixed maturity introduces variability and limits platform consistency. They do not enforce modern safety constraints, making them suitable for legacy contexts but less reliable for edge deployments.",
+  "product_type": "legacy_system",
+  "orion_tier": "stub",
+  "deployment_model": "edge",
+  "status": "legacy",
+  "purpose": "Legacy Programmer Systems address device programming and management needs in transitional environments where platform consistency and modern safety requirements are not fully enforced. They provide support during migration to newer architectures.",
+  "relationships": [
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "Legacy Programmer Systems coexist with SmartSync Astra but lack strict session and safety enforcement."
+    }
+  ],
+  "source_document": "chunk 13, pages 0–0",
+  "confidence": 0.8,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.753,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

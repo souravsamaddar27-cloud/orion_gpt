@@ -1,0 +1,34 @@
+{
+  "entity_id": "orion:capability:observability_across_products",
+  "entity_type": "capability",
+  "name": "Observability Across Products",
+  "aliases": [],
+  "description": "Observability Across Products is a platform capability that delivers centralized monitoring and visibility across product boundaries. It enables detection and analysis of issues spanning multiple products, preventing siloed observability and supporting operational safety at scale. This capability does not provide product-specific monitoring or clinical observability, ensuring its focus remains on cross-product concerns.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "responsibility_class": "Provides cross-product observability and monitoring.",
+  "what_it_owns": [
+    "Central monitoring",
+    "Cross-product visibility"
+  ],
+  "what_it_does_not_own": [
+    "Product-specific monitoring",
+    "Clinical observability"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:product:orion_cloud_platform_services",
+      "context": "Enables the platform to deliver global observability and operational safety."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:controlled_and_secure_integration_patterns",
+      "context": "Constrains integration patterns by providing visibility into cross-product interactions."
+    }
+  ],
+  "source_document": "chunk 10, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

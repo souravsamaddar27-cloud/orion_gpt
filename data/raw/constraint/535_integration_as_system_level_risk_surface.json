@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:integration_as_system_level_risk_surface",
+  "entity_type": "constraint",
+  "name": "Integration As System-Level Risk Surface",
+  "aliases": [],
+  "description": "Integration As System-Level Risk Surface is a boundary constraint establishing that integration with external systems is a system-level risk, not a product feature. Products are prevented from independently managing external integrations, which must be governed by platform-level controls. Only the platform can enforce secure integration contracts, ensuring security and compliance.",
+  "owner": "orion:product:platform",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "Products do NOT independently manage external integrations",
+    "Products do NOT bypass platform integration controls"
+  ],
+  "why_it_exists": "Integration with external systems introduces risks that span the ecosystem. Platform-level governance is required to enforce security, compliance, and contract consistency.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:secure_api_gateway_and_integration_governance",
+      "context": "Integration As System-Level Risk Surface constrains Secure API Gateway And Integration Governance by requiring platform-level control."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:problem:unsafe_integration_patterns_with_external_systems",
+      "context": "Integration As System-Level Risk Surface constrains Unsafe Integration Patterns With External Systems by preventing independent product integrations."
+    }
+  ],
+  "source_document": "chunk_17_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

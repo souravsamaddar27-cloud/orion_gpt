@@ -1,0 +1,39 @@
+{
+  "entity_id": "orion:constraint:metrics_non_clinical_and_non_financial_scope",
+  "entity_type": "constraint",
+  "name": "Metrics Non-Clinical and Non-Financial Scope",
+  "aliases": [],
+  "description": "This constraint ensures that SmartSync Astra metrics do not represent clinical outcomes, patient health improvement, therapy effectiveness, clinician skill or behavior quality, or financial performance. Metrics are strictly limited to technical and usability aspects, excluding any direct measurement of clinical or financial impact. The boundary is enforced to maintain regulatory compliance and clear product scope.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT represent clinical outcomes",
+    "does NOT represent patient health improvement",
+    "does NOT represent therapy effectiveness",
+    "does NOT represent clinician skill or behavior quality",
+    "does NOT represent financial performance"
+  ],
+  "why_it_exists": "The product scope is limited to technical and usability metrics, avoiding clinical and financial domains to ensure clear boundaries and regulatory compliance.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:failure_classification_metrics",
+      "context": "This constraint limits Failure Classification Metrics to technical scope only."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:workflow_friction_metrics",
+      "context": "This constraint restricts Workflow Friction Metrics to usability signals, excluding clinical and financial outcomes."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:configuration_stability_metrics",
+      "context": "This constraint ensures Configuration Stability Metrics do not include clinical or financial results."
+    }
+  ],
+  "source_document": "chunk 10, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

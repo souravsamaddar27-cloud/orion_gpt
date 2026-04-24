@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:constraint:handling_duplicate_partial_and_late_data",
+  "entity_type": "constraint",
+  "name": "Handling Duplicate, Partial, And Late Data",
+  "aliases": [],
+  "description": "Handling Duplicate, Partial, And Late Data is a constraint in CareLink Network that governs explicit detection and logical collapsing of duplicate data using idempotency keys, marking partial data without silent merges, and accepting valid late data. Audit trails are preserved, and unsafe merges or silent data loss are prevented. This ensures data integrity and traceability, especially in asynchronous environments.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT merge partial data silently",
+    "does NOT physically collapse duplicate data",
+    "does NOT reject late data if valid"
+  ],
+  "why_it_exists": "Explicit handling of data anomalies ensures auditability and prevents unsafe data merges or silent loss. This maintains data integrity and traceability.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_network",
+      "context": "This constraint limits CareLink Network's handling of duplicate, partial, and late data to preserve auditability."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:data_concept:lifecycle_metadata",
+      "context": "Handling of duplicate, partial, and late data depends on Lifecycle Metadata for audit trails and validation."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:data_lifecycle_anti_patterns_explicitly_prevented",
+      "context": "This constraint contrasts with broader anti-pattern prevention by focusing on specific data anomalies."
+    }
+  ],
+  "source_document": "chunk 17, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

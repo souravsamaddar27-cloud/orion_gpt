@@ -1,0 +1,46 @@
+{
+  "entity_id": "orion:problem:safety_critical_device_management",
+  "entity_type": "problem",
+  "name": "Safety-Critical Device Management",
+  "aliases": [],
+  "description": "Safety-critical device management in real-time clinical settings requires strict guarantees, explicit workflows, and conservative operations. The problem is bounded by regulatory and clinical safety constraints, making technical shortcuts or automation unacceptable. Without these measures, clinical trust, accountability, and regulatory compliance would be compromised, leading to unsafe device operations.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "why_hard": [
+    "Requires strict clinical safety guarantees",
+    "Must operate under hybrid edge-cloud constraints",
+    "Cannot rely on automation or speed optimizations"
+  ],
+  "consequences_without": [
+    "Clinical trust and accountability would be compromised",
+    "Unsafe device operations could occur",
+    "Regulatory compliance failures"
+  ],
+  "how_solved": [
+    "Explicit, conservative workflows",
+    "Prioritizing safety and accountability",
+    "Strict enforcement of regulatory constraints"
+  ],
+  "problem_domain": "clinical device management",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:smartsync_astra_clinical_safety_constraint",
+      "context": "Safety-critical device management depends on regulatory constraints to ensure safe operations."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:workflow:smartsync_astra_device_management_workflow",
+      "context": "The device management workflow solves the safety-critical device management problem."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_smartsync_azure_astra_application",
+      "context": "The safety-critical nature of device management constrains the application's design and operation."
+    }
+  ],
+  "source_document": "chunk 5, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

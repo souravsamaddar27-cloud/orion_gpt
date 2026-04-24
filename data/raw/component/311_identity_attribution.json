@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:component:identity_attribution",
+  "entity_type": "component",
+  "name": "Identity Attribution",
+  "aliases": [],
+  "description": "Identity Attribution is a component in SmartSync Astra responsible for associating actions and workflow events with specific user identities. It provides clear attribution for audit and control purposes, ensuring that every action is linked to a known user. The component does not issue identities or manage authentication, focusing solely on attribution for compliance.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Associate workflow actions with user identities",
+    "Support audit completeness"
+  ],
+  "non_responsibilities": [
+    "Issuing user identities",
+    "Managing authentication"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:component:audit_completeness",
+      "context": "Identity Attribution enables Audit Completeness by providing user attribution for audit records."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:session_anchoring",
+      "context": "Identity Attribution depends on Session Anchoring for session context in attribution."
+    }
+  ],
+  "source_document": "chunk_4_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

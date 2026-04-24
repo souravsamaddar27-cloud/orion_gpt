@@ -1,0 +1,47 @@
+{
+  "entity_id": "orion:decision:explicit_workflow_engines_instead_of_ad_hoc_logic",
+  "entity_type": "decision",
+  "name": "Explicit Workflow Engines Instead Of Ad-Hoc Logic",
+  "aliases": [],
+  "description": "This decision requires clinical workflows to be encoded explicitly, prohibiting implicit or ad-hoc logic. Explicit modeling prevents unsafe sequencing, improves explainability, and enables deterministic enforcement. The constraint is that UI-driven logic and free-form action execution are not permitted, resulting in more rigid workflows and higher upfront modeling effort.",
+  "owner": "orion:product:clinical_workflow_engine",
+  "decision_statement": "Encode clinical workflows explicitly rather than implicitly.",
+  "rationale": [
+    "Prevents unsafe sequencing",
+    "Improves explainability",
+    "Simplifies validation",
+    "Enables deterministic enforcement",
+    "Reduces hidden coupling"
+  ],
+  "tradeoffs_accepted": [
+    "More rigid workflows",
+    "Higher upfront modeling effort"
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "UI-driven logic",
+      "rejection_reason": "UI-driven logic lacks explicit sequencing and validation."
+    },
+    {
+      "option": "Free-form action execution",
+      "rejection_reason": "Free-form action execution increases risk of unsafe or unpredictable behavior."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:clinical_workflow_engine",
+      "context": "This decision constrains the Clinical Workflow Engine by requiring explicit workflow modeling and prohibiting ad-hoc logic."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:decision:fail_safe_over_fail_available_behavior",
+      "context": "This decision contrasts with fail-safe prioritization, as one focuses on explicit workflow modeling and the other on safety."
+    }
+  ],
+  "source_document": "chunk_14_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

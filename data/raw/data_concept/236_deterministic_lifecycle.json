@@ -1,0 +1,22 @@
+{
+  "entity_id": "orion:data_concept:deterministic_lifecycle",
+  "entity_type": "data_concept",
+  "name": "Deterministic Lifecycle",
+  "aliases": [],
+  "description": "Deterministic Lifecycle refers to the predictable and governed progression of data states within SmartSync Astra. Data transitions follow defined rules, preventing non-deterministic or ambiguous state changes. The constraint is that all state changes must be controlled and traceable, ensuring data integrity throughout its lifecycle.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "concept_type": "lifecycle_state",
+  "represents": "The controlled and predictable sequence of data state changes in the application.",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:data_concept:safety_aware_data_handling",
+      "context": "Deterministic lifecycle depends on safety-aware data handling to ensure safe state transitions."
+    }
+  ],
+  "source_document": "chunk 5, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

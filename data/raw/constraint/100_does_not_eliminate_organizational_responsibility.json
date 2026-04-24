@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:constraint:does_not_eliminate_organizational_responsibility",
+  "entity_type": "constraint",
+  "name": "Does Not Eliminate Organizational Responsibility",
+  "aliases": [],
+  "description": "This constraint clarifies that Orion Platform does not replace essential organizational functions such as governance, training, or oversight. Human accountability and process discipline remain necessary, as the platform enforces only technical boundaries. Orion does not educate or substitute for organizational culture, ensuring that misuse is still possible without proper controls.",
+  "owner": "orion:product:orion_platform",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT replace governance",
+    "does NOT replace training",
+    "does NOT replace oversight"
+  ],
+  "why_it_exists": "This constraint ensures that organizational responsibilities such as governance and training are not delegated to the platform. It maintains the need for human accountability and process discipline.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion_platform",
+      "context": "This constraint limits the platform's role, ensuring organizational responsibilities remain outside its scope."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:prevents_overclaiming_and_speculative_answers",
+      "context": "Both constraints define platform boundaries, but this one focuses on organizational responsibility while the other addresses technical reasoning."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:decision:platform_vs_product_distinction",
+      "context": "This constraint supports the decision to distinguish platform from product by clarifying platform limitations."
+    }
+  ],
+  "source_document": "chunk_26_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

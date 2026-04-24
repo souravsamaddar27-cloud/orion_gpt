@@ -1,0 +1,35 @@
+{
+  "entity_id": "orion:constraint:deterministic_incident_response_and_recovery",
+  "entity_type": "constraint",
+  "name": "Deterministic Incident Response and Recovery",
+  "aliases": [
+    "Deterministic Incident Response",
+    "Deterministic Recovery"
+  ],
+  "description": "Deterministic Incident Response and Recovery requires all emergency measures to be logged and recovery paths to be deterministic. Incident response processes must not bypass established controls, ensuring all actions are auditable and repeatable. This prevents ad hoc or untraceable interventions during incidents, supporting compliance and post-incident analysis. The boundary is that all responses must be predictable and traceable.",
+  "owner": "orion:product:orion",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow incident response to bypass controls",
+    "does NOT permit unlogged emergency measures",
+    "does NOT allow non-deterministic recovery paths"
+  ],
+  "why_it_exists": "This constraint ensures that incident response and recovery actions are always traceable and predictable, supporting compliance and post-incident analysis.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:hallucination_control_layer_for_llm",
+      "context": "Deterministic incident response constrains LLM behavior to ensure emergency actions are logged and repeatable."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:explicit_security_non_goals",
+      "context": "Deterministic incident response constrains explicit security non-goals by enforcing traceability."
+    }
+  ],
+  "source_document": "chunk 21, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

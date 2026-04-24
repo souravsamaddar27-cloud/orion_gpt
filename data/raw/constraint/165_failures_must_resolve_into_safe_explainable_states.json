@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:constraint:failures_must_resolve_into_safe_explainable_states",
+  "entity_type": "constraint",
+  "name": "Failures Resolve Into Safe Explainable States",
+  "aliases": [
+    "Failures Must Resolve Into Safe Explainable States"
+  ],
+  "description": "This constraint mandates that any failure within the CareLink SmartSync Azure Astra Application must result in a safe and explainable state. It prevents ambiguous or unsafe failure modes, ensuring clinicians can understand and respond appropriately. The boundary guarantees predictable and transparent error handling, prohibiting unexplained or unpredictable error conditions.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow failures to result in unsafe or ambiguous states",
+    "does NOT permit unexplained or unpredictable error conditions"
+  ],
+  "why_it_exists": "Clinical systems must handle failures in a way that preserves safety and provides clear explanations. This constraint exists to ensure predictable and transparent error handling for clinicians.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:edge_execution_is_mandatory_for_certain_behaviors",
+      "context": "Safe failure states depend on mandatory edge execution for critical behaviors."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:cloud_services_must_never_be_on_the_critical_path_for_safety",
+      "context": "Safe failure states require exclusion of cloud services from safety-critical paths."
+    }
+  ],
+  "source_document": "chunk 11, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

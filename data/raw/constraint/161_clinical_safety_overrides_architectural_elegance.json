@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:clinical_safety_overrides_architectural_elegance",
+  "entity_type": "constraint",
+  "name": "Clinical Safety Overrides Architectural Elegance",
+  "aliases": [],
+  "description": "Clinical Safety Overrides Architectural Elegance mandates that clinical safety is prioritized above architectural elegance in all design decisions for the SmartSync Astra application. It prevents adoption of approaches that may be architecturally optimal but compromise patient safety or regulatory compliance. This boundary ensures safety considerations are never subordinated to technical aesthetics and is enforced throughout the application's lifecycle.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow architectural decisions that compromise clinical safety",
+    "does NOT permit elegance to override safety requirements"
+  ],
+  "why_it_exists": "Clinical systems must ensure patient safety and regulatory compliance, which takes precedence over technical or architectural preferences. This constraint exists to guarantee that all design choices are filtered through a safety-first lens.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:problem:proving_orion_in_clinical_contexts",
+      "context": "This constraint shapes the problem by requiring safety-first design, limiting architectural flexibility."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_smartsync_azure_astra_application",
+      "context": "The constraint restricts the application's design choices to prioritize clinical safety."
+    }
+  ],
+  "source_document": "chunk 11, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

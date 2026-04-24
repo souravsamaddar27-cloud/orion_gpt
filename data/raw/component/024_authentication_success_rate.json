@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:data_concept:authentication_success_rate",
+  "entity_type": "component",
+  "name": "Authentication Success Rate",
+  "aliases": [],
+  "description": "Authentication Success Rate is a platform-level metric indicating the proportion of successful authentication attempts. It reflects the effectiveness of identity mechanisms and serves as an early indicator of potential security issues. This metric does not measure business performance and is bounded to system health and reliability.",
+  "responsibilities": [
+    "Track the percentage of successful authentication attempts",
+    "Provide early warning of authentication-related security issues"
+  ],
+  "non_responsibilities": [
+    "Measure business performance",
+    "Assess user satisfaction"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:orion_platform",
+      "context": "Authentication Success Rate is calculated and reported by the Orion Platform."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:data_concept:authentication_failure_frequency",
+      "context": "Authentication Success Rate measures successful attempts, while Authentication Failure Frequency tracks failures."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.95,
+  "owner": "orion:product:orion_platform",
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

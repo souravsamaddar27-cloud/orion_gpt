@@ -1,0 +1,41 @@
+{
+  "entity_id": "orion:capability:secure_integration_api_governance",
+  "entity_type": "capability",
+  "name": "Secure Integration And API Governance",
+  "aliases": [
+    "API Governance",
+    "Secure Integration"
+  ],
+  "description": "Secure Integration And API Governance is a platform capability that manages API ingress and egress, authenticates external systems, authorizes integration actions, and enforces contract-based interfaces. It governs data exposure, versioning, and ensures isolation from external failures. Products are strictly prohibited from integrating externally without platform mediation, maintaining a secure boundary for all integrations.",
+  "owner": "orion:product:platform",
+  "responsibility_class": "Governs secure integration, API access, and external system interactions for all products.",
+  "what_it_owns": [
+    "API ingress and egress control",
+    "Authentication of external systems",
+    "Authorization of integration actions",
+    "Contract-based interface enforcement",
+    "Data exposure governance",
+    "Versioning and deprecation rules",
+    "Isolation from external failures"
+  ],
+  "what_it_does_not_own": [
+    "Direct external integration by products"
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:isolation_from_external_failures",
+      "context": "Secure Integration And API Governance enforces isolation from external failures by prohibiting direct external integration."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:trust_boundaries_security_posture_enforcement",
+      "context": "Secure Integration And API Governance relies on trust boundaries and security posture enforcement to define secure communication standards."
+    }
+  ],
+  "source_document": "chunk 6, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

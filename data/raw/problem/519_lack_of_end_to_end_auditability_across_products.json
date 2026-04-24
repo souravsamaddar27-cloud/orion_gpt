@@ -1,0 +1,51 @@
+{
+  "entity_id": "orion:problem:lack_of_end_to_end_auditability_across_products",
+  "entity_type": "problem",
+  "name": "Lack Of End-To-End Auditability Across Products",
+  "aliases": [
+    "Audit Fragmentation",
+    "Incomplete Audit Coverage"
+  ],
+  "description": "This problem arises when audit logs are fragmented, inconsistent, or incomplete due to the absence of a platform-level audit mechanism. Without centralized auditability, events cannot be correlated, gaps appear under failure, and regulatory defensibility collapses. The boundary is that auditability must span all products for forensic and compliance needs. This issue undermines trust in system records and makes forensic reconstruction impossible.",
+  "owner": "orion:product:platform",
+  "why_hard": [
+    "Events cannot be correlated across systems",
+    "Audit gaps appear under failure conditions",
+    "Forensic reconstruction becomes impossible",
+    "Regulatory defensibility collapses",
+    "Trust in system records erodes"
+  ],
+  "consequences_without": [
+    "Forensic reconstruction becomes impossible",
+    "Regulatory defensibility collapses",
+    "Trust in system records erodes"
+  ],
+  "how_solved": [
+    "Provides a shared audit event model",
+    "Enforces audit generation for sensitive actions",
+    "Centralizes audit storage and integrity guarantees",
+    "Preserves context (identity, time, intent)"
+  ],
+  "relationships": [
+    {
+      "type": "solves",
+      "target_id": "orion:capability:audit_generation_for_sensitive_actions",
+      "context": "Centralized audit generation solves the problem of fragmented auditability by enforcing shared audit models."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:audit_must_be_append_only_immutable_and_global",
+      "context": "The need for end-to-end auditability constrains audit log properties to be append-only, immutable, and global."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:authorization_must_be_governed_not_embedded",
+      "context": "Solving auditability depends on centralized authorization governance to ensure consistent audit policies."
+    }
+  ],
+  "source_document": "chunk_14_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

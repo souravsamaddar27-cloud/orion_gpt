@@ -1,0 +1,25 @@
+{
+  "entity_id": "orion:constraint:authorization_decision_reuse_constraint",
+  "entity_type": "constraint",
+  "name": "Authorization Decision Reuse Constraint",
+  "aliases": [],
+  "description": "Authorization Decision Reuse Constraint prevents the reuse of authorization decisions across contexts, requiring explicit evaluation for each operational context. This limitation ensures context-specific access control and prevents unintended privilege escalation. The constraint restricts the system from sharing authorization results between different contexts.",
+  "owner": "orion:data_concept:authorization_decision_record",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT reuse authorization decisions across contexts"
+  ],
+  "why_it_exists": "To prevent unintended privilege escalation and ensure context-specific access control.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:authorization_decision_record",
+      "context": "Authorization Decision Reuse Constraint constrains Authorization Decision Record by enforcing context-specific evaluation."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.778,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

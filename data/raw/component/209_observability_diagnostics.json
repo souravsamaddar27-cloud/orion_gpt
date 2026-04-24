@@ -1,0 +1,45 @@
+{
+  "entity_id": "orion:component:observability_diagnostics",
+  "entity_type": "component",
+  "name": "Observability Diagnostics",
+  "aliases": [
+    "Diagnostics",
+    "Observability Module"
+  ],
+  "description": "The Observability Diagnostics component provides insight into SmartSync Astra behavior for operators and engineers. It emits logs and metrics, supports troubleshooting, correlates events across components, detects abnormal behavior, and supports incident analysis. The component does not own audit compliance, clinical alerts, or real-time decision-making. Its scope is limited to observability and diagnostics, not compliance or clinical alerting.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Emitting logs and metrics",
+    "Supporting troubleshooting",
+    "Correlating events across components",
+    "Detecting abnormal behavior",
+    "Supporting incident analysis"
+  ],
+  "non_responsibilities": [
+    "Audit compliance",
+    "Clinical alerts",
+    "Real-time decision-making"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:explicit_component_dependency_rules",
+      "context": "Observability Diagnostics must comply with explicit dependency rules to ensure safe event correlation and analysis."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:component:failure_detection_recovery_coordinator",
+      "context": "Observability Diagnostics uses Failure Detection & Recovery Coordinator to support incident analysis and troubleshooting."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:component:audit_traceability_publisher",
+      "context": "Observability Diagnostics provides operational insight, while Audit Traceability Publisher focuses on audit event emission."
+    }
+  ],
+  "source_document": "chunk_22_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:03:27+00:00"
+}

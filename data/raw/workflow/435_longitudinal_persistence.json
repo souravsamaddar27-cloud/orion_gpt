@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:workflow:longitudinal_persistence",
+  "entity_type": "workflow",
+  "name": "Longitudinal Persistence",
+  "aliases": [],
+  "description": "Longitudinal Persistence is a workflow that ensures contextualized data is persisted for long-term use with append-oriented storage and temporal ordering. Historical data is immutable by default, and mutations are strictly controlled and auditable. The workflow enforces retention policies and prohibits alteration of historical data except through auditable mutations, maintaining data integrity and compliance boundaries.",
+  "owner": "orion:product:remote_monitoring_platform",
+  "trigger": "Contextualized data is ready for long-term storage.",
+  "steps": [
+    "Append contextualized data to storage",
+    "Preserve logical temporal ordering",
+    "Control and audit mutations",
+    "Enforce retention policies"
+  ],
+  "completion_condition": "Data is stored with temporal integrity and retention policies enforced.",
+  "relationships": [
+    {
+      "type": "uses",
+      "target_id": "orion:constraint:longitudinal_data_immutability_constraint",
+      "context": "The workflow relies on immutability constraints to ensure only auditable mutations are allowed."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:workflow:clinician_review_and_access",
+      "context": "Longitudinal persistence enables downstream review workflows by maintaining data integrity."
+    }
+  ],
+  "source_document": "chunk_16_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

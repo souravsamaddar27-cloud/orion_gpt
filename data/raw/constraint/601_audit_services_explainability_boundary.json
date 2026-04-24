@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:constraint:audit_services_explainability_boundary",
+  "entity_type": "constraint",
+  "name": "Audit Services Explainability Boundary",
+  "aliases": [],
+  "description": "The Audit Services Explainability Boundary constraint requires that any action needing later explainability must involve platform audit services. Products are prohibited from storing audit logs locally, modifying audit records, or skipping audit for minor actions. Audit must not be treated as best-effort logging, ensuring explainable and durable audit trails with platform involvement for integrity and coverage.",
+  "owner": "orion:product:platform",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT store audit logs locally",
+    "does NOT modify audit records",
+    "does NOT skip audit for minor actions",
+    "does NOT treat audit as best-effort logging"
+  ],
+  "why_it_exists": "Audit trails must be explainable and durable, requiring platform involvement to ensure integrity and coverage.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:integration_services",
+      "context": "Audit Services Explainability Boundary ensures that all integrations are auditable and cannot bypass platform audit."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:observability_services",
+      "context": "Audit explainability relies on Observability Services for visibility and correlation across products."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

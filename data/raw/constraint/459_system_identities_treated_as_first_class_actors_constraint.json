@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:constraint:system_identities_treated_as_first_class_actors_constraint",
+  "entity_type": "constraint",
+  "name": "System Identities Treated as First-Class Actors Constraint",
+  "aliases": [
+    "System Identity Accountability",
+    "First-Class System Actor"
+  ],
+  "description": "This constraint ensures that system identities in CareLink Network are subject to the same verification and access controls as user identities. Automated or system-level actions must be fully accountable and cannot bypass identity enforcement. The mechanism enforces boundaries so privileged system actions require proper identity validation, preventing unauthorized access and maintaining consistent security standards.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow system identities to bypass access controls"
+  ],
+  "why_it_exists": "Treating system identities as first-class actors ensures consistent enforcement and accountability for all actions, whether human or automated.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:never_trust_cached_inferred_or_device_asserted_identity_cons",
+      "context": "System identities must be directly verified, not trusted based on device assertion or inference."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:role_changes_affect_historical_access_rights_constraint",
+      "context": "System identities are subject to access rights updates after role changes, ensuring no privileged bypass."
+    }
+  ],
+  "source_document": "chunk 20, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

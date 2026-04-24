@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:product:in_clinic_interaction_products",
+  "entity_type": "product",
+  "name": "In-Clinic Interaction Products",
+  "aliases": [
+    "Programmer-Centric Tools",
+    "Session-Driven Tools"
+  ],
+  "description": "In-Clinic Interaction Products are application tools used by clinicians during in-person sessions, providing device-specific interaction logic and real-time user engagement. They focus on workflows within clinical environments and depend on Orion for session management, identity, authorization, and audit. These products are constrained to scenarios requiring direct clinician involvement and do not support remote asynchronous workflows, ensuring traceability and compliance in clinical settings.",
+  "product_type": "application",
+  "orion_tier": "tier_1",
+  "deployment_model": "edge",
+  "status": "active",
+  "purpose": "Addresses secure, real-time device interaction and workflow management in clinical settings, solving the problem of coordinating clinician-driven sessions with robust session management and traceability.",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:session_management",
+      "context": "Requires session management to coordinate and track clinician-driven sessions."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:identity_and_authorization",
+      "context": "Relies on identity and authorization for secure access control during clinical workflows."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:audit_and_traceability",
+      "context": "Uses audit and traceability to ensure compliance and operational review of in-clinic interactions."
+    }
+  ],
+  "source_document": "chunk 28, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

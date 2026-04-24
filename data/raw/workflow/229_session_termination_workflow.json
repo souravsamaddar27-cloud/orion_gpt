@@ -1,0 +1,39 @@
+{
+  "entity_id": "orion:workflow:session_termination_workflow",
+  "entity_type": "workflow",
+  "name": "Session Termination Workflow",
+  "aliases": [],
+  "description": "The Session Termination Workflow manages the orderly closure of a clinician session, either when ended by the clinician or due to timeout. It ensures audit completeness and resource release, but does not handle abnormal terminations such as crashes or power loss. The workflow is constrained by invariants requiring safe and authorized closure.",
+  "owner": "orion:product:smartsync_astra",
+  "trigger": "Clinician ends session or session times out.",
+  "steps": [
+    "Verify no active unsafe operations",
+    "Close device communication",
+    "Finalize session state",
+    "Emit session-end audit",
+    "Release resources"
+  ],
+  "completion_condition": "Session state is finalized, audit emitted, and resources released.",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:workflow_invariants",
+      "context": "Session termination depends on workflow invariants to ensure only authorized and safe closure occurs."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:workflow:abnormal_session_termination_workflow",
+      "context": "Session termination workflow contrasts with abnormal session termination by handling normal session ends rather than unexpected failures."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:workflow:audit_event_generation_workflow",
+      "context": "Session termination uses audit event generation to ensure audit completeness at session end."
+    }
+  ],
+  "source_document": "chunk 4, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

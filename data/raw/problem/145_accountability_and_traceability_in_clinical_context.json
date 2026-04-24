@@ -1,0 +1,45 @@
+{
+  "entity_id": "orion:problem:accountability_and_traceability_in_clinical_context",
+  "entity_type": "problem",
+  "name": "Accountability And Traceability In Clinical Context",
+  "aliases": [],
+  "description": "This problem centers on ensuring that every action within clinical workflows is attributable and reconstructable, preventing ambiguous responsibility and untraceable actions that could compromise patient safety and organizational integrity. The challenge is heightened by the need to preserve clinical intent and context, requiring explicit session boundaries and auditability. The constraint is that all actions must be traceable within a session, with no gaps in accountability. Solutions must address attribution, session management, and reconstructability.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "why_hard": [
+    "Ambiguous responsibility can lead to errors",
+    "Untraceable actions compromise safety",
+    "Clinical intent must be preserved in context"
+  ],
+  "consequences_without": [
+    "Patients and clinicians are unprotected",
+    "Actions cannot be reconstructed after the fact",
+    "Clinical workflows lack accountability"
+  ],
+  "how_solved": [
+    "Every action is attributable to a clinician",
+    "Actions occur within bounded sessions",
+    "Changes can be reconstructed"
+  ],
+  "relationships": [
+    {
+      "type": "solves",
+      "target_id": "orion:product:carelink_smartsync_azure_astra_application",
+      "context": "CareLink SmartSync Azure Astra Application is designed to solve accountability and traceability challenges in clinical workflows."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:workflow:smartsync_astra_device_management_workflow",
+      "context": "The requirement for accountability and traceability constrains the workflow steps and audit mechanisms."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:smartsync_astra_clinical_safety_constraint",
+      "context": "Accountability and traceability depend on the enforcement of clinical safety constraints."
+    }
+  ],
+  "source_document": "chunk 4, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

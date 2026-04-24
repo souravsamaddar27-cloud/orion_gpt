@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:capability:configuration_policy_control_plane",
+  "entity_type": "capability",
+  "name": "Configuration And Policy Control Plane",
+  "aliases": [
+    "Configuration Control Plane",
+    "Policy Control Plane"
+  ],
+  "description": "Configuration And Policy Control Plane is a platform capability responsible for managing central configuration definitions, policy rollout, validation, and deterministic rollout and rollback. It maintains configuration audit trails and handles regional and regulatory variation, preventing configuration drift. This capability governs platform constraints but does not manage product features, ensuring consistent policy enforcement.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "responsibility_class": "Manages centralized configuration and policy enforcement across products.",
+  "what_it_owns": [
+    "Central configuration definitions",
+    "Policy rollout and validation",
+    "Deterministic rollout and rollback",
+    "Configuration audit trails",
+    "Regional and regulatory variation handling",
+    "Prevention of configuration drift"
+  ],
+  "what_it_does_not_own": [
+    "Feature management"
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:no_product_workflow_logic",
+      "context": "Configuration And Policy Control Plane does not manage product workflow logic, ensuring workflow remains product-specific."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:capability:observability_system_level_visibility",
+      "context": "Configuration And Policy Control Plane enables observability by enforcing consistent configuration and policy standards."
+    }
+  ],
+  "source_document": "chunk 7, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

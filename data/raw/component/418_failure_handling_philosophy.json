@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:component:failure_handling_philosophy",
+  "entity_type": "component",
+  "name": "Failure Handling Philosophy",
+  "aliases": [],
+  "description": "Failure Handling Philosophy is a subsystem in CareLink Network that defines how the system responds to delayed, corrupted, partial, or lost data. It accepts delayed data, treats corrupted data as unacceptable, and considers lost data a serious incident. Failures trigger retries, reconciliation, and audit events, but do not halt workflows immediately. The component depends on eventual consistency to allow asynchronous recovery and reconciliation.",
+  "owner": "orion:product:carelink_network",
+  "responsibilities": [
+    "Triggers retries, reconciliation, and audit events upon failure",
+    "Accepts delayed data and recovers from partial ingestion"
+  ],
+  "non_responsibilities": [
+    "Does not halt workflows immediately upon failure",
+    "Does not accept corrupted or lost data without incident"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:eventual_consistency",
+      "context": "Failure Handling Philosophy depends on Eventual Consistency to allow asynchronous recovery and reconciliation."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:workflow:remote_device_data_flow",
+      "context": "Failure Handling Philosophy enables Remote Device Data Flow by ensuring failures are handled without immediate workflow halts."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

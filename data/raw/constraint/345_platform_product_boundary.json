@@ -1,0 +1,54 @@
+{
+  "entity_id": "orion:constraint:platform_product_boundary",
+  "entity_type": "constraint",
+  "name": "Platform-Product Boundary",
+  "aliases": [],
+  "description": "The Platform-Product Boundary is a constraint that enforces responsibility clarity by preventing Orion Cloud Platform Services from handling product-specific workflow or user interface logic. It ensures that platform logic remains distinct from product logic, thereby preventing layer collapse and the creation of invented features. This boundary is critical for maintaining separation of concerns and avoiding unintended overlap between platform and product responsibilities.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "Product does NOT modify platform policy",
+    "Platform does NOT embed product logic",
+    "Product does NOT bypass platform enforcement",
+    "does NOT handle product workflow logic",
+    "does NOT handle user interface rendering"
+  ],
+  "why_it_exists": "This boundary exists to enforce responsibility clarity and prevent layer collapse between platform and product logic.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:component:edge_anchored_safety_enforcement",
+      "context": "Platform-Product Boundary constrains Edge-Anchored Safety Enforcement by preventing product logic from modifying platform policy."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:component:clinician_facing_session_behavior",
+      "context": "Platform-Product Boundary constrains Clinician-Facing Session Behavior by enforcing separation of platform and product responsibilities."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:component:product_specific_failure_handling",
+      "context": "Platform-Product Boundary constrains Product-Specific Failure Handling by forbidding bypass of platform enforcement."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion_cloud_platform_services",
+      "context": "The boundary constrains platform services from handling product-specific logic."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:authorization",
+      "context": "The Platform-Product Boundary constrains Authorization from handling product-specific workflow or UI logic."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:audit",
+      "context": "The Platform-Product Boundary constrains Audit from managing product-specific workflow or UI logic."
+    }
+  ],
+  "source_document": "chunk 12, chunk 14, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

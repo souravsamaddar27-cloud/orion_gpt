@@ -1,0 +1,46 @@
+{
+  "entity_id": "orion:decision:smartsync_astra_as_reference_product",
+  "entity_type": "decision",
+  "name": "SmartSync Astra as Reference Product",
+  "aliases": [
+    "SmartSync Astra Reference",
+    "Astra Reference Implementation"
+  ],
+  "description": "This decision establishes SmartSync Astra as the reference implementation for Orion, requiring the platform to meet real clinical demands and expose weaknesses early. The mechanism increases design scrutiny and slows experimentation, preventing platform drift and helping establish best practices. SmartSync Astra is not treated as a unique exception, ensuring consistent standards across products. Handling Astra as an exception is explicitly rejected.",
+  "owner": "orion:product:smartsync_astra",
+  "decision_statement": "Treat SmartSync Astra as the reference Orion product, not a special case.",
+  "rationale": [
+    "Forces Orion to meet real clinical demands",
+    "Exposes platform weaknesses early",
+    "Establishes best practices",
+    "Prevents platform drift",
+    "Improves future products"
+  ],
+  "tradeoffs_accepted": [
+    "Higher design scrutiny",
+    "Slower experimentation"
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Treating SmartSync Astra as unique",
+      "rejection_reason": "Would not expose platform weaknesses or establish best practices."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "This decision constrains SmartSync Astra by requiring it to serve as the reference implementation for Orion."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:decision:preserve_legacy_clinician_mental_models",
+      "context": "SmartSync Astra as reference product contrasts with preserving legacy clinician mental models by prioritizing platform standards over legacy exceptions."
+    }
+  ],
+  "source_document": "chunk 16, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

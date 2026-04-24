@@ -1,0 +1,34 @@
+{
+  "entity_id": "orion:component:product_workflow_engine",
+  "entity_type": "component",
+  "name": "Product Workflow Engine",
+  "aliases": [],
+  "description": "Product Workflow Engine defines clinical workflow paths within SmartSync Astra, enforcing step-by-step progression, blocking invalid transitions, handling branching and conditional logic, coordinating user actions with system state, and maintaining workflow invariants. It does not own clinical decision logic or long-term audit policies. Its boundaries are set by the need to coordinate user actions with system state and ensure workflow integrity.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Defining valid workflow paths",
+    "Enforcing step-by-step progression",
+    "Blocking invalid transitions",
+    "Handling branching and conditional logic",
+    "Coordinating user actions with system state",
+    "Maintaining workflow invariants"
+  ],
+  "non_responsibilities": [],
+  "relationships": [
+    {
+      "type": "uses",
+      "target_id": "orion:component:workflow_transition_manager",
+      "context": "Product Workflow Engine uses Workflow Transition Manager to handle branching and conditional logic in workflows."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:device_interaction_manager",
+      "context": "Product Workflow Engine depends on Device Interaction Manager to execute device-related workflow steps."
+    }
+  ],
+  "source_document": "chunk 19, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T10:03:27+00:00"
+}

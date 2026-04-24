@@ -1,0 +1,43 @@
+{
+  "entity_id": "orion:capability:integration_services",
+  "entity_type": "capability",
+  "name": "Integration Services",
+  "aliases": [],
+  "description": "Integration Services is a platform capability that enforces secure, auditable, and contract-driven integration with external systems. It routes all external interactions through platform gateways, ensures contract enforcement, and isolates failures. The capability leverages platform audit for integrations and prevents products from integrating externally directly or exposing raw data. Products cannot manage API security independently or assume external trust, maintaining centralized control and integrity.",
+  "owner": "orion:product:platform",
+  "responsibility_class": "Enables secure, auditable, and contract-enforced integration with external systems.",
+  "what_it_owns": [
+    "Platform gateway routing",
+    "Contract enforcement",
+    "Failure isolation",
+    "Audit for integrations"
+  ],
+  "what_it_does_not_own": [
+    "Direct external integration",
+    "Raw data exposure",
+    "Independent API security management",
+    "External trust assumption"
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:secure_integration_platform_boundary",
+      "context": "Integration Services enforces the secure integration boundary by routing all external interactions through platform gateways."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:integration_platform_only",
+      "context": "Integration Services prevents products from bypassing centralized integration controls, supporting the Integration Platform Only constraint."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:observability_services",
+      "context": "Integration Services relies on Observability Services for monitoring integration health and visibility."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

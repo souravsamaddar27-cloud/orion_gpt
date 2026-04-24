@@ -1,0 +1,41 @@
+{
+  "entity_id": "orion:constraint:smartsync_astra_architectural_anti_patterns",
+  "entity_type": "constraint",
+  "name": "SmartSync Astra Architectural Anti-Patterns",
+  "aliases": [],
+  "description": "This constraint enforces structural boundaries by explicitly preventing a set of architectural anti-patterns within SmartSync Astra. It disallows UI-driven device commands, cloud-only safety checks, implicit session state, shared mutable global state, direct enterprise dependencies, best-effort audit generation, and hidden authorization logic. These anti-patterns are structurally impossible, limiting flexibility to ensure safety, compliance, and clear responsibility attribution.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow UI-driven device commands",
+    "does NOT allow cloud-only safety checks",
+    "does NOT allow implicit session state",
+    "does NOT allow shared mutable global state",
+    "does NOT allow direct enterprise dependencies",
+    "does NOT allow best-effort audit generation",
+    "does NOT allow hidden authorization logic"
+  ],
+  "why_it_exists": "These boundaries exist to enforce structural safety, compliance, and clear responsibility attribution. Preventing these anti-patterns ensures that the system cannot be compromised by unsafe shortcuts or ambiguous logic.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_smartsync_azure_astra_application",
+      "context": "This constraint enforces architectural boundaries to ensure safety and compliance."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:workflow:smartsync_astra_core_product_level_behavioral_workflows",
+      "context": "The workflow is structurally limited by anti-pattern prevention to maintain compliance."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:problem:llm_boundary_and_responsibility_attribution",
+      "context": "Preventing anti-patterns helps address LLM boundary and responsibility attribution issues."
+    }
+  ],
+  "source_document": "chunk 23, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:03:27+00:00"
+}

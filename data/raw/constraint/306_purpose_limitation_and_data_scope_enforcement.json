@@ -1,0 +1,27 @@
+{
+  "entity_id": "orion:constraint:purpose_limitation_and_data_scope_enforcement",
+  "entity_type": "constraint",
+  "name": "Purpose Limitation And Data Scope Enforcement",
+  "aliases": [],
+  "description": "Purpose Limitation And Data Scope Enforcement is a regulatory constraint for SmartSync Astra requiring that every data element has a declared purpose and is only accessible within its intended session or workflow scope. Enforcement mechanisms include session-scoped data access, workflow-scoped visibility, and explicit disposal of transient data. This constraint prevents implicit data reuse and treats purpose drift as a design defect. It does not allow data to be reused outside its original intent, supporting privacy and auditability.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "regulatory",
+  "what_is_prevented": [
+    "does NOT allow data reuse outside declared purpose",
+    "does NOT permit implicit data reuse",
+    "does NOT allow purpose drift"
+  ],
+  "why_it_exists": "This constraint exists to ensure regulatory compliance and to prevent unauthorized or unintended use of data. It enforces strict boundaries on data access and lifecycle to support privacy and auditability.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:component:product_privacy_behaviors",
+      "context": "Purpose Limitation And Data Scope Enforcement constrains Product Privacy Behaviors by enforcing session and workflow data boundaries."
+    }
+  ],
+  "source_document": "chunk 3, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

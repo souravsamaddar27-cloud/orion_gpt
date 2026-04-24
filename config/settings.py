@@ -35,6 +35,13 @@ EMBEDDING_TRUST_REMOTE_CODE: bool = True      # gte-base ships custom modeling c
 FAISS_TOP_K: int = 5
 FAISS_METRIC: str = "ip"                      # inner product on normalized vecs = cosine
 
+# Hybrid retrieval: exact name/alias matches get a lexical boost added to the
+# dense cosine score. Raises recall on entity-name queries ("What is Orion?")
+# that pure semantic similarity misses on an entity-heavy corpus.
+RETRIEVAL_LEXICAL_BOOST: float = 0.8          # added to cos-sim when name/alias matches query
+RETRIEVAL_LEXICAL_MIN_SCORE: float = 0.5      # min lexical score (0..1) to pull a chunk in
+RETRIEVAL_DENSE_POOL_MULTIPLIER: int = 6      # FAISS pool size = top_k * this, min 30
+
 # ---------------------------------------------------------------------------
 # LLM (Ollama, OpenAI-compatible API)
 # ---------------------------------------------------------------------------

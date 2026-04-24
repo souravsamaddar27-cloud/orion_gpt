@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:data_residency_and_sovereignty",
+  "entity_type": "constraint",
+  "name": "Data Residency and Sovereignty",
+  "aliases": [],
+  "description": "This constraint restricts the location and movement of data within Orion based on legal and policy requirements. Data cannot freely cross regions, and storage locations are governed, with replication tightly constrained. Features may vary by region, and the architecture must accommodate locality, limiting global uniformity and flexibility.",
+  "owner": "orion:product:orion",
+  "constraint_type": "regulatory",
+  "what_is_prevented": [
+    "does NOT allow unrestricted data movement across regions",
+    "does NOT permit storage in any location regardless of policy",
+    "does NOT enable unconstrained replication"
+  ],
+  "why_it_exists": "Legal and policy requirements mandate control over where data is stored and moved. This ensures compliance with regional laws and limits global uniformity.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:latency_and_real_time_limits",
+      "context": "Data residency requirements constrain latency solutions by limiting where real-time logic and data can be executed."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:backward_compatibility",
+      "context": "Data residency constraints may limit backward compatibility by restricting legacy data movement and storage."
+    }
+  ],
+  "source_document": "chunk 25, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

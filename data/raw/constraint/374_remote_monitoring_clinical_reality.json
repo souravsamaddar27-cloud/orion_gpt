@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:constraint:remote_monitoring_clinical_reality",
+  "entity_type": "constraint",
+  "name": "Remote Monitoring Clinical Reality",
+  "aliases": [],
+  "description": "Remote Monitoring Clinical Reality defines boundaries for remote workflows, including non-deterministic device transmissions, variable connectivity, and delayed clinical review. Safety is achieved through governance rather than immediate intervention, and workflows are data-centric and longitudinal. The system cannot guarantee real-time clinician supervision or session-bounded actions, ensuring compliance and traceability over time.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT provide real-time clinician supervision",
+    "does NOT guarantee deterministic data arrival",
+    "does NOT enable immediate clinical intervention",
+    "does NOT operate as session-bounded workflow"
+  ],
+  "why_it_exists": "Remote monitoring operates in environments where device transmissions and connectivity are unpredictable, requiring governance-based safety mechanisms instead of real-time intervention. This boundary ensures compliance and traceability over time.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:problem:remote_monitoring_at_scale",
+      "context": "This constraint limits the solution space for remote monitoring at scale by enforcing asynchronous, non-session-based workflows."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_network_remote_monitoring_services",
+      "context": "The constraint defines the operational boundaries for CareLink Network Remote Monitoring Services, preventing real-time and session-based workflows."
+    }
+  ],
+  "source_document": "chunk 1, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "entity_id": "orion:component:trust_anchors_for_identity_assertions",
+  "entity_type": "component",
+  "name": "Trust Anchors For Identity Assertions",
+  "aliases": [],
+  "description": "Trust Anchors For Identity Assertions are components within the Identity And Authentication Services Domain that provide foundational trust for identity verification. They ensure identity assertions are globally recognized and consistent. These anchors do not handle product roles or permissions, focusing solely on trust and integrity for identity claims.",
+  "owner": "orion:capability:identity_authentication_services_domain",
+  "responsibilities": [
+    "Provide foundational trust for identity assertions",
+    "Enable global recognition of identity assertions"
+  ],
+  "non_responsibilities": [
+    "Product roles or permissions"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:component:authentication_mechanisms",
+      "context": "Trust Anchors For Identity Assertions enable Authentication Mechanisms to validate identity claims."
+    }
+  ],
+  "source_document": "chunk 0, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.778,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "entity_id": "orion:constraint:no_direct_feedback_to_device",
+  "entity_type": "constraint",
+  "name": "No Direct Feedback To Device",
+  "aliases": [],
+  "description": "No Direct Feedback To Device is a boundary constraint in CareLink Network that prohibits sending responses or acknowledgments directly from the cloud or enterprise systems to the originating device. This limitation ensures that device communication is strictly one-way and prevents unintended device behavior or compliance issues. It constrains workflows to operate only upstream, preventing device control from cloud or enterprise systems.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "Does NOT allow direct feedback loops to devices",
+    "Does NOT permit device control from cloud or enterprise systems"
+  ],
+  "why_it_exists": "This constraint exists to maintain compliance and prevent unintended device actions, ensuring data flows are strictly upstream and auditable.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:workflow:remote_device_data_flow",
+      "context": "No Direct Feedback To Device limits the workflow to upstream data handling."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:constraint:remote_monitoring_governance_constraint",
+  "entity_type": "constraint",
+  "name": "Remote Monitoring Governance Constraint",
+  "aliases": [],
+  "description": "Remote Monitoring Governance Constraint defines the boundary for security and compliance in remote monitoring systems, requiring controls to persist indefinitely and violations to be judged over time. It prevents reliance on real-time safety gates and mandates durable governance mechanisms. The constraint is limited by the absence of immediate clinician presence and the need for regulatory scrutiny long after data creation.",
+  "owner": "orion:product:longitudinal_remote_monitoring",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT rely on real-time safety enforcement",
+    "does NOT judge correctness per action",
+    "does NOT tie identity to live sessions"
+  ],
+  "why_it_exists": "Remote monitoring systems face delayed regulatory scrutiny and governance drift, requiring persistent controls rather than instantaneous checks. Security and compliance must be durable to address violations that may occur long after data generation.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:component:carelink_network",
+      "context": "The governance constraint limits CareLink Network to durable, continuous controls."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:remote_monitoring_identity_model",
+      "context": "The governance constraint requires identity models to support persistent enforcement."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:problem:governance_drift_in_remote_monitoring",
+      "context": "The constraint addresses governance drift by enforcing durable controls."
+    }
+  ],
+  "source_document": "chunk 19, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

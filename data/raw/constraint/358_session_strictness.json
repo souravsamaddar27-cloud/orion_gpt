@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:session_strictness",
+  "entity_type": "constraint",
+  "name": "Session Strictness",
+  "aliases": [],
+  "description": "Session Strictness is a boundary constraint that enforces explicit session boundaries and prevents stateless workflows in Orion products, especially in edge environments. It limits the applicability of always-online and asynchronous patterns, ensuring session integrity and safety. Generalizing this constraint would compromise platform safety and session enforcement.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow stateless workflows",
+    "does NOT tolerate always-online connectivity"
+  ],
+  "why_it_exists": "Session strictness is required to ensure safety and real-time guarantees in edge environments. Generalizing this constraint would compromise session integrity and platform safety.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:legacy_programmer_systems",
+      "context": "Session Strictness limits the applicability of legacy systems lacking strict session enforcement."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:identity",
+      "context": "Session Strictness restricts identity management to explicit session boundaries."
+    }
+  ],
+  "source_document": "chunk 13, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

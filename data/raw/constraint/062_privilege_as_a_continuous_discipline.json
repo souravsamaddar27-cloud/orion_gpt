@@ -1,0 +1,28 @@
+{
+  "entity_id": "orion:constraint:privilege_as_a_continuous_discipline",
+  "entity_type": "constraint",
+  "name": "Privilege As A Continuous Discipline",
+  "aliases": [],
+  "description": "Privilege As A Continuous Discipline enforces that actors are granted only the minimum privileges required, and only for the minimum necessary duration. Privileges are scoped by function and context, with default privilege set to none. Privilege boundaries are reviewed regularly, and privilege creep is actively monitored. Revocation is treated as equally important as granting, and dormant privileges are removed. The constraint applies to both users and systems, and privilege violations trigger investigation. It prevents broad, persistent, or unnecessary privilege assignments.",
+  "owner": "orion:product:ew",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow broad, persistent privileges",
+    "does NOT permit privilege creep",
+    "does NOT grant privileges by default",
+    "does NOT ignore privilege violations"
+  ],
+  "why_it_exists": "Minimizing privilege reduces risk of unauthorized access and limits potential damage from compromise. Continuous review and revocation ensure privileges do not accumulate or persist beyond necessity.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:identity_state",
+      "context": "Privilege As A Continuous Discipline constrains Identity State by requiring privileges to be minimal, time-bound, and regularly reviewed."
+    }
+  ],
+  "source_document": "chunk 17, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

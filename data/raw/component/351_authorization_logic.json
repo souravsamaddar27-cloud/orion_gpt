@@ -1,0 +1,38 @@
+{
+  "entity_id": "orion:component:authorization_logic",
+  "entity_type": "component",
+  "name": "Authorization Logic",
+  "aliases": [],
+  "description": "Authorization Logic manages access control and authorization across Orion products, enforcing policy definitions and preventing unauthorized actions. It does not handle workflow sequencing or clinician user experience behavior, and is limited to policy enforcement and access management.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Manage access control and authorization",
+    "Enforce policy definitions"
+  ],
+  "non_responsibilities": [
+    "Does not handle workflow sequencing",
+    "Does not manage clinician UX behavior"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:identity_semantics",
+      "context": "Authorization Logic depends on Identity Semantics to determine user identity for access control."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:component:clinical_usability_constraints",
+      "context": "Authorization Logic enables Clinical Usability Constraints by enforcing which actions are permitted in clinician workflows."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:clinical_usability_constraints",
+      "context": "Authorization Logic owns Clinical Usability Constraints by controlling permitted actions in workflows."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.898,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

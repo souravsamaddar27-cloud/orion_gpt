@@ -1,0 +1,36 @@
+{
+  "entity_id": "orion:data_concept:configuration_snapshot",
+  "entity_type": "data_concept",
+  "name": "Configuration Snapshot",
+  "aliases": [],
+  "description": "Configuration Snapshot represents the configuration state applied during a session, including version references, effective parameters, and applicability scope. It is read-only during sessions, and any changes require re-validation to ensure correctness. Configuration Snapshots cannot be modified while a session is active, enforcing strict session boundaries and preventing accidental changes.",
+  "concept_type": "entity",
+  "represents": "The configuration state applied during a session.",
+  "key_attributes": [
+    "Configuration version reference",
+    "Effective parameters",
+    "Applicability scope"
+  ],
+  "data_constraints": [
+    "Configuration is read-only during sessions",
+    "Changes require re-validation"
+  ],
+  "owner": "orion:data_concept:workflow_state",
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:data_concept:device_programming_action",
+      "context": "Configuration Snapshot enables Device Programming Actions by providing reference states for configuration changes."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:data_concept:data_lifecycle_state",
+      "context": "Configuration Snapshot depends on Data Lifecycle State to manage its persistence and archival."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

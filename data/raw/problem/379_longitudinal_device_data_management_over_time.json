@@ -1,0 +1,41 @@
+{
+  "entity_id": "orion:problem:longitudinal_device_data_management_over_time",
+  "entity_type": "problem",
+  "name": "Longitudinal Device Data Management Over Time",
+  "aliases": [],
+  "description": "Longitudinal device data management over time involves tracking device behavior and data across extended periods such as weeks, months, or years. The problem is constrained by continuously growing data volume, changing device configurations, and varying retention rules by region and regulation. Maintaining historical interpretability and governed access over long durations is required to ensure compliance and clinical traceability.",
+  "owner": "orion:product:carelink_network",
+  "why_hard": [
+    "Data volume grows continuously",
+    "Context spans multiple clinical episodes",
+    "Device configurations may change over time",
+    "Historical data must remain interpretable",
+    "Retention rules vary by regulation and region",
+    "Data access must remain governed over long periods"
+  ],
+  "consequences_without": [
+    "Loss of historical traceability",
+    "Inability to review device behavior over time",
+    "Non-compliance with retention regulations",
+    "Difficulty in clinical decision-making"
+  ],
+  "how_solved": [
+    "Persisting data with temporal context",
+    "Maintaining continuity across device lifecycles",
+    "Applying retention and archival policies",
+    "Preserving historical traceability",
+    "Enabling time-based review by clinicians"
+  ],
+  "relationships": [
+    {
+      "type": "solves",
+      "target_id": "orion:product:carelink_network",
+      "context": "CareLink Network addresses longitudinal device data management by persisting and governing data over time."
+    }
+  ],
+  "source_document": "chunk 4, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

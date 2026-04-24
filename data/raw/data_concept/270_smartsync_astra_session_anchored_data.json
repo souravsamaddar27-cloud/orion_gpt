@@ -1,0 +1,42 @@
+{
+  "entity_id": "orion:data_concept:smartsync_astra_session_anchored_data",
+  "entity_type": "data_concept",
+  "name": "SmartSync Astra Session-Anchored Data",
+  "aliases": [],
+  "description": "SmartSync Astra Session-Anchored Data represents information explicitly tied to individual user sessions within the CareLink SmartSync Azure Astra Application. This data is governed by strict constraints to ensure trust, safety, and regulatory compliance, and is not persistent across sessions unless specifically attributed. The design prevents convenience-driven persistence, enforcing session boundaries and identity attribution for all data interactions.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "concept_type": "entity",
+  "represents": "Session-specific data generated and used by SmartSync Astra.",
+  "key_attributes": [
+    "session_id",
+    "identity_attribution",
+    "purpose_bound",
+    "safety_aware"
+  ],
+  "data_constraints": [
+    "explicitly constrained",
+    "governed"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:decision:session_first_product_design_decision",
+      "context": "The session-anchored data model depends on the decision to require explicit sessions for all interactions."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:decision:hybrid_edge_cloud_architecture_decision",
+      "context": "The data concept is shaped by the hybrid architecture decision, which governs where and how session data is managed."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:product:carelink_smartsync_azure_astra_application",
+      "context": "This data concept is owned by the CareLink SmartSync Azure Astra Application."
+    }
+  ],
+  "source_document": "chunk 11, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

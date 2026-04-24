@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:session_semantics_platform_boundary",
+  "entity_type": "constraint",
+  "name": "Session Semantics Platform Boundary",
+  "aliases": [],
+  "description": "The Session Semantics Platform Boundary constraint ensures that session semantics are defined and maintained within the platform, preventing products from creating incompatible session models or ignoring session invalidation. Products cannot reinterpret session scope or redefine session boundaries at the product level. This constraint maintains consistent and durable session management, reducing fragmentation and security risks.",
+  "owner": "orion:product:platform",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT create incompatible session models",
+    "does NOT ignore session invalidation",
+    "does NOT reinterpret session scope"
+  ],
+  "why_it_exists": "Session semantics must be consistent and durable across the platform to prevent fragmentation and security risks.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:observability_services",
+      "context": "Session boundaries are monitored and enforced using Observability Services to ensure platform-wide consistency."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:integration_services",
+      "context": "Session semantics are preserved during integrations, preventing products from redefining session scope externally."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

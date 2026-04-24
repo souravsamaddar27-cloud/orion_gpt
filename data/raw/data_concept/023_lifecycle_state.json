@@ -1,0 +1,34 @@
+{
+  "entity_id": "orion:data_concept:lifecycle_state",
+  "entity_type": "data_concept",
+  "name": "Lifecycle State",
+  "aliases": [],
+  "description": "Lifecycle State models the status of data objects as they transition through operational and compliance stages, including transient, session-bound, persisted, archived, and disposed. Each state is governed by explicit rules, and transitions require meeting compliance or policy requirements. Data cannot move to archived or disposed without satisfying these constraints.",
+  "concept_type": "lifecycle_state",
+  "represents": "The current status of a data object within its operational and compliance lifecycle.",
+  "lifecycle_states": [
+    "Transient",
+    "Session-bound",
+    "Persisted",
+    "Archived",
+    "Disposed"
+  ],
+  "relationships": [
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:data_concept:data_lifecycle_state",
+      "context": "Lifecycle State includes additional compliance-focused stages beyond those in Data Lifecycle State."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:orion_platform",
+      "context": "Lifecycle State is implemented and managed by the Orion Platform."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.95,
+  "owner": "orion:product:orion_platform",
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

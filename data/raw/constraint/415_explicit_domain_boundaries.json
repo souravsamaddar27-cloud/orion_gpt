@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:constraint:explicit_domain_boundaries",
+  "entity_type": "constraint",
+  "name": "Explicit Domain Boundaries",
+  "aliases": [],
+  "description": "Explicit Domain Boundaries are architectural constraints in CareLink Network that separate device, cloud, ingestion, persistence, clinician review, platform, product logic, and enterprise domains. These boundaries prevent over-generalization and reduce blast radius, enabling independent evolution and simplifying compliance reasoning. The boundaries do not allow direct feedback loops to devices, and constrain workflows and components to operate within their designated domains.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "Does NOT allow over-generalization across domains",
+    "Does NOT permit direct feedback loops to devices",
+    "Does NOT enable uncontrolled cross-domain data propagation"
+  ],
+  "why_it_exists": "These boundaries exist to prevent compliance risks, reduce blast radius, and enable independent evolution of product and enterprise logic. They simplify reasoning about data flows and isolate failures.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:component:idempotent_processing",
+      "context": "Explicit Domain Boundaries constrain Idempotent Processing to prevent uncontrolled propagation."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:component:eventual_consistency",
+      "context": "Explicit Domain Boundaries constrain Eventual Consistency to prevent direct feedback loops."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:component:audit_first_propagation",
+      "context": "Explicit Domain Boundaries constrain Audit First Propagation to maintain separation of governance and clinical review."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

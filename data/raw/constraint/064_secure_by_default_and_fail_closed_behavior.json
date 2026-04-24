@@ -1,0 +1,41 @@
+{
+  "entity_id": "orion:constraint:secure_by_default_and_fail_closed_behavior",
+  "entity_type": "constraint",
+  "name": "Secure By Default And Fail Closed Behavior",
+  "aliases": [
+    "Secure-By-Default",
+    "Fail-Closed Behavior"
+  ],
+  "description": "This constraint enforces that the system defaults to the safest possible state, denying access unless explicitly permitted. Ambiguous or missing configurations result in conservative, secure outcomes, and partial failures never grant access. Misconfiguration always favors safety over availability, preventing accidental exposure or unauthorized access due to system errors. The constraint ensures that security is prioritized over convenience, and unsafe defaults are strictly avoided.",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT grant access by default",
+    "does NOT resolve ambiguous states to unsafe outcomes",
+    "does NOT allow missing configuration to enable sensitive actions",
+    "does NOT favor availability over safety in misconfiguration"
+  ],
+  "why_it_exists": "Defaulting to secure and fail-closed behavior ensures that errors, omissions, or misconfigurations do not result in unintended access or unsafe states. Safety is prioritized over convenience or availability.",
+  "owner": "orion:product:system",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:privacy_controls",
+      "context": "This constraint limits privacy controls by requiring default-deny and fail-closed logic for all privacy-related actions."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:auditability_and_non_repudiation",
+      "context": "This constraint restricts auditability mechanisms to ensure that missing or ambiguous audit configurations never result in unsafe states."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:data_minimization_and_retention_governance",
+      "context": "This constraint enforces that data retention defaults are conservative and never allow indefinite retention by default."
+    }
+  ],
+  "source_document": "chunk 17, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

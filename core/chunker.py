@@ -22,6 +22,7 @@ _METADATA_FIELDS: tuple[str, ...] = (
     "entity_id",
     "entity_type",
     "name",
+    "aliases",
     "owner",
     "source_document",
     "confidence",

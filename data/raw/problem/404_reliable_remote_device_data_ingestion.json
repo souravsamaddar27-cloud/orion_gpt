@@ -1,0 +1,47 @@
+{
+  "entity_id": "orion:problem:reliable_remote_device_data_ingestion",
+  "entity_type": "problem",
+  "name": "Reliable Remote Device Data Ingestion",
+  "aliases": [],
+  "description": "Reliable remote device data ingestion is difficult due to devices being offline for extended periods, operating under independent safety certification, and unreliable transmission protocols. The system must tolerate delayed, duplicate, and unordered data, and cannot rely on device behavior for correctness. Without robust ingestion, critical device data may be lost, audit trails compromised, and data integrity threatened.",
+  "owner": "orion:product:carelink_network",
+  "why_hard": [
+    "Devices may be offline for extended periods",
+    "Transmission protocols are constrained",
+    "Device behavior cannot be relied upon for correctness",
+    "No assumptions about transmission frequency"
+  ],
+  "consequences_without": [
+    "Loss of critical device data",
+    "Inability to audit device events",
+    "Potential for data corruption"
+  ],
+  "how_solved": [
+    "Best-effort input processing",
+    "Idempotent ingestion",
+    "Audit scaffolding",
+    "Tolerating retries and unordered input"
+  ],
+  "relationships": [
+    {
+      "type": "solves",
+      "target_id": "orion:component:secure_cloud_ingestion_domain",
+      "context": "The Secure Cloud Ingestion Domain addresses reliable remote device data ingestion."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:secure_cloud_ingestion_idempotency",
+      "context": "Reliable remote device data ingestion is constrained by idempotency requirements to prevent duplicate processing."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:device_independent_safety_certification",
+      "context": "Reliable remote device data ingestion is constrained by device independent safety certification, requiring robust handling of unreliable devices."
+    }
+  ],
+  "source_document": "chunk 10, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

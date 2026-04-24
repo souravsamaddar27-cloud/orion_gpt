@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:constraint:clinical_trust_as_first_class_requirement",
+  "entity_type": "constraint",
+  "name": "Clinical Trust as First-Class Requirement",
+  "aliases": [
+    "Clinical Trust Requirement"
+  ],
+  "description": "Clinical trust is a foundational constraint for SmartSync Astra, requiring the system to behave predictably and avoid surprising clinicians. The system must not recommend clinical actions and must require explicit clinician intent for sensitive operations. This boundary ensures that automation does not overstep clinical authority and that actions are clearly attributable, maintaining clinician confidence and system transparency.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT recommend clinical actions",
+    "does NOT surprise clinicians",
+    "does NOT overstep clinical authority",
+    "does NOT allow opaque automation"
+  ],
+  "why_it_exists": "Clinical trust is necessary to ensure clinicians retain authority and confidence in system behavior. This constraint prevents automation from making unauthorized or unpredictable decisions, preserving explicit intent and accountability.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "Clinical trust limits system automation and requires explicit clinician intent."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:problem:clinical_trust_preservation",
+      "context": "This constraint directly addresses the problem of preserving clinical trust."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:hybrid_model_clinical_necessity",
+      "context": "Clinical trust constraint focuses on behavioral requirements, while hybrid model constraint addresses technical architecture."
+    }
+  ],
+  "source_document": "chunk 4, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

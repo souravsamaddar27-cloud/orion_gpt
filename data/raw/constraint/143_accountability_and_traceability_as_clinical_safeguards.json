@@ -1,0 +1,39 @@
+{
+  "entity_id": "orion:constraint:accountability_and_traceability_as_clinical_safeguards",
+  "entity_type": "constraint",
+  "name": "Accountability and Traceability as Clinical Safeguards",
+  "aliases": [
+    "Accountability and Traceability Safeguards"
+  ],
+  "description": "Accountability and traceability are explicit safety constraints in SmartSync Astra, ensuring every meaningful action is attributable to a clinician and occurs within a bounded session. The system is designed so changes can be reconstructed and clinical intent is preserved, avoiding ambiguous responsibility. This boundary protects patients, clinicians, and the organization by preventing loss of attribution and context.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow ambiguous responsibility",
+    "does NOT permit untraceable actions",
+    "does NOT allow actions outside bounded sessions"
+  ],
+  "why_it_exists": "Accountability and traceability are required to protect clinical stakeholders and ensure safety. These constraints prevent loss of attribution and context, enabling reconstruction of actions and preserving clinical intent.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "Accountability and traceability limit how actions are performed and recorded in SmartSync Astra."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:constraint:clinical_trust_as_first_class_requirement",
+      "context": "Accountability and traceability support the clinical trust constraint by ensuring attribution."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:problem:clinical_trust_preservation",
+      "context": "This constraint addresses the need for traceability in preserving clinical trust."
+    }
+  ],
+  "source_document": "chunk 4, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

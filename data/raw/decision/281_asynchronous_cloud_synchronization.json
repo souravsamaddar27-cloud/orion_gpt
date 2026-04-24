@@ -1,0 +1,41 @@
+{
+  "entity_id": "orion:decision:asynchronous_cloud_synchronization",
+  "entity_type": "decision",
+  "name": "Asynchronous Cloud Synchronization",
+  "aliases": [
+    "Async Cloud Sync",
+    "Non-blocking Cloud Sync"
+  ],
+  "description": "This decision requires all cloud synchronization processes to be asynchronous and non-blocking, preventing real-time workflows from halting due to cloud operations. The mechanism accommodates intermittent connectivity and accepts eventual consistency, necessitating reconciliation logic. Synchronous cloud dependencies are explicitly rejected, ensuring resilience and minimizing clinician impact. The approach does not support blocking or synchronous cloud operations.",
+  "owner": "orion:product:unspecified",
+  "decision_statement": "Make cloud synchronization asynchronous and non-blocking.",
+  "rationale": [
+    "Real-time workflows must not block on cloud.",
+    "Connectivity may be intermittent.",
+    "Audit and governance can tolerate delay.",
+    "Improves resilience.",
+    "Reduces clinician impact."
+  ],
+  "tradeoffs_accepted": [
+    "Eventual consistency.",
+    "Need for reconciliation logic."
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Synchronous cloud dependency",
+      "rejection_reason": "Would block workflows and reduce resilience."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "rejects",
+      "target_id": "orion:decision:deterministic_failure_classification",
+      "context": "This decision rejects synchronous cloud dependency, which would increase ambiguous failure states addressed by deterministic failure classification."
+    }
+  ],
+  "source_document": "chunk 15, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

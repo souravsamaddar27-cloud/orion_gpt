@@ -1,0 +1,28 @@
+{
+  "entity_id": "orion:constraint:product_identity_consumption_constraint",
+  "entity_type": "constraint",
+  "name": "Product Identity Consumption Constraint",
+  "aliases": [],
+  "description": "This constraint prohibits products from authenticating users locally, modifying identity claims, caching identity indefinitely, or inventing fallback identities. It ensures that identity is always managed and verified by the platform, preventing hallucination and coupling risks. Products are restricted to consuming identity context provided exclusively by the platform, maintaining centralized control and integrity. The boundary is that products cannot independently manage or alter identity information.",
+  "owner": "orion:product:platform",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT authenticate users locally",
+    "does NOT modify identity claims",
+    "does NOT cache identity indefinitely",
+    "does NOT invent fallback identities"
+  ],
+  "why_it_exists": "To ensure identity is always managed by the platform and prevent hallucination or coupling risks.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:identity_services",
+      "context": "This constraint limits how products interact with identity services by enforcing platform-managed identity."
+    }
+  ],
+  "source_document": "chunk 11, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.778,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

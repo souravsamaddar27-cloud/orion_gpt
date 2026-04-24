@@ -1,0 +1,57 @@
+{
+  "entity_id": "orion:capability:identity_management",
+  "entity_type": "capability",
+  "name": "Identity Management",
+  "aliases": [
+    "Identity Verification",
+    "Identity Assertion"
+  ],
+  "description": "Identity Management is a platform capability owned by Orion Cloud Platform Services, governing actor identification and authentication across all products. It ensures identity is handled at the platform level, not per product, and does not manage product-specific workflow or user interface logic. This separation maintains platform consistency and prevents responsibility confusion.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "responsibility_class": "Provides actor identification and authentication for all products.",
+  "what_it_owns": [
+    "Identity verification",
+    "Identity context propagation",
+    "Identity assertion management",
+    "Identity state auditing",
+    "Authentication"
+  ],
+  "what_it_does_not_own": [
+    "Application-specific logic",
+    "Authorization rule enforcement",
+    "Product workflow logic",
+    "User interface rendering"
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:authorization_service",
+      "context": "Identity Management constrains Authorization Service by requiring verified identities before authorization."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:explicit_and_minimal_trust_model",
+      "context": "Identity Management depends on explicit and minimal trust boundaries to establish verifiable identities."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:product:orion_cloud_platform_services",
+      "context": "Identity Management enables platform-level actor identification for all products."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:orion_gpt_hard_constraints",
+      "context": "Identity Management enforces platform-level identity, preventing per-product handling."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:component:smartsync_astra_session_management",
+      "context": "Identity Management enables session management by providing authentication."
+    }
+  ],
+  "source_document": "chunk 14, chunk_16_pages_0_0, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

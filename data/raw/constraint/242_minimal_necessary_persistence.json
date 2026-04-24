@@ -1,0 +1,35 @@
+{
+  "entity_id": "orion:constraint:minimal_necessary_persistence",
+  "entity_type": "constraint",
+  "name": "Minimal Necessary Persistence",
+  "aliases": [],
+  "description": "Minimal Necessary Persistence is a constraint that prevents retention of transient data unless explicitly required in SmartSync Astra. This boundary limits unnecessary data storage, reducing risk and ensuring compliance with privacy and operational policies. It constrains device context and telemetry snapshots to minimize data retention.",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "Does NOT retain transient data unless required"
+  ],
+  "why_it_exists": "This constraint exists to minimize data retention, reducing exposure and ensuring only essential information is persisted.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:device_context",
+      "context": "Minimal Necessary Persistence constrains Device Context by limiting its retention to session scope."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:device_telemetry_snapshot",
+      "context": "Minimal Necessary Persistence constrains Device Telemetry Snapshot by preventing unnecessary storage of transient telemetry data."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:device_programming_intent",
+      "context": "Minimal Necessary Persistence constrains Device Programming Intent by ensuring only essential intent information is persisted."
+    }
+  ],
+  "owner": "orion:product:smartsync_astra",
+  "source_document": "chunk 6, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

@@ -1,0 +1,50 @@
+{
+  "entity_id": "orion:decision:hybrid_edge_cloud_architecture_decision",
+  "entity_type": "decision",
+  "name": "Hybrid Edge-Cloud Architecture Decision",
+  "aliases": [],
+  "description": "This architectural decision establishes a hybrid model for SmartSync Astra, with safety-critical execution at the edge and governance/orchestration in the cloud. The boundary is that safety-critical functions cannot be delegated to the cloud, ensuring regulatory defensibility and clinical safety. This approach maintains platform coherence and supports regulatory requirements.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "decision_statement": "Adopt a hybrid architecture with safety-critical execution at the edge and governance/orchestration in the cloud.",
+  "rationale": [
+    "Preserves clinical safety by keeping critical functions local.",
+    "Supports regulatory defensibility.",
+    "Maintains long-term platform coherence."
+  ],
+  "tradeoffs_accepted": [
+    "Increased complexity in managing distributed execution.",
+    "Potential latency between edge and cloud components."
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Cloud-only architecture",
+      "rejection_reason": "Conflicted with clinical safety and regulatory requirements."
+    },
+    {
+      "option": "Edge-only architecture",
+      "rejection_reason": "Limited governance and orchestration capabilities."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:decision:edge_execution_and_cloud_governance_decision",
+      "context": "This decision enables the edge execution and cloud governance model for the product."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:smartsync_astra_session_anchored_data",
+      "context": "This decision constrains the management and locality of session-anchored data."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:decision:conservative_non_automated_clinical_interaction_model_decisi",
+      "context": "This decision enables the conservative clinical interaction model by supporting local clinician control."
+    }
+  ],
+  "source_document": "chunk 11, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

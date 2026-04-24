@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:version_awareness_model",
+  "entity_type": "constraint",
+  "name": "Version Awareness Model",
+  "aliases": [],
+  "description": "The Version Awareness Model constraint ensures Orion evolves conservatively, prioritizing backward compatibility and incremental change. Breaking changes are rare and deliberate, and legacy coexistence is expected. Deprecation is slow and governed, allowing products to operate across different platform versions without disruption and preventing destabilizing rapid changes.",
+  "owner": "orion:product:orion_platform",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT allow revolutionary platform changes",
+    "does NOT force immediate migration for legacy products",
+    "does NOT assume uniform behavior across all platform versions"
+  ],
+  "why_it_exists": "This constraint ensures stability and continuity for products using Orion, allowing gradual migration and coexistence of legacy and current patterns. It prevents destabilizing rapid changes.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion_platform",
+      "context": "This constraint limits platform evolution to incremental, compatible changes."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:decision:platform_evolution_model_decision",
+      "context": "This constraint enables the decision to evolve the platform incrementally and maintain legacy coexistence."
+    }
+  ],
+  "source_document": "chunk 29, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

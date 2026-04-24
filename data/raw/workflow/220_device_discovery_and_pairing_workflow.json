@@ -1,0 +1,48 @@
+{
+  "entity_id": "orion:workflow:device_discovery_and_pairing_workflow",
+  "entity_type": "workflow",
+  "name": "Device Discovery and Pairing Workflow",
+  "aliases": [
+    "Device Discovery Workflow",
+    "Pairing Workflow"
+  ],
+  "description": "Device Discovery and Pairing Workflow identifies compatible implanted devices and establishes secure communication within an active session. It scans for device presence, performs compatibility and safety checks, and binds device context to the session. The workflow blocks interaction with incompatible or unverified devices and aborts pairing if communication is unstable, ensuring only verified devices are paired. The process is bounded by session activity and device compatibility constraints.",
+  "owner": "orion:product:orion",
+  "trigger": "An active session requires device interaction.",
+  "steps": [
+    "Edge mediator scans for device presence",
+    "Device identity is discovered",
+    "Compatibility and safety checks are performed",
+    "Secure communication channel is established",
+    "Device context is bound to the session",
+    "Device readiness is confirmed"
+  ],
+  "completion_condition": "Device is successfully paired and ready for interaction within the session.",
+  "safety_gates": [
+    "Incompatible device → block interaction",
+    "Unverified device → deny pairing",
+    "Communication instability → abort pairing"
+  ],
+  "failure_handling": [
+    "Device not found → clinician notified",
+    "Partial pairing → safe rollback"
+  ],
+  "invariants": [],
+  "relationships": [
+    {
+      "type": "uses",
+      "target_id": "orion:workflow:session_scoped_workflow_enforcement",
+      "context": "Device Discovery and Pairing Workflow relies on session boundaries enforced by Session-Scoped Workflow Enforcement."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:workflow:edgecloud_synchronization_workflow",
+      "context": "Device pairing events are synchronized with cloud state using Edge–Cloud Synchronization Workflow."
+    }
+  ],
+  "source_document": "chunk 1, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

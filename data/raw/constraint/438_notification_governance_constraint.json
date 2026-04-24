@@ -1,0 +1,27 @@
+{
+  "entity_id": "orion:constraint:notification_governance_constraint",
+  "entity_type": "constraint",
+  "name": "Notification Governance Constraint",
+  "aliases": [],
+  "description": "Notification Governance Constraint restricts the notification workflow to be policy-driven, ensuring notifications do not imply emergency or trigger device actions. Notification logic must be auditable, and false urgency is avoided. The constraint prevents notifications from causing unintended device changes or unnecessary escalation, maintaining safety and compliance boundaries.",
+  "owner": "orion:product:remote_monitoring_platform",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "Notifications do NOT imply emergency",
+    "Notifications do NOT trigger device action",
+    "Notifications do NOT create false urgency"
+  ],
+  "why_it_exists": "To ensure notifications are governed by explicit policies and do not result in unintended device actions or unnecessary escalation.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:workflow:notifications_and_follow_up_triggers",
+      "context": "Notification governance limits the workflow to policy-driven actions without device changes."
+    }
+  ],
+  "source_document": "chunk_16_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

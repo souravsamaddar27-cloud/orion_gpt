@@ -1,0 +1,43 @@
+{
+  "entity_id": "orion:capability:trust_boundary_enforcement",
+  "entity_type": "capability",
+  "name": "Trust Boundary Enforcement",
+  "aliases": [
+    "Trust Enforcement",
+    "Boundary Control"
+  ],
+  "description": "Trust Boundary Enforcement is a platform capability that defines explicit trust zones and enforces authenticated, authorized interactions between systems. It prevents implicit trust, isolates failures across products, and makes trust assumptions explicit. Boundaries must be system-wide, and products cannot independently enforce trust boundaries. This capability is constrained by the need for centralized enforcement and explicit trust assumptions.",
+  "owner": "orion:product:platform",
+  "responsibility_class": "Enforces explicit trust boundaries and authenticated interactions across products.",
+  "what_it_owns": [
+    "explicit trust zones",
+    "authenticated interactions",
+    "failure isolation",
+    "explicit trust assumptions"
+  ],
+  "what_it_does_not_own": [
+    "product-local trust enforcement"
+  ],
+  "relationships": [
+    {
+      "type": "solves",
+      "target_id": "orion:problem:inability_to_enforce_consistent_trust_boundaries",
+      "context": "Trust boundary enforcement solves the inability to enforce consistent trust boundaries by providing system-wide controls."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:configuration_and_policy_management",
+      "context": "Trust boundary enforcement depends on configuration and policy management to ensure consistent enforcement across environments."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:capability:failure_and_degraded_mode_handling",
+      "context": "Trust boundary enforcement enables failure and degraded mode handling by isolating failures across products."
+    }
+  ],
+  "source_document": "chunk 16, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

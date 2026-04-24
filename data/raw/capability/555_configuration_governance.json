@@ -1,0 +1,36 @@
+{
+  "entity_id": "orion:capability:configuration_governance",
+  "entity_type": "capability",
+  "name": "Configuration Governance",
+  "aliases": [
+    "Behavioral Governance"
+  ],
+  "description": "Configuration Governance is a platform capability that manages behavioral constraints across products, ensuring consistent operational boundaries. It does not control product feature flags, UI configuration, or runtime decision-making. Its scope is limited to governing behavior, not features, and excludes product-specific or runtime configuration.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "responsibility_class": "Governs behavioral constraints across products, not features.",
+  "what_it_owns": [
+    "Behavioral constraint enforcement"
+  ],
+  "what_it_does_not_own": [
+    "Product feature flags",
+    "UI configuration",
+    "Runtime decision-making"
+  ],
+  "relationships": [
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:capability:configuration_policy_management_domain",
+      "context": "Focuses on behavioral constraints, while Configuration & Policy Management handles global configuration."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:observability_monitoring",
+      "context": "Relies on system health visibility to enforce behavioral constraints."
+    }
+  ],
+  "source_document": "chunk 3, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

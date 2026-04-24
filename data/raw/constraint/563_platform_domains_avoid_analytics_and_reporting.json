@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:platform_domains_avoid_analytics_and_reporting",
+  "entity_type": "constraint",
+  "name": "Platform Domains Avoid Analytics And Reporting",
+  "aliases": [
+    "No Analytics and Reporting in Platform"
+  ],
+  "description": "Orion Cloud Platform Services are explicitly constrained from implementing analytics and reporting functions. This boundary ensures that analytical and reporting logic is handled by products or other layers, not by platform domains. The constraint preserves domain clarity and prevents platform domains from becoming overloaded with product-specific analytics logic.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT implement analytics and reporting"
+  ],
+  "why_it_exists": "This preserves domain clarity and prevents platform domains from becoming overloaded with product-specific analytics logic.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion_cloud_platform_services",
+      "context": "Prevents platform domains from handling analytics and reporting."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:platform_domains_avoid_clinical_logic",
+      "context": "Both constraints enforce domain separation, but focus on analytics/reporting versus clinical logic."
+    }
+  ],
+  "source_document": "chunk 4, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

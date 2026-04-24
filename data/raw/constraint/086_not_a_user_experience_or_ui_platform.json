@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:constraint:not_a_user_experience_or_ui_platform",
+  "entity_type": "constraint",
+  "name": "Not a User Experience or UI Platform",
+  "aliases": [
+    "No UI Platform",
+    "No User Experience Control"
+  ],
+  "description": "This constraint specifies that Orion does not define, control, or manage end-user interfaces, including UI layout, interaction, or clinician workflows. Orion does not handle localization, accessibility, or UI performance tuning. The boundary ensures that platform responsibilities are separated from UI concerns, allowing for product differentiation and faster iteration. Orion cannot be used as a UI or user experience platform, maintaining clear separation from user interface decisions.",
+  "owner": "orion:product:orion",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT design clinician workflows",
+    "does NOT control UI layout or interaction",
+    "does NOT dictate user experience decisions",
+    "does NOT handle localization or accessibility",
+    "does NOT manage UI performance tuning"
+  ],
+  "why_it_exists": "Separating platform from UI enables product differentiation and faster iteration. Orion must not take responsibility for user interface or experience decisions.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion",
+      "context": "This constraint prevents Orion from being used as a UI or user experience platform, ensuring separation of concerns."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:not_a_general_purpose_data_analytics_platform",
+      "context": "Both constraints define boundaries, but this one focuses on UI while the other addresses analytics capabilities."
+    }
+  ],
+  "source_document": "chunk 23, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

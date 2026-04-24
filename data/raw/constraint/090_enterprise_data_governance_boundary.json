@@ -1,0 +1,36 @@
+{
+  "entity_id": "orion:constraint:enterprise_data_governance_boundary",
+  "entity_type": "constraint",
+  "name": "Enterprise Data Governance Boundary",
+  "aliases": [
+    "Enterprise Data Separation",
+    "No Enterprise Data Management"
+  ],
+  "description": "This constraint specifies that Orion does not manage financial records, define enterprise KPIs, reconcile enterprise systems, or enforce enterprise reporting logic. Enterprise data governance is the responsibility of dedicated enterprise platforms, not Orion. This prevents Orion from being used for centralized enterprise data management, ensuring compliance with organizational data policies and separation of concerns.",
+  "owner": "orion:product:orion",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT manage financial records",
+    "does NOT define enterprise KPIs",
+    "does NOT reconcile enterprise systems",
+    "does NOT enforce enterprise reporting logic"
+  ],
+  "why_it_exists": "Enterprise data governance belongs to dedicated enterprise platforms, ensuring separation of concerns and compliance with organizational data policies.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion",
+      "context": "This constraint prevents Orion from being used for enterprise data governance, maintaining separation from business data management."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:not_a_source_of_truth_for_enterprise_business_data",
+      "context": "Both constraints address enterprise data boundaries, but this one emphasizes governance responsibilities while the other focuses on authority."
+    }
+  ],
+  "source_document": "chunk 24, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

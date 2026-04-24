@@ -1,0 +1,28 @@
+{
+  "entity_id": "orion:constraint:product_authorization_consumption_constraint",
+  "entity_type": "constraint",
+  "name": "Product Authorization Consumption Constraint",
+  "aliases": [],
+  "description": "This constraint prohibits products from defining authorization rules, inferring permissions from past actions, bypassing authorization for convenience, or hard-coding role logic. It ensures that authorization decisions are always made by the platform, not by individual products, maintaining centralized and consistent access control. Products are limited to enforcing decisions received from the platform, preventing inconsistent or insecure product-level logic.",
+  "owner": "orion:product:platform",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT define authorization rules",
+    "does NOT infer permission from past actions",
+    "does NOT bypass authorization for convenience",
+    "does NOT hard-code role logic"
+  ],
+  "why_it_exists": "To ensure authorization is centrally managed and prevent inconsistent or insecure product-level logic.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:authorization_services",
+      "context": "This constraint limits how products interact with authorization services by requiring platform-managed authorization."
+    }
+  ],
+  "source_document": "chunk 11, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.778,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

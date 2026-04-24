@@ -1,0 +1,39 @@
+{
+  "entity_id": "orion:constraint:platform_non_goals_boundary",
+  "entity_type": "constraint",
+  "name": "Platform Non-Goals Boundary",
+  "aliases": [
+    "Platform Boundary Constraint"
+  ],
+  "description": "Platform Non-Goals Boundary is a constraint that defines explicit limits for Orion Cloud Platform Services, preventing it from inventing new capabilities, collapsing product logic into the platform, or attributing clinical or workflow behavior to platform services. This boundary is enforced to avoid over-responsibility and maintain regulatory compliance, ensuring product logic and clinical workflows remain outside the platform's scope.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "Does NOT invent platform capabilities",
+    "Does NOT collapse product logic into the platform",
+    "Does NOT attribute clinical or workflow behavior to platform services"
+  ],
+  "why_it_exists": "This constraint exists to prevent ambiguity about platform responsibilities, avoid regulatory risk from over-responsibility, and ensure that product logic and clinical workflows remain outside the platform's scope.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:component:identity_authority_trust_establishment",
+      "context": "Ensures the Identity Authority And Trust Establishment component does not attribute clinical or workflow behavior to identity services."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:identity_auditability",
+      "context": "Prevents the Identity Auditability capability from delegating authority to products or redefining provenance."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:authorization_policy_governance",
+      "context": "Restricts Authorization & Policy Governance from allowing product-level policy logic definition."
+    }
+  ],
+  "source_document": "chunk 5, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.911,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:component:identity_access_integration_adapter",
+  "entity_type": "component",
+  "name": "Identity And Access Integration Adapter",
+  "aliases": [
+    "Orion-Facing Identity Adapter"
+  ],
+  "description": "Identity And Access Integration Adapter is a thin integration layer between SmartSync Astra and Orion identity services. It requests identity context from Orion, propagates identity assertions securely, binds identity to sessions, ensures identity freshness, and handles identity-related errors gracefully. The adapter does not own identity storage, authentication logic, or authorization policy definition. Its operation is constrained to consuming identity services rather than re-implementing them.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Requesting identity context from Orion",
+    "Propagating identity assertions securely",
+    "Binding identity to sessions",
+    "Ensuring identity freshness",
+    "Handling identity-related errors gracefully"
+  ],
+  "non_responsibilities": [
+    "Identity storage",
+    "Authentication logic",
+    "Authorization policy definition"
+  ],
+  "why_exists": "SmartSync Astra must consume, not re-implement, identity.",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:identity_services",
+      "context": "The adapter relies on Orion identity services for identity context and assertions."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:component:authorization_enforcement_adapter",
+      "context": "Identity And Access Integration Adapter enables Authorization Enforcement Adapter by providing identity context for authorization decisions."
+    }
+  ],
+  "source_document": "chunk_20_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:03:27+00:00"
+}

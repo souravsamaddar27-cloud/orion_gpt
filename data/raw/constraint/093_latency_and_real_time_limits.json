@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:latency_and_real_time_limits",
+  "entity_type": "constraint",
+  "name": "Latency and Real-Time Limits",
+  "aliases": [],
+  "description": "This constraint establishes strict timing requirements for certain Orion interactions, mandating edge execution for real-time guarantees and hybrid architecture to tolerate cloud outages. The system cannot run all logic in the cloud, and excessive round-trip delays are not tolerated. These limitations ensure responsiveness and reliability, but restrict architectural flexibility.",
+  "owner": "orion:product:orion",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT allow all logic to run in the cloud",
+    "does NOT guarantee real-time performance in cloud-only deployments",
+    "does NOT tolerate excessive round-trip delays"
+  ],
+  "why_it_exists": "Strict timing requirements for some interactions necessitate edge execution and hybrid architecture to ensure reliability and responsiveness.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:backward_compatibility",
+      "context": "Latency and real-time limits constrain backward compatibility by requiring hybrid architecture, which may complicate legacy support."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:data_residency_and_sovereignty",
+      "context": "Latency constraints interact with data residency requirements, limiting global uniformity and influencing architecture locality."
+    }
+  ],
+  "source_document": "chunk 24, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

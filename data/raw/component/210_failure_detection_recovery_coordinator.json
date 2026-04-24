@@ -1,0 +1,46 @@
+{
+  "entity_id": "orion:component:failure_detection_recovery_coordinator",
+  "entity_type": "component",
+  "name": "Failure Detection Recovery Coordinator",
+  "aliases": [
+    "Recovery Coordinator",
+    "Failure Detection Module"
+  ],
+  "description": "The Failure Detection Recovery Coordinator is a dedicated component for handling non-happy-path behavior in SmartSync Astra. It detects partial and full failures, classifies severity, triggers safe degradation, coordinates recovery workflows, prevents unsafe continuation, supports clinician recovery steps, and preserves system invariants. The component does not own business logic or platform reliability and is constrained to recovery coordination, not business logic implementation.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Detecting partial and full failures",
+    "Classifying failure severity",
+    "Triggering safe degradation",
+    "Coordinating recovery workflows",
+    "Preventing unsafe continuation",
+    "Supporting clinician recovery steps",
+    "Preserving system invariants"
+  ],
+  "non_responsibilities": [
+    "Business logic",
+    "Platform reliability"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:explicit_component_dependency_rules",
+      "context": "Failure Detection Recovery Coordinator must adhere to explicit dependency rules to prevent unsafe continuation and maintain system invariants."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:component:observability_diagnostics",
+      "context": "Failure Detection Recovery Coordinator enables Observability Diagnostics by providing failure events for incident analysis."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:component:cloud_synchronization_reconciliation_manager",
+      "context": "Failure Detection Recovery Coordinator manages recovery, while Cloud Synchronization Reconciliation Manager handles state reconciliation."
+    }
+  ],
+  "source_document": "chunk_22_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:03:27+00:00"
+}

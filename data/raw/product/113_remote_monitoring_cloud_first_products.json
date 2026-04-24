@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:product:remote_monitoring_cloud_first_products",
+  "entity_type": "product",
+  "name": "Remote Monitoring Cloud-First Products",
+  "aliases": [
+    "Remote Monitoring",
+    "Cloud-First Products"
+  ],
+  "description": "Remote Monitoring Cloud-First Products are application systems supporting longitudinal patient workflows and asynchronous interactions. They leverage Orion's identity, trust, data governance, and audit capabilities, integrating with platform patterns for secure operation. These products provide product-specific analytics and are constrained to cloud-based deployment, lacking direct real-time clinician interaction, and ensuring compliance and auditability.",
+  "product_type": "application",
+  "orion_tier": "tier_1",
+  "deployment_model": "cloud",
+  "status": "active",
+  "purpose": "Solves the challenge of monitoring patients remotely over time, enabling asynchronous data collection and analysis while ensuring compliance and auditability through platform integration.",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:identity_and_authorization",
+      "context": "Uses identity and authorization to secure remote patient monitoring workflows."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:audit_and_traceability",
+      "context": "Relies on audit and traceability for compliance and operational review of remote interactions."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:session_management",
+      "context": "Depends on session management for tracking asynchronous patient sessions."
+    }
+  ],
+  "source_document": "chunk 28, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

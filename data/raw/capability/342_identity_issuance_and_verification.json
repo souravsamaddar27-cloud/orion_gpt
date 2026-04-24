@@ -1,0 +1,38 @@
+{
+  "entity_id": "orion:capability:identity_issuance_and_verification",
+  "entity_type": "capability",
+  "name": "Identity Issuance And Verification",
+  "aliases": [],
+  "description": "Identity Issuance and Verification is a platform capability owned by Orion, serving as the authoritative source for identity management and verification. It ensures all identity-related operations are centralized and consistent across products. This capability cannot be bypassed or replaced by consuming products, maintaining strict control over identity semantics.",
+  "owner": "orion:product:orion",
+  "responsibility_class": "Provides authoritative identity management and verification for all consuming products.",
+  "what_it_owns": [
+    "identity issuance",
+    "identity verification"
+  ],
+  "what_it_does_not_own": [
+    "product-specific identity logic"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "Smartsync Astra relies on Orion for identity management."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "Prevents Smartsync Astra from bypassing or duplicating identity management."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:orion",
+      "context": "This capability is provided and maintained by Orion."
+    }
+  ],
+  "source_document": "chunk 11, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

@@ -1,0 +1,28 @@
+{
+  "entity_id": "orion:constraint:configuration_policy_boundary",
+  "entity_type": "constraint",
+  "name": "Configuration Policy Boundary",
+  "aliases": [],
+  "description": "The Configuration Policy Boundary constraint mandates that products must not override platform configuration, introduce hidden configuration paths, or apply unvalidated changes. Products are prevented from drifting from platform policy, ensuring deterministic and policy-driven configuration. Configuration only constrains product behavior and does not enable new features, maintaining platform consistency and safety.",
+  "owner": "orion:product:platform",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT override platform configuration",
+    "does NOT introduce hidden config paths",
+    "does NOT apply unvalidated changes",
+    "does NOT drift from platform policy"
+  ],
+  "why_it_exists": "Configuration must be deterministic and policy-driven to prevent fragmentation and unsafe product behavior.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:observability_services",
+      "context": "Configuration Policy Boundary ensures observability configuration is consistent and not overridden by products."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.778,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

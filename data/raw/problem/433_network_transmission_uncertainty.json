@@ -1,0 +1,46 @@
+{
+  "entity_id": "orion:problem:network_transmission_uncertainty",
+  "entity_type": "problem",
+  "name": "Network Transmission Uncertainty",
+  "aliases": [],
+  "description": "Network Transmission Uncertainty is the challenge of reliably transmitting device-generated data over external networks with variable reliability, delays, and potential for out-of-order or duplicate arrivals. Delivery is best-effort and order cannot be assumed. This problem is addressed by recording arrival times separately, handling retransmissions safely, and ensuring idempotency during ingestion.",
+  "owner": "orion:product:system_control",
+  "why_hard": [
+    "Network reliability is variable",
+    "Transmission may be delayed",
+    "Data may arrive out of order",
+    "Duplicate transmissions are common"
+  ],
+  "consequences_without": [
+    "Loss of data fidelity",
+    "Inaccurate event sequencing",
+    "Potential data duplication"
+  ],
+  "how_solved": [
+    "Arrival time is recorded separately from generation time",
+    "Retransmissions are handled safely",
+    "Order is not assumed"
+  ],
+  "relationships": [
+    {
+      "type": "solves",
+      "target_id": "orion:constraint:ingestion_idempotency",
+      "context": "The constraint addresses the problem by ensuring ingestion is idempotent and tolerant of retries."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:data_concept:timestamp_fidelity",
+      "context": "Timestamp Fidelity solves the problem by preserving accurate arrival and generation times."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:cloud_ingestion_layer",
+      "context": "The problem depends on the Cloud Ingestion Layer to handle unreliable network transmission."
+    }
+  ],
+  "source_document": "chunk 15, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

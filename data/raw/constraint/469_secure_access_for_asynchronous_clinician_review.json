@@ -1,0 +1,35 @@
+{
+  "entity_id": "orion:constraint:secure_access_for_asynchronous_clinician_review",
+  "entity_type": "constraint",
+  "name": "Secure Access For Asynchronous Clinician Review",
+  "aliases": [
+    "Clinician Review Security",
+    "Asynchronous Access Constraint"
+  ],
+  "description": "Secure Access For Asynchronous Clinician Review is a boundary constraint addressing risks of over-exposure, misuse, and misinterpretation by enforcing read-only access by default. Export requires explicit authorization, review actions are logged, and context is preserved with data. Implicit escalation to action is not permitted, limiting the risk of unauthorized or unintended data use. This constraint ensures controlled, auditable access for clinician review workflows.",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow implicit escalation to action",
+    "does NOT allow export without explicit authorization",
+    "does NOT allow write access by default"
+  ],
+  "why_it_exists": "This constraint mitigates risks associated with asynchronous review by clinicians, ensuring data is only accessed in a controlled, auditable manner.",
+  "owner": "orion:product:carelink_network",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:component:orion_platform_security_services",
+      "context": "This constraint limits how security services handle access and export for clinician review."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:handling_security_and_privacy_failures",
+      "context": "Secure access boundaries help prevent privacy failures during clinician review."
+    }
+  ],
+  "source_document": "chunk 1, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

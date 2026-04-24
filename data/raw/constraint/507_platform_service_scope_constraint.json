@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:platform_service_scope_constraint",
+  "entity_type": "constraint",
+  "name": "Platform Service Scope Constraint",
+  "aliases": [],
+  "description": "Platform Service Scope Constraint defines the boundaries of Orion Cloud Platform Services, specifying that they provide constraints, guarantees, and invariants, but do not offer user workflows, clinical logic, or product differentiation. This constraint ensures the platform remains focused on cross-cutting concerns and avoids encroaching on product-specific functionality, maintaining central governance and separation of responsibilities.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT provide user workflows",
+    "does NOT provide clinical logic",
+    "does NOT provide product differentiation"
+  ],
+  "why_it_exists": "This constraint exists to maintain clear separation between platform responsibilities and product-specific features, preventing overlap and ensuring central governance.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion_cloud_platform_services",
+      "context": "Defines what the platform may and may not provide."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:observability_across_products",
+      "context": "Constrains the scope of observability to cross-product concerns only."
+    }
+  ],
+  "source_document": "chunk 10, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.828,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

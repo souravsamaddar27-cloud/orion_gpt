@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:constraint:device_behavior_boundary",
+  "entity_type": "constraint",
+  "name": "Device Behavior Boundary",
+  "aliases": [],
+  "description": "Device Behavior Boundary is a strict architectural constraint that prevents SmartSync Astra from modifying or duplicating the logic of implanted devices. This ensures device behavior remains deterministic and independently certified. It prohibits assumptions about device availability or responsiveness, enforcing safety and regulatory compliance.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "Does NOT allow modification of device firmware",
+    "Does NOT permit duplication of device logic in the cloud",
+    "Does NOT assume device availability or responsiveness"
+  ],
+  "why_it_exists": "This boundary exists to enforce safety, regulatory compliance, and to ensure that SmartSync Astra cannot compromise the integrity of implanted devices.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "Device Behavior Boundary limits SmartSync Astra's ability to control or modify devices."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:component:azure_cloud_infrastructure_domain",
+      "context": "Device Behavior Boundary constrains Azure Cloud Infrastructure Domain to prevent direct device logic access."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:component:enterprise_integration_domain",
+      "context": "Device Behavior Boundary constrains Enterprise Integration Domain to prevent device-level logic."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

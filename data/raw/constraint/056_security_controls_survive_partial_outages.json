@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:constraint:security_controls_survive_partial_outages",
+  "entity_type": "constraint",
+  "name": "Security Controls Survive Partial Outages",
+  "aliases": [
+    "Resilient Security Controls"
+  ],
+  "description": "Security controls in Orion must remain effective during partial system outages, ensuring deterministic and explainable security behavior under failure. The system does not degrade to an insecure state when components fail, and workflows remain valid only if security is preserved. This constraint prevents attackers from exploiting degraded states and prohibits indeterminate security behavior.",
+  "owner": "orion:product:orion_platform",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "Security controls failing during partial outages",
+    "Indeterminate security behavior under failure"
+  ],
+  "why_it_exists": "Maintaining security during partial outages prevents attackers from exploiting degraded states and ensures workflows remain valid only if security is preserved.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:decision:reject_features_that_weaken_security",
+      "context": "This constraint supports the decision to reject features that could compromise security during outages."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:security_as_system_property",
+      "context": "This constraint depends on security being treated as an intrinsic system property."
+    }
+  ],
+  "source_document": "chunk_15_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

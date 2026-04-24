@@ -1,0 +1,30 @@
+{
+  "entity_id": "orion:constraint:orion_gpt_must_never_treat_orion_as_single_application",
+  "entity_type": "constraint",
+  "name": "Orion GPT Must Never Treat Orion As Single Application",
+  "aliases": [],
+  "description": "This constraint prohibits Orion GPT from representing Orion as a single application. It ensures that the platform's multi-product nature is preserved and prevents oversimplification. Orion must always be modeled as a collection of distinct products, maintaining architectural clarity and accurate capability representation.",
+  "owner": "orion:product:orion_gpt",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT represent Orion as a single application"
+  ],
+  "why_it_exists": "Orion is a platform comprising multiple products, and treating it as a single application would misrepresent its architecture and capabilities.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion_gpt",
+      "context": "This constraint ensures Orion GPT maintains the platform's multi-product representation."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:orion_gpt_must_never_attribute_product_features_to_platform",
+      "context": "Both constraints enforce separation between platform and product representations."
+    }
+  ],
+  "source_document": "chunk_30_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:constraint:integration_platform_only",
+  "entity_type": "constraint",
+  "name": "Integration Platform Only",
+  "aliases": [],
+  "description": "The Integration Platform Only constraint prohibits products from integrating externally directly, exposing raw data, assuming external trust, or managing API security independently. Integration is always handled as a platform concern, preventing products from bypassing centralized controls. This ensures consistent security and governance, reducing risk and maintaining platform integrity.",
+  "owner": "orion:product:platform",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT integrate externally directly",
+    "does NOT expose raw data",
+    "does NOT assume external trust",
+    "does NOT manage API security independently"
+  ],
+  "why_it_exists": "Centralizing integration ensures consistent security and governance. Allowing products to manage integration independently would undermine platform control and increase risk.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:integration_services",
+      "context": "Integration Platform Only constraint is enforced by Integration Services, which centralizes all external integration."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:observability_services",
+      "context": "Integration Platform Only constraint relies on Observability Services to monitor integration compliance."
+    }
+  ],
+  "source_document": "chunk 13, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

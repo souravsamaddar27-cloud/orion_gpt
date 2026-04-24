@@ -1,0 +1,38 @@
+{
+  "entity_id": "orion:constraint:orion_gpt_must_never_assume_all_products_are_identical",
+  "entity_type": "constraint",
+  "name": "Never Assume All Products Are Identical",
+  "aliases": [
+    "Product Variability Constraint",
+    "No Uniform Product Assumption"
+  ],
+  "description": "This constraint prohibits Orion GPT from assuming uniformity across all products, enforcing recognition of product-specific variability and architectural differences. It requires that distinctions between products are always acknowledged, preventing inaccurate modeling. The boundary is that product-specific features, architectures, and migration paths must be considered. This ensures architectural clarity and avoids misleading stakeholders.",
+  "owner": "orion:product:orion_gpt",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT assume all products are identical"
+  ],
+  "why_it_exists": "Products within Orion may have different architectures, features, and migration paths, so uniform treatment would be inaccurate.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:orion_gpt_must_never_invent_future_platform_capabilities",
+      "context": "Both constraints enforce strict boundaries on product modeling and prevent speculative or uniform assumptions."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:orion_gpt_must_never_collapse_legacy_behavior_into_current_d",
+      "context": "This constraint reinforces the need to distinguish legacy and current product behaviors."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:mixed_architectures_are_tolerated_temporarily",
+      "context": "It supports temporary tolerance for mixed architectures by requiring product distinctions."
+    }
+  ],
+  "source_document": "chunk_30_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

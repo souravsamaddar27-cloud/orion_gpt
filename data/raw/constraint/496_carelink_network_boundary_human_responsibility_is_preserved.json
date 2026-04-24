@@ -1,0 +1,25 @@
+{
+  "entity_id": "orion:constraint:carelink_network_boundary_human_responsibility_is_preserved",
+  "entity_type": "constraint",
+  "name": "CareLink Network Boundary: Human Responsibility Is Preserved",
+  "aliases": [],
+  "description": "CareLink Network enforces governance but does not make clinical judgments, ensuring clinicians remain accountable for decisions. This boundary prevents the system from assuming responsibility for clinical outcomes, maintaining a clear separation between automated governance and human judgment. Clinicians retain accountability for patient care decisions.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT assume clinical judgment responsibility"
+  ],
+  "why_it_exists": "To ensure clinicians retain accountability for patient care decisions, and that the system only enforces governance, not judgment.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_network",
+      "context": "CareLink Network must not assume clinical judgment responsibility, preserving human accountability."
+    }
+  ],
+  "source_document": "chunk 7, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

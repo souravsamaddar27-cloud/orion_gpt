@@ -12,6 +12,7 @@ against current settings to detect model-mismatch silently-wrong results.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
@@ -24,6 +25,60 @@ from retrieval.embedder import EMBEDDING_DIM, embed
 
 class RetrieverError(Exception):
     """Raised when the persisted index/metadata is missing, malformed, or stale."""
+
+
+# ---------------------------------------------------------------------------
+# Lexical matching (for hybrid retrieval)
+# ---------------------------------------------------------------------------
+
+_STOPWORDS: frozenset[str] = frozenset({
+    "the", "a", "an", "is", "are", "was", "were", "be", "been", "being",
+    "of", "for", "and", "or", "to", "in", "on", "with", "by", "from",
+    "what", "how", "does", "do", "did", "tell", "me", "about",
+    "can", "you", "i", "this", "that", "these", "those", "it",
+    "as", "at", "if", "when", "where", "why", "which", "who",
+})
+
+_WORD_RE = re.compile(r"[a-z0-9]+")
+
+
+def _tokens(s: str) -> set[str]:
+    """Lowercase alphanumeric tokens, minus stopwords, min length 3."""
+    return {t for t in _WORD_RE.findall(s.lower()) if len(t) > 2 and t not in _STOPWORDS}
+
+
+def _lexical_score(query_lower: str, query_tokens: set[str], metadata: dict) -> float:
+    """
+    Score how strongly an entity's name/aliases match the query. Range [0, 1].
+
+    1.0 = exact phrase match of name or alias in the query.
+    0..1 = fraction of name/alias tokens found in the query.
+
+    Stopwords and short tokens are ignored on both sides so generic words like
+    "the" or "is" don't inflate the score.
+    """
+    names: list[str] = [metadata.get("name") or ""]
+    names.extend(metadata.get("aliases") or [])
+    names = [n for n in names if n]
+    if not names:
+        return 0.0
+
+    best = 0.0
+    for n in names:
+        n_lower = n.lower().strip()
+        if not n_lower:
+            continue
+        # Exact phrase hit: the full entity name appears verbatim in the query.
+        if n_lower in query_lower:
+            return 1.0
+        # Otherwise: token-overlap ratio against this name.
+        name_tokens = _tokens(n_lower)
+        if not name_tokens:
+            continue
+        overlap = len(name_tokens & query_tokens) / len(name_tokens)
+        if overlap > best:
+            best = overlap
+    return best
 
 
 @dataclass(frozen=True)
@@ -109,7 +164,19 @@ def warm_up() -> None:
 
 def retrieve(query: str, top_k: int | None = None) -> list[RetrievedChunk]:
     """
-    Retrieve the top-k most semantically similar chunks for `query`.
+    Retrieve the top-k chunks for `query` using hybrid dense + lexical scoring.
+
+    Scoring:
+        final = cos_sim(query, chunk)  +  LEXICAL_BOOST * lexical_match(query, name/aliases)
+
+    The lexical term fixes the common failure mode on entity-heavy corpora
+    where "What is Orion?" is semantically diffuse and gets beaten by
+    generic capability/constraint chunks that share vocabulary. An exact
+    name hit (lex=1.0) adds settings.RETRIEVAL_LEXICAL_BOOST to the score.
+
+    Candidate pool:
+        * top-N from FAISS (N = top_k * RETRIEVAL_DENSE_POOL_MULTIPLIER, min 30)
+        * any chunk whose name/alias lexical score >= RETRIEVAL_LEXICAL_MIN_SCORE
 
     Pure function: identical query -> identical results, no hidden state.
 
@@ -123,8 +190,7 @@ def retrieve(query: str, top_k: int | None = None) -> list[RetrievedChunk]:
     Returns
     -------
     list[RetrievedChunk]
-        Sorted by descending score. May be shorter than top_k if negative-score
-        results were filtered out, or if the corpus has fewer total chunks.
+        Sorted by descending fused score.
 
     Raises
     ------
@@ -143,22 +209,46 @@ def retrieve(query: str, top_k: int | None = None) -> list[RetrievedChunk]:
     index, meta = _ensure_loaded()
     chunks = meta["chunks"]
 
-    # Cap k at corpus size so FAISS doesn't pad with -1 row ids.
-    k_effective = min(k, index.ntotal)
-
+    # --- Dense pool -------------------------------------------------------
+    pool_k = min(max(k * settings.RETRIEVAL_DENSE_POOL_MULTIPLIER, 30), index.ntotal)
     qvec = embed(query)  # (1, EMBEDDING_DIM), float32, normalized
-    scores, ids = index.search(qvec, k_effective)
+    dense_scores_arr, ids = index.search(qvec, pool_k)
+
+    dense_scores: dict[int, float] = {}
+    for row_id, score in zip(ids[0].tolist(), dense_scores_arr[0].tolist()):
+        if row_id >= 0:
+            dense_scores[int(row_id)] = float(score)
+
+    # --- Lexical pass (bounded; corpus is small, sub-millisecond) --------
+    query_lower = query.lower()
+    query_tokens = _tokens(query_lower)
+    lex_scores: dict[int, float] = {}
+    for row_id, chunk in enumerate(chunks):
+        lex = _lexical_score(query_lower, query_tokens, chunk["metadata"])
+        if lex >= settings.RETRIEVAL_LEXICAL_MIN_SCORE:
+            lex_scores[row_id] = lex
+
+    # --- Fuse ------------------------------------------------------------
+    candidates = set(dense_scores) | set(lex_scores)
+    boost = settings.RETRIEVAL_LEXICAL_BOOST
+
+    fused: list[tuple[int, float]] = []
+    for rid in candidates:
+        dense = dense_scores.get(rid, 0.0)
+        lex = lex_scores.get(rid, 0.0)
+        final = dense + boost * lex
+        if final <= 0.0:
+            continue
+        fused.append((rid, final))
+
+    fused.sort(key=lambda x: x[1], reverse=True)
 
     results: list[RetrievedChunk] = []
-    for rank, (row_id, score) in enumerate(zip(ids[0].tolist(), scores[0].tolist())):
-        if row_id < 0:        # FAISS sentinel for "no result"
-            continue
-        if score < 0.0:       # semantically opposite; worse than no chunk in prompt
-            continue
+    for rank, (row_id, final) in enumerate(fused[:k]):
         chunk = chunks[row_id]
         results.append(
             RetrievedChunk(
-                score=float(score),
+                score=float(final),
                 rank=rank,
                 row_id=int(row_id),
                 text=chunk["text"],

@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:data_concept:disposed_lifecycle_state",
+  "entity_type": "data_concept",
+  "name": "Disposed Lifecycle State",
+  "aliases": [],
+  "description": "Disposed Lifecycle State represents data that has been deterministically removed from SmartSync Astra. This state ensures deletion is controlled and traceable, preventing accidental or implicit transitions. Once disposed, data cannot be recovered, enforcing strict boundaries on data retention.",
+  "concept_type": "lifecycle_state",
+  "represents": "A data entity that has been deterministically removed from storage.",
+  "owner": "orion:product:smartsync_astra",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:no_implicit_transitions",
+      "context": "Disposed state is governed by the constraint preventing implicit transitions."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:data_concept:persisted_lifecycle_state",
+      "context": "Disposed state differs from persisted state in recoverability and retention."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:data_concept:archived_lifecycle_state",
+      "context": "Disposed state differs from archived state in recoverability and retention duration."
+    }
+  ],
+  "source_document": "chunk 9, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "entity_id": "orion:data_concept:audit_event",
+  "entity_type": "data_concept",
+  "name": "Audit Event",
+  "aliases": [],
+  "description": "Audit Event is an immutable, append-only record of security, compliance, or safety-relevant occurrences within the system. It captures event type, actor and session context, target entity, outcome, and timestamp. Completeness is mandatory, and events cannot be altered or deleted after creation, ensuring traceability and accountability.",
+  "concept_type": "entity",
+  "represents": "A security-, compliance-, or safety-relevant occurrence.",
+  "key_attributes": [
+    "Event type",
+    "Actor and session context",
+    "Target entity",
+    "Outcome",
+    "Timestamp"
+  ],
+  "data_constraints": [
+    "Append-only",
+    "Immutable",
+    "Completeness is mandatory"
+  ],
+  "owner": "orion:data_concept:workflow_state",
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:data_concept:device_programming_action",
+      "context": "Audit Event enables traceability for Device Programming Actions by recording their execution."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:data_concept:authorization_decision_record",
+      "context": "Audit Event enables compliance for Authorization Decision Records by logging authorization outcomes."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:data_concept:failure_event",
+      "context": "Audit Event uses Failure Events to record abnormal conditions impacting system safety or compliance."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

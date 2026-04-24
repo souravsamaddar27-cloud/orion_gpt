@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:constraint:component_isolation_and_blast_radius_control",
+  "entity_type": "constraint",
+  "name": "Component Isolation And Blast Radius Control",
+  "aliases": [
+    "Component Isolation",
+    "Blast Radius Control"
+  ],
+  "description": "This constraint requires that each component is isolated such that compromise or failure does not propagate to the broader system. Responsibilities are clearly bounded, interfaces are validated, and privileges are compartmentalized. Lateral access and direct internal state access are restricted, and any isolation failure is treated as a critical defect. This prevents escalation of failures and limits the impact of security breaches.",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow lateral access between components",
+    "does NOT permit direct access to internal state",
+    "does NOT tolerate isolation failures"
+  ],
+  "why_it_exists": "This constraint exists to limit the blast radius of any compromise or failure, aligning component boundaries with trust boundaries and ensuring shared resources are governed.",
+  "owner": "orion:product:system",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:privacy_controls",
+      "context": "This constraint limits privacy controls to operate within strict component boundaries, preventing cross-component data leakage."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:data_minimization_and_retention_governance",
+      "context": "This constraint enforces that data retention and minimization policies are applied per component, restricting blast radius."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:auditability_and_non_repudiation",
+      "context": "This constraint requires auditability mechanisms to respect component boundaries and prevent audit data leakage."
+    }
+  ],
+  "source_document": "chunk 18, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

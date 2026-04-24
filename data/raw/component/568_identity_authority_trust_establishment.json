@@ -1,0 +1,47 @@
+{
+  "entity_id": "orion:component:identity_authority_trust_establishment",
+  "entity_type": "component",
+  "name": "Identity Authority And Trust Establishment",
+  "aliases": [
+    "Identity Authority",
+    "Trust Establishment"
+  ],
+  "description": "Identity Authority And Trust Establishment is a core component of Orion Cloud Platform Services that manages canonical identity models for humans, systems, and services. It handles authentication flows, identity lifecycle management, federation, delegation, and ensures global consistency. The component guarantees immediate revocation propagation and auditability, serving as the authoritative source of truth for identity within the platform. It fully owns identity integrity and non-repudiation, and does not attribute clinical or workflow behavior to identity services.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "responsibilities": [
+    "Canonical identity models for humans, systems, and services",
+    "Authentication mechanisms and flows",
+    "Identity lifecycle management including issuance, renewal, and revocation",
+    "Federation and delegation rules",
+    "Identity integrity and non-repudiation guarantees",
+    "Global identity consistency across products",
+    "Immediate revocation propagation",
+    "Identity auditability"
+  ],
+  "non_responsibilities": [
+    "Assisting identity without being the source of truth",
+    "Attributing clinical or workflow behavior to identity services"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:identity_auditability",
+      "context": "Relies on Identity Auditability to ensure identity actions are fully auditable and provenance is authoritative."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:session_semantics_invariants",
+      "context": "Depends on Session Semantics & Invariants to enforce session consistency and context binding for identity flows."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:authorization_policy_governance",
+      "context": "Requires Authorization & Policy Governance to enforce access policies and least-privilege rules for identity."
+    }
+  ],
+  "source_document": "chunk 5, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

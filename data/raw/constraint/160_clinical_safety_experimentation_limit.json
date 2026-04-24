@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:clinical_safety_experimentation_limit",
+  "entity_type": "constraint",
+  "name": "Clinical Safety Experimentation Limit",
+  "aliases": [],
+  "description": "Clinical Safety Experimentation Limit restricts the degree of experimentation allowed within clinical environments due to safety requirements. It prevents ad-hoc or unvalidated changes from being deployed, ensuring only thoroughly tested and compliant features are introduced. The constraint exists to preserve patient safety and maintain regulatory compliance, and is enforced by the SmartSync Astra application.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT allow unvalidated experimentation in clinical environments",
+    "does NOT permit deployment of ad-hoc solutions"
+  ],
+  "why_it_exists": "Safety constraints in clinical environments require that all changes be validated and compliant. This prevents the introduction of untested features that could compromise patient safety.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:problem:proving_orion_in_clinical_contexts",
+      "context": "This constraint limits experimentation, making it harder to prove Orion in clinical contexts."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_smartsync_azure_astra_application",
+      "context": "The constraint restricts the application's ability to introduce new features without validation."
+    }
+  ],
+  "source_document": "chunk 10, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

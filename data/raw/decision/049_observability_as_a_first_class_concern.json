@@ -1,0 +1,52 @@
+{
+  "entity_id": "orion:decision:observability_as_a_first_class_concern",
+  "entity_type": "decision",
+  "name": "Observability As A First-Class Concern",
+  "aliases": [
+    "Platform Observability",
+    "Built-In Observability"
+  ],
+  "description": "This decision requires observability to be built into the platform as a core feature, not as an add-on. It enables proactive risk detection and cross-system troubleshooting, improving reliability engineering and operational confidence. The boundary is that minimal logging is rejected due to blind spots, and observability must be comprehensive, even at the cost of performance overhead and operational complexity.",
+  "owner": "orion:product:platform",
+  "decision_statement": "Build observability into the platform rather than treating it as an add-on.",
+  "rationale": [
+    "Enables proactive risk detection",
+    "Supports cross-system troubleshooting",
+    "Improves reliability engineering",
+    "Provides operational confidence",
+    "Aids incident response"
+  ],
+  "tradeoffs_accepted": [
+    "Performance overhead",
+    "Additional data handling",
+    "Operational complexity"
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Minimal logging",
+      "rejection_reason": "Rejected due to blind spots"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:decision:immutability_and_append_only_audit_records",
+      "context": "Observability depends on immutable audit records for reliable forensic analysis."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:decision:controlled_integration_with_external_systems",
+      "context": "Observability constrains integration by requiring external systems to provide sufficient logging."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:decision:bias_toward_explicitness_over_convenience",
+      "context": "Observability constrains the use of implicit conventions by requiring explicit instrumentation."
+    }
+  ],
+  "source_document": "chunk 13, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

@@ -1,0 +1,38 @@
+{
+  "entity_id": "orion:component:audit_completeness",
+  "entity_type": "component",
+  "name": "Audit Completeness",
+  "aliases": [],
+  "description": "Audit Completeness is a component within SmartSync Astra that ensures all relevant actions, failures, and security events are recorded for later review. It guarantees that no critical workflow event is omitted from the audit trail, supporting regulatory and operational requirements. The component does not store audit logs itself or define audit policy, focusing on comprehensive event recording for compliance.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Record all relevant workflow actions and failures",
+    "Support regulatory audit requirements"
+  ],
+  "non_responsibilities": [
+    "Storing audit logs",
+    "Defining audit policy"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:session_anchoring",
+      "context": "Audit Completeness depends on Session Anchoring to ensure actions are tied to authenticated sessions."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:identity_attribution",
+      "context": "Audit Completeness depends on Identity Attribution to provide user attribution for audit records."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:product_privacy_behaviors",
+      "context": "Audit Completeness depends on Product Privacy Behaviors to ensure privacy-centric data handling in audit records."
+    }
+  ],
+  "source_document": "chunk_4_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:data_concept:abnormal_session_termination_frequency",
+  "entity_type": "data_concept",
+  "name": "Abnormal Session Termination Frequency",
+  "aliases": [],
+  "description": "Abnormal Session Termination Frequency is a metric tracking how often sessions end unexpectedly. It indicates reliability issues or friction in workflows. The metric is restricted to platform-level session management and does not reflect business outcomes or user intent.",
+  "concept_type": "metric",
+  "represents": "The frequency of sessions terminating abnormally within the platform.",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:orion_platform",
+      "context": "Abnormal Session Termination Frequency is monitored by the Orion Platform."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:data_concept:session_initiation_success_rate",
+      "context": "Abnormal Session Termination Frequency tracks unexpected ends, contrasting with Session Initiation Success Rate."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:data_concept:session_duration_distribution",
+      "context": "Abnormal Session Termination Frequency measures unexpected session ends, while Session Duration Distribution analyzes session lengths."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.95,
+  "owner": "orion:product:orion_platform",
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

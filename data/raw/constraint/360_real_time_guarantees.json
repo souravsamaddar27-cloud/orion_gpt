@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:real_time_guarantees",
+  "entity_type": "constraint",
+  "name": "Real-Time Guarantees",
+  "aliases": [],
+  "description": "Real-Time Guarantees are boundary constraints enforced in SmartSync Astra and similar edge products. They prevent latency-tolerant and asynchronous workflows, requiring explicit failure semantics and clinician presence. This constraint limits platform abstraction and cloud-only assumptions, ensuring safety and reliability in edge environments.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT tolerate latency",
+    "does NOT allow asynchronous workflows"
+  ],
+  "why_it_exists": "Real-time guarantees are necessary for safety and reliability in clinician-present, edge environments. Without this constraint, platform designs would be over-abstracted and unsafe.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:audit",
+      "context": "Real-Time Guarantees restrict audit capabilities to environments with explicit failure semantics."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:product:legacy_programmer_systems",
+      "context": "Real-Time Guarantees limit the use of legacy systems in edge environments requiring real-time safety."
+    }
+  ],
+  "source_document": "chunk 13, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

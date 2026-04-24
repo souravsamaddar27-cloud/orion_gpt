@@ -1,0 +1,319 @@
+{
+  "entity_id": "orion:product:smartsync_astra",
+  "entity_type": "product",
+  "name": "SmartSync Astra",
+  "aliases": [
+    "Astra",
+    "SmartSync",
+    "SmartSync Astra",
+    "CareLink SmartSync Azure Astra Application"
+  ],
+  "description": "SmartSync Astra is a legacy system that operates in a session-bound manner and requires clinician presence for device data ingestion. It is limited to synchronous workflows and cannot support remote, asynchronous ingestion. The system is bounded by its dependency on clinician-driven sessions and is not suitable for always-on remote monitoring scenarios.",
+  "product_type": "legacy_system",
+  "orion_tier": "tier_2",
+  "deployment_model": "edge",
+  "status": "legacy",
+  "purpose": "SmartSync Astra was developed to facilitate device data ingestion during clinician-led sessions, solving the problem of secure, in-person device management. It cannot address remote ingestion or asynchronous workflows due to its session-bound design.",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:orion",
+      "context": "SmartSync Astra relies on Orion for session semantics, identity, authorization, and audit capabilities."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:workflow:in_clinic_device_management",
+      "context": "SmartSync Astra owns the In-Clinic Device Management workflow as part of its clinical device management functionality."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:regulatory_traceability_and_auditability",
+      "context": "SmartSync Astra is governed by the Regulatory Traceability and Auditability constraint to ensure compliance."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:smartsync_astra_non_goals",
+      "context": "SmartSync Astra enforces explicit boundaries through its non-goals constraint."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:clinical_environment_constraints",
+      "context": "SmartSync Astra is governed by clinical environment constraints to ensure safety and predictability."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:decision:determinism_over_flexibility",
+      "context": "SmartSync Astra's architecture is shaped by the decision to prioritize determinism over flexibility."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:hybrid_model_clinical_necessity",
+      "context": "SmartSync Astra enforces the hybrid model constraint for clinical device management."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:clinical_trust_as_first_class_requirement",
+      "context": "SmartSync Astra is governed by the clinical trust constraint to ensure predictable and attributable behavior."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:accountability_and_traceability_as_clinical_safeguards",
+      "context": "SmartSync Astra implements accountability and traceability as explicit clinical safeguards."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:problem:modernizing_legacy_programmer_centric_systems_without_disrup",
+      "context": "SmartSync Astra owns the modernization problem and provides solutions for incremental upgrades."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:problem:accountability_and_traceability_in_clinical_device_managemen",
+      "context": "SmartSync Astra owns the accountability and traceability problem in clinical device management."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:problem:standardizing_security_and_compliance_across_in_clinic_workf",
+      "context": "SmartSync Astra owns the problem of standardizing security and compliance across in-clinic workflows."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:problem:managing_failure_safely_in_high_stakes_clinical_sessions",
+      "context": "SmartSync Astra owns the problem of managing failure safely in high-stakes clinical sessions."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:problem:connectivity_and_edge_failure_handling",
+      "context": "SmartSync Astra detects failures, halts unsafe operations, and preserves device state integrity."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:problem:session_based_clinical_workflows_at_scale",
+      "context": "SmartSync Astra enforces explicit session models and lifecycle rules for clinical workflows."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:problem:product_evolution_without_core_re_validation",
+      "context": "SmartSync Astra isolates product changes and leverages validated platform services to reduce re-validation."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:implanted_device_domain",
+      "context": "SmartSync Astra includes the Implanted Device Domain as an external, constraining layer."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:clinical_edge_programmer_domain",
+      "context": "SmartSync Astra includes the Clinical Edge / Programmer Domain for safety-critical execution."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:smartsync_application_logic_domain",
+      "context": "SmartSync Astra contains the Application Logic Domain for core processing."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:orion_platform_services_domain",
+      "context": "SmartSync Astra leverages the Orion Platform Services Domain for shared services."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:workflow:data_flow_at_architectural_level",
+      "context": "SmartSync Astra implements and enforces the architectural data flow workflow."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:no_layer_bypasses_another",
+      "context": "SmartSync Astra enforces the constraint that no architectural layer may be bypassed."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:no_cloud_only_device_interaction",
+      "context": "SmartSync Astra enforces the constraint prohibiting cloud-only device interaction."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:security_behavioral_constraint",
+      "context": "SmartSync Astra enforces security, privacy, and compliance as behavioral constraints integral to product operation."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:identity_enforcement_constraint",
+      "context": "SmartSync Astra requires verified identity for all operations, enforced as a product-level constraint."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:decision:security_treated_as_clinical_risk",
+      "context": "SmartSync Astra implements the decision to treat security failures as clinical risk events."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:smartsync_astra_structural_prevention",
+      "context": "SmartSync Astra enforces structural prevention mechanisms through this constraint."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:orion_gpt_anti_hallucination_guardrail",
+      "context": "SmartSync Astra is protected by this guardrail to prevent speculative or hallucinated claims."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:smartsync_astra_is_not_clinical_decision_support",
+      "context": "SmartSync Astra is bounded by this constraint to avoid clinical decision support functionality."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:smartsync_astra_is_not_remote_monitoring_or_longitudinal_car",
+      "context": "SmartSync Astra is governed by this constraint, which limits its use to in-clinic, session-based workflows."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:no_continuous_patient_monitoring",
+      "context": "SmartSync Astra is explicitly constrained from providing continuous patient monitoring."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:not_a_data_analytics_or_bi_platform",
+      "context": "SmartSync Astra is restricted from providing analytics or BI platform features."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:edge_anchored_safety_enforcement",
+      "context": "SmartSync Astra owns Edge-Anchored Safety Enforcement to ensure real-time safety logic at the edge."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:clinician_facing_session_behavior",
+      "context": "SmartSync Astra owns Clinician-Facing Session Behavior to manage session workflows and clinician UX."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:product_specific_failure_handling",
+      "context": "SmartSync Astra owns Product-Specific Failure Handling to address failures unique to clinical workflows."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:remote_monitoring_products",
+      "context": "SmartSync Astra is session-driven and clinician-present, while remote monitoring products are event-driven and asynchronous."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:clinical_usability_constraints",
+      "context": "SmartSync Astra owns Clinical Usability Constraints to enforce workflow usability and safety."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:identity_semantics",
+      "context": "SmartSync Astra owns Identity Semantics to ensure consistent user identity management."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:authorization_logic",
+      "context": "SmartSync Astra owns Authorization Logic to manage access control and policy enforcement."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:identity",
+      "context": "SmartSync Astra relies on identity management for session enforcement."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:audit",
+      "context": "SmartSync Astra requires audit completeness for compliance and safety."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:governance",
+      "context": "SmartSync Astra uses governance for configuration and authorization enforcement."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:remote_monitoring",
+      "context": "SmartSync Astra is session-driven and clinician-present, while Remote Monitoring is event-driven and asynchronous."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:cloud_only_orion_products",
+      "context": "SmartSync Astra requires edge execution and blocks on safety, while cloud-only products tolerate latency and block on governance."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:legacy_programmer_systems",
+      "context": "SmartSync Astra coexists with legacy programmer systems but operates with stricter session and safety requirements."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:smartsync_astra_is_not_the_orion_platform",
+      "context": "SmartSync Astra is governed by a constraint that prevents it from being mistaken for the Orion platform."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:smartsync_astra_does_not_override_platform_principles",
+      "context": "SmartSync Astra is subject to a constraint ensuring it does not override platform principles."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:orion_gpt_version_awareness_constraint",
+      "context": "SmartSync Astra enforces a constraint on Orion GPT regarding version awareness and generalization."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:carelink_network_remote_monitoring_services",
+      "context": "SmartSync Astra is limited to in-clinic environments, whereas CareLink Network addresses remote monitoring challenges."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:generic_data_platforms_non_goal",
+      "context": "SmartSync Astra operates in-clinic and is not subject to the constraint against generic data platforms for remote monitoring."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:smartsync_astra_session_bound_clinician_present_limitation",
+      "context": "SmartSync Astra is limited by its session-bound, clinician-present operation."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:carelink_network",
+      "context": "SmartSync Astra's synchronous, clinician-present workflow contrasts with CareLink Network's asynchronous review capabilities."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:avoidance_of_real_time_clinical_control",
+      "context": "SmartSync Astra enables real-time clinical control, unlike CareLink Network's constraint."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:problem:separation_of_data_collection_from_clinical_action",
+      "context": "SmartSync Astra does not enforce separation between data collection and clinical action."
+    },
+    {
+      "type": "rejects",
+      "target_id": "orion:decision:data_integrity_vs_availability_trade_offs",
+      "context": "SmartSync Astra rejects the integrity-first trade-off in favor of immediacy."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:problem:reasoning_about_time_and_delayed_correctness",
+      "context": "SmartSync Astra's real-time approach constrains the ability to reason about delayed correctness."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:smartsync_astra_real_time_clinical_interaction",
+      "context": "SmartSync Astra requires real-time clinical interaction as a core constraint."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:smartsync_astra_device_programming",
+      "context": "SmartSync Astra enables device programming and therapy adjustments as a core constraint."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:orion_cloud_platform_services",
+      "context": "SmartSync Astra relies on Orion Cloud Platform Services for foundational infrastructure."
+    }
+  ],
+  "source_document": "chunk 1, chunk 12, chunk 13, chunk 16, chunk 18, chunk 2, chunk 3, chunk 4, chunk 5, chunk 6, chunk 8, chunk_0_pages_0_0, chunk_14_pages_0_0, chunk_7_pages_0_0, chunk_8_pages_0_0; chunk 9, pages 0–0, pages 0–0; chunk 3",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

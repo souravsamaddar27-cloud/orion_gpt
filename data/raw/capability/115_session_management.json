@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:capability:session_management",
+  "entity_type": "capability",
+  "name": "Session Management",
+  "aliases": [],
+  "description": "Session Management is a platform capability provided by Orion to coordinate and track user sessions across products. It enforces session invariants and audit expectations uniformly, ensuring secure and auditable session lifecycle tracking. This capability does not handle product-specific workflow sequencing or UX choices, focusing strictly on platform-level session coordination.",
+  "owner": "orion:product:orion",
+  "responsibility_class": "Provides secure, auditable session tracking and coordination.",
+  "what_it_owns": [
+    "Session invariants",
+    "Session lifecycle tracking",
+    "Audit of session events"
+  ],
+  "what_it_does_not_own": [
+    "Product-specific workflow sequencing",
+    "UX enablement"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:product:in_clinic_interaction_products",
+      "context": "Enables real-time session coordination for in-clinic interaction products."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:product:remote_monitoring_cloud_first_products",
+      "context": "Supports asynchronous session tracking for remote monitoring products."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:product:platform_adjacent_services",
+      "context": "Provides session lifecycle tracking for platform-adjacent services."
+    }
+  ],
+  "source_document": "chunk 28, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

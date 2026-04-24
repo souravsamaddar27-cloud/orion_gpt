@@ -1,0 +1,42 @@
+{
+  "entity_id": "orion:capability:llm_data_model_explanation_capability",
+  "entity_type": "capability",
+  "name": "LLM Data Model Explanation Capability",
+  "aliases": [
+    "Orion GPT Data Model Framing"
+  ],
+  "description": "LLM Data Model Explanation Capability enables Orion GPT to attribute actions, reason safely about failures, prevent fabricated inferences, and accurately explain constraints based on the data model. It is constrained by the requirement that the LLM must not invent metrics or misrepresent available data. The capability ensures safe, accurate, and explainable reasoning about system data for LLMs, but does not own metric invention or fabrication.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibility_class": "Provides safe, accurate, and explainable reasoning about system data for LLMs.",
+  "what_it_owns": [
+    "action attribution",
+    "safe failure reasoning",
+    "constraint explanation"
+  ],
+  "what_it_does_not_own": [
+    "metric invention",
+    "fabrication of non-existent data"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:data_concept:failure_classification_metrics",
+      "context": "This capability enables safe interpretation and explanation of Failure Classification Metrics."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:data_concept:workflow_friction_metrics",
+      "context": "This capability enables accurate attribution and explanation of Workflow Friction Metrics."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:data_concept:configuration_stability_metrics",
+      "context": "This capability enables safe reasoning and explanation for Configuration Stability Metrics."
+    }
+  ],
+  "source_document": "chunk 10, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

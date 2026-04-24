@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:no_layer_bypasses_another",
+  "entity_type": "constraint",
+  "name": "No Layer Bypasses Another",
+  "aliases": [],
+  "description": "This constraint enforces that each architectural layer in the SmartSync Astra data flow must process data in sequence, with no possibility for one layer to bypass another. It ensures contextualization, session binding, and auditability are preserved throughout the workflow. The constraint prevents shortcuts that could compromise traceability or safety, and prohibits direct data transfer between non-adjacent layers.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "Does NOT allow any architectural layer to be skipped in the data flow.",
+    "Does NOT permit direct data transfer between non-adjacent layers."
+  ],
+  "why_it_exists": "This constraint guarantees that all required processing, contextualization, and auditing steps are performed, preserving safety and traceability in clinical data workflows.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:workflow:data_flow_at_architectural_level",
+      "context": "This constraint ensures the workflow processes data through every architectural layer in order."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "The constraint is enforced by the SmartSync Astra product."
+    }
+  ],
+  "source_document": "chunk 16, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

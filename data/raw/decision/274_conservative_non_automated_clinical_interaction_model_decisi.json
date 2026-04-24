@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:decision:conservative_non_automated_clinical_interaction_model_decisi",
+  "entity_type": "decision",
+  "name": "Conservative Non-Automated Clinical Interaction Model Decision",
+  "aliases": [],
+  "description": "The Conservative Non-Automated Clinical Interaction Model Decision restricts automation that could be perceived as clinical decision-making, ensuring that clinical judgment remains with the clinician. This preserves clinical trust and prevents automation from eroding clinician authority, prioritizing safety and trust over efficiency. The model may limit efficiency but is necessary for regulatory defensibility and clinician acceptance.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "decision_statement": "Avoid automation that could be perceived as clinical decision-making.",
+  "rationale": [
+    "Clinical judgment must remain with the clinician.",
+    "Automation risks eroding clinical trust."
+  ],
+  "tradeoffs_accepted": [],
+  "alternatives_rejected": [],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_smartsync_azure_astra_application",
+      "context": "This decision constrains the product to avoid automation in clinical decision-making."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:decision:session_first_product_design_decision",
+      "context": "This decision emphasizes non-automation, while the other focuses on session boundaries."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:decision:hybrid_edge_cloud_architecture_decision",
+      "context": "This decision depends on the hybrid architecture, which supports local clinician control."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

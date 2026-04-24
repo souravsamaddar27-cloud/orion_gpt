@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:cloud_services_tolerate_edge_disconnects",
+  "entity_type": "constraint",
+  "name": "Cloud Services Tolerate Edge Disconnects",
+  "aliases": [],
+  "description": "Cloud Services Tolerate Edge Disconnects is a constraint requiring that cloud services, including those hosted on Azure, must tolerate edge disconnects and not rely on cloud connectivity for immediate safety decisions. This ensures that safety-critical operations can continue even when cloud connectivity is lost, and that failures degrade gracefully. The constraint enforces resilience in distributed environments.",
+  "owner": "orion:product:azure_cloud_infrastructure",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT depend on cloud for immediate safety decisions",
+    "does NOT fail catastrophically on edge disconnects"
+  ],
+  "why_it_exists": "This constraint ensures resilience and safety in distributed environments, where cloud connectivity may be intermittent or unavailable.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion_platform_services",
+      "context": "Orion Platform Services must tolerate edge disconnects when hosted on Azure."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:product:azure_cloud_infrastructure",
+      "context": "Azure Cloud Infrastructure must ensure services degrade gracefully during edge disconnects."
+    }
+  ],
+  "source_document": "chunk_14_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

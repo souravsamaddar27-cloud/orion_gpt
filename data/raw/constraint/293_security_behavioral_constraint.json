@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:security_behavioral_constraint",
+  "entity_type": "constraint",
+  "name": "Security Behavioral Constraint",
+  "aliases": [],
+  "description": "Security, privacy, and compliance are enforced as behavioral constraints within SmartSync Astra, not as optional features or checklists. The constraint prohibits silent degradation of security and blocks unsafe security behavior from clinical workflows. It ensures that security failures are treated as clinical risk events, maintaining patient safety and regulatory compliance.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow silent degradation of security",
+    "does NOT treat security as a checklist or feature",
+    "does NOT permit unsafe security behavior in clinical workflows"
+  ],
+  "why_it_exists": "Security failures are considered clinical risk events, so behavioral constraints are necessary to ensure patient safety and regulatory compliance.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "This constraint limits SmartSync Astra to only operate with robust security enforcement, blocking unsafe behaviors."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:decision:security_treated_as_clinical_risk",
+      "context": "The constraint enforces the decision to treat security failures as clinical risk events."
+    }
+  ],
+  "source_document": "chunk_0_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

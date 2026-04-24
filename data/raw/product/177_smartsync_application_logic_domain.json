@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:product:smartsync_application_logic_domain",
+  "entity_type": "product",
+  "name": "SmartSync Application Logic Domain",
+  "aliases": [
+    "SmartSync Logic Domain",
+    "SmartSync App Logic"
+  ],
+  "description": "SmartSync Application Logic Domain is a product-specific logic layer that orchestrates clinician-device interactions. It translates clinician intent into safe device actions, manages workflows, coordinates session state, and enforces product-level constraints. The domain is session-driven, state-aware but bounded, and designed for deterministic behavior under failure. Its scope is limited to product intelligence and workflow orchestration, explicitly avoiding duplication of Orion platform responsibilities.",
+  "product_type": "application",
+  "orion_tier": "tier_1",
+  "deployment_model": "hybrid",
+  "status": "active",
+  "purpose": "SmartSync Application Logic Domain bridges clinician intent and device actions, ensuring safe, deterministic, and session-driven workflows. It addresses the challenge of maintaining clinical workflow continuity and handling user-visible failures gracefully, especially during partial outages.",
+  "relationships": [
+    {
+      "type": "owns",
+      "target_id": "orion:component:edge_execution_logic_domain",
+      "context": "SmartSync Application Logic Domain owns Edge Execution Logic Domain to ensure device-level safety and reliability."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:component:edge_execution_logic_domain",
+      "context": "SmartSync Application Logic Domain constrains Edge Execution Logic Domain to avoid duplication of Orion platform responsibilities."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:no_platform_duplication_constraint",
+      "context": "SmartSync Application Logic Domain is limited by the No Platform Duplication Constraint."
+    }
+  ],
+  "source_document": "chunk_13_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

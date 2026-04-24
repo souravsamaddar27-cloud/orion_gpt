@@ -1,0 +1,48 @@
+{
+  "entity_id": "orion:problem:legacy_programmer_centric_models",
+  "entity_type": "problem",
+  "name": "Legacy Programmer-Centric Device Management Models",
+  "aliases": [
+    "Legacy Programmer-Centric Models",
+    "Local Device Management Systems"
+  ],
+  "description": "Legacy programmer-centric device management models refer to fully local applications tightly coupled to specific hardware, updated infrequently, and isolated from enterprise infrastructure. These systems lack central governance, auditability, and traceability, resulting in slow innovation and duplicated logic across products. Their boundaries include limited ability to enforce consistency, minimal oversight, and difficulty integrating with modern cloud-based workflows.",
+  "owner": "orion:product:smartsync_astra",
+  "why_hard": [
+    "Local systems are tightly bound to hardware and difficult to update.",
+    "Central governance and observation are not possible.",
+    "Consistency across products is hard to enforce."
+  ],
+  "consequences_without": [
+    "Slow innovation persists.",
+    "Clinician experience remains inconsistent.",
+    "Audit and traceability capabilities are limited."
+  ],
+  "how_solved": [
+    "Incremental introduction of cloud capabilities.",
+    "Preservation of clinician mental models and safety patterns.",
+    "Hybrid deployment model separating edge and cloud responsibilities."
+  ],
+  "relationships": [
+    {
+      "type": "solves",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "SmartSync Astra addresses the limitations of legacy programmer-centric device management models by enabling hybrid edge-cloud workflows."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:hybrid_model_clinical_necessity",
+      "context": "The limitations of legacy models necessitate the hybrid model constraint for clinical device management."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:problem:clinical_trust_preservation",
+      "context": "Legacy models focus on local control, while clinical trust preservation emphasizes predictable, transparent system behavior."
+    }
+  ],
+  "source_document": "chunk 3, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

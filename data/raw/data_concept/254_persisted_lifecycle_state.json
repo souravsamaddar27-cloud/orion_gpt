@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:data_concept:persisted_lifecycle_state",
+  "entity_type": "data_concept",
+  "name": "Persisted Lifecycle State",
+  "aliases": [],
+  "description": "Persisted Lifecycle State represents data that is durably stored for traceability within SmartSync Astra. This state ensures information is retained in a reliable manner, allowing for later review or audit. Data in this state does not transition to other states without explicit action, preventing accidental loss or unauthorized changes.",
+  "concept_type": "lifecycle_state",
+  "represents": "A data entity that is durably stored for traceability.",
+  "owner": "orion:product:smartsync_astra",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:no_implicit_transitions",
+      "context": "Persisted state is governed by the constraint preventing implicit transitions."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:data_concept:archived_lifecycle_state",
+      "context": "Persisted state differs from archived state in retention policy and transition requirements."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:data_concept:disposed_lifecycle_state",
+      "context": "Persisted state differs from disposed state in durability and recoverability."
+    }
+  ],
+  "source_document": "chunk 9, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

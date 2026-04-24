@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:no_product_differentiation",
+  "entity_type": "constraint",
+  "name": "No Product Differentiation",
+  "aliases": [],
+  "description": "This constraint prohibits the platform from competing with products, providing feature sets, creating UX value, or optimizing clinical efficiency. The platform's value is structural rather than experiential, and it must not absorb product-level differentiation. This ensures the platform remains a foundation for products, preserving innovation and preventing interference with product-specific features.",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT compete with products",
+    "does NOT provide feature sets",
+    "does NOT create UX value",
+    "does NOT optimize clinical efficiency"
+  ],
+  "why_it_exists": "This limitation ensures the platform remains a structural foundation and does not interfere with product innovation or differentiation.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:critical_platform_non_absorption_responsibilities",
+      "context": "This constraint supports critical platform non-absorption responsibilities by preventing product differentiation at the platform level."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:platform_enforced_product_boundaries",
+      "context": "It reinforces platform-enforced product boundaries by restricting differentiation to products."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

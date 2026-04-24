@@ -1,0 +1,26 @@
+{
+  "entity_id": "orion:constraint:compliance_as_behavioral_constraint",
+  "entity_type": "constraint",
+  "name": "Compliance As Behavioral Constraint",
+  "aliases": [],
+  "description": "Compliance As Behavioral Constraint is a regulatory limitation for SmartSync Astra where compliance is demonstrated through deterministic product behaviors rather than documentation alone. The system enforces explicit confirmations, conservative failure handling, and traceable state transitions to ensure auditable outcomes. This constraint does not rely solely on written policies for regulatory defensibility and requires that compliance be observable in system operation.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "regulatory",
+  "what_is_prevented": [
+    "does NOT rely solely on documentation for compliance",
+    "does NOT allow non-deterministic workflows in compliance-critical paths"
+  ],
+  "why_it_exists": "This constraint exists to ensure that compliance can be demonstrated through system behavior, supporting auditability and regulatory defensibility in clinical contexts.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:component:audit_completeness",
+      "context": "Compliance As Behavioral Constraint constrains Audit Completeness by requiring deterministic and traceable audit records."
+    }
+  ],
+  "source_document": "chunk 3, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

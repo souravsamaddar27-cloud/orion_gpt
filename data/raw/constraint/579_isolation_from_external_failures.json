@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:isolation_from_external_failures",
+  "entity_type": "constraint",
+  "name": "Isolation From External Failures",
+  "aliases": [
+    "External Failure Isolation"
+  ],
+  "description": "Isolation From External Failures is a platform constraint that prevents products from integrating directly with external systems. This ensures that external failures cannot propagate into the platform, maintaining system reliability and stability. Direct external integration is explicitly prohibited, reinforcing platform boundaries.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT integrate externally directly"
+  ],
+  "why_it_exists": "Direct integration with external systems is prevented to avoid external failures impacting platform stability.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:secure_integration_api_governance",
+      "context": "Isolation From External Failures constrains secure integration by requiring platform mediation for all external interactions."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:trust_boundaries_security_posture_enforcement",
+      "context": "Isolation From External Failures constrains trust boundaries by enforcing strict separation from external systems."
+    }
+  ],
+  "source_document": "chunk 7, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

@@ -1,0 +1,35 @@
+{
+  "entity_id": "orion:component:secure_data_ingestion_remote_context",
+  "entity_type": "component",
+  "name": "Secure Data Ingestion Remote Context",
+  "aliases": [
+    "Secure Data Ingestion (Remote Context)"
+  ],
+  "description": "Secure Data Ingestion Remote Context authenticates sources, validates device identity, verifies payload integrity, and rejects unauthorized transmissions. It records ingestion events to maintain system integrity, focusing on system-level security rather than real-time patient safety. The component does not trust the network perimeter or assume device honesty, and it avoids blindly accepting repeated payloads, ensuring robust and validated data ingestion.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Authenticate ingestion sources",
+    "Validate device identity",
+    "Verify payload integrity",
+    "Reject unauthorized transmissions",
+    "Record ingestion events"
+  ],
+  "non_responsibilities": [
+    "Does NOT protect patient safety in real time",
+    "Does NOT trust network perimeter",
+    "Does NOT assume device honesty",
+    "Does NOT blindly accept repeated payloads"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:ingestion_security_explicit_non_goals",
+      "context": "Secure Data Ingestion Remote Context is governed by explicit non-goals for security."
+    }
+  ],
+  "source_document": "chunk_0_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

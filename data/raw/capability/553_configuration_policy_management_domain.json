@@ -1,0 +1,46 @@
+{
+  "entity_id": "orion:capability:configuration_policy_management_domain",
+  "entity_type": "capability",
+  "name": "Configuration And Policy Management Domain",
+  "aliases": [
+    "Configuration Management",
+    "Policy Management"
+  ],
+  "description": "Configuration And Policy Management Domain is a platform capability responsible for managing global rules and settings. It owns central configuration definitions, policy rollout controls, validation of configuration changes, deterministic rollout and rollback, and audit of configuration evolution. It does not own product feature flags, UI configuration, or runtime decision-making. Its boundary is limited to global configuration and policy management, excluding product-specific or runtime features.",
+  "owner": "orion:product:orion_platform",
+  "responsibility_class": "Manages global rules and settings for configuration and policy.",
+  "what_it_owns": [
+    "Central configuration definitions",
+    "Policy rollout controls",
+    "Validation of configuration changes",
+    "Deterministic rollout and rollback",
+    "Audit of configuration evolution"
+  ],
+  "what_it_does_not_own": [
+    "Product feature flags",
+    "UI configuration",
+    "Runtime decision-making"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:capability:secure_api_integration_services_domain",
+      "context": "Provides global configuration and policy controls for secure API integration governance."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:capability:configuration_governance",
+      "context": "Manages global configuration and policy, while Configuration Governance enforces behavioral constraints."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:audit_compliance_logging_domain",
+      "context": "Relies on audit logging for tracking configuration changes and policy evolution."
+    }
+  ],
+  "source_document": "chunk_2_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

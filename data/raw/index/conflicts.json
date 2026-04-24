@@ -1,0 +1,84 @@
+[
+  {
+    "registry_key": "constraint::orion:constraint:regulatory_and_compliance_obligations",
+    "message": "Confidence tie on name for constraint::orion:constraint:regulatory_and_compliance_obligations: existing='Regulatory and Compliance Obligations' vs incoming='Regulatory And Compliance Obligations' (both conf=0.95)",
+    "timestamp": "2026-04-23T10:39:33+00:00",
+    "incoming_entity": {
+      "entity_id": "orion:constraint:regulatory_and_compliance_obligations",
+      "entity_type": "constraint",
+      "name": "Regulatory And Compliance Obligations",
+      "aliases": [],
+      "description": "SmartSync Astra must comply with strict regulatory and compliance requirements, including mandatory impact analysis for changes, prohibition of informal behavior, and maintenance of validation evidence. The product is subject to low risk tolerance and a slower release cadence, with certain optimizations prohibited. These obligations ensure patient safety and legal compliance, but limit flexibility and speed of development.",
+      "owner": "orion:product:smartsync_astra",
+      "constraint_type": "regulatory",
+      "what_is_prevented": [
+        "does NOT allow informal behavior",
+        "does NOT permit undocumented changes",
+        "does NOT tolerate high risk",
+        "does NOT allow prohibited optimizations"
+      ],
+      "why_it_exists": "Regulatory and compliance obligations require SmartSync Astra to maintain strict controls, validation, and documentation, limiting flexibility and release speed to ensure patient safety and legal compliance.",
+      "relationships": [
+        {
+          "type": "constrains",
+          "target_id": "orion:product:smartsync_astra",
+          "context": "Regulatory and compliance obligations limit Astra's flexibility and enforce strict controls."
+        },
+        {
+          "type": "constrains",
+          "target_id": "orion:constraint:smartsync_astra_is_not_remote_monitoring_or_longitudinal_car",
+          "context": "Regulatory obligations reinforce the exclusion of remote and longitudinal care features."
+        },
+        {
+          "type": "constrains",
+          "target_id": "orion:constraint:not_an_enterprise_system_of_record",
+          "context": "Regulatory requirements support Astra's exclusion from system-of-record responsibilities."
+        }
+      ],
+      "source_document": "chunk_7_pages_0_0",
+      "confidence": 0.95,
+      "_pipeline_status": "canonical",
+      "_quality_score": 0.957
+    }
+  },
+  {
+    "registry_key": "product::orion:product:smartsync_astra",
+    "message": "Confidence tie on name for product::orion:product:smartsync_astra: existing='SmartSync Astra' vs incoming='Smartsync Astra' (both conf=0.95)",
+    "timestamp": "2026-04-23T10:39:33+00:00",
+    "incoming_entity": {
+      "entity_id": "orion:product:smartsync_astra",
+      "entity_type": "product",
+      "name": "Smartsync Astra",
+      "aliases": [
+        "SmartSync Astra"
+      ],
+      "description": "Smartsync Astra is a clinical application that delivers specialized workflows, device-specific interaction logic, and clinician-facing session management on top of the Orion platform. It enforces clinical usability and compliance by leveraging platform services for identity, authorization, and session semantics. Smartsync Astra is strictly prohibited from re-implementing Orion platform capabilities locally, ensuring a single authoritative source for core infrastructure.",
+      "product_type": "application",
+      "orion_tier": "tier_1",
+      "deployment_model": "hybrid",
+      "status": "active",
+      "purpose": "Smartsync Astra addresses the need for specialized clinical workflows and device interaction logic in clinical environments. It solves the problem of delivering clinician-facing session behavior and safety enforcement that Orion deliberately avoids, ensuring clinical usability and compliance.",
+      "relationships": [
+        {
+          "type": "depends_on",
+          "target_id": "orion:product:orion",
+          "context": "Smartsync Astra requires Orion to function and consumes its platform services."
+        },
+        {
+          "type": "uses",
+          "target_id": "orion:capability:identity_issuance_and_verification",
+          "context": "Smartsync Astra relies on Orion's identity issuance and verification for all identity management."
+        },
+        {
+          "type": "uses",
+          "target_id": "orion:capability:authorization_and_policy_evaluation",
+          "context": "Smartsync Astra uses Orion's authorization and policy evaluation for access control."
+        }
+      ],
+      "source_document": "chunk 11, pages 0–0",
+      "confidence": 0.95,
+      "_pipeline_status": "canonical",
+      "_quality_score": 0.957
+    }
+  }
+]

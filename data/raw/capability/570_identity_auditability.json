@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:capability:identity_auditability",
+  "entity_type": "capability",
+  "name": "Identity Auditability",
+  "aliases": [
+    "Identity Provenance Audit"
+  ],
+  "description": "Identity Auditability is a platform capability that establishes Orion as the authoritative source of truth for identity. It ensures that all identity-related actions and states are fully auditable, with products unable to override or redefine identity provenance. The capability provides auditability and integrity guarantees, enforcing strict boundaries on identity delegation.",
+  "owner": "orion:product:platform",
+  "responsibility_class": "Provides authoritative, auditable identity provenance across all products.",
+  "what_it_owns": [
+    "Identity source of truth",
+    "Auditability of identity actions"
+  ],
+  "what_it_does_not_own": [
+    "Delegation of identity authority to products"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:component:identity_authority_trust_establishment",
+      "context": "Enables the Identity Authority And Trust Establishment component to guarantee auditability and integrity for identity flows."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:session_semantics_invariants",
+      "context": "Constrains session semantics to ensure identity provenance is not redefined at the session level."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:capability:audit_compliance_infrastructure",
+      "context": "Uses Audit & Compliance Infrastructure to provide immutable storage and compliance-ready audit retrieval."
+    }
+  ],
+  "source_document": "chunk 6, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

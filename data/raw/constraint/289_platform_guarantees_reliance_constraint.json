@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:platform_guarantees_reliance_constraint",
+  "entity_type": "constraint",
+  "name": "Platform Guarantees Reliance Constraint",
+  "aliases": [],
+  "description": "The Platform Guarantees Reliance Constraint requires the CareLink SmartSync Azure Astra Application to depend on platform-level guarantees for security, privacy, and compliance, rather than implementing local shortcuts. The application prohibits local overrides that could undermine platform assurances. This boundary limits the system's ability to optimize for local performance or convenience, ensuring consistent enforcement of security and compliance policies.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow local shortcuts that bypass platform guarantees",
+    "does NOT permit local overrides of platform security or compliance controls"
+  ],
+  "why_it_exists": "Relying on platform guarantees ensures consistent enforcement of security and compliance policies, reducing the risk of local misconfiguration or circumvention.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_smartsync_azure_astra_application",
+      "context": "Platform reliance restricts local optimizations and shortcuts."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:enforced_sessions_constraint",
+      "context": "Platform reliance is distinct from session enforcement, though both restrict local flexibility."
+    }
+  ],
+  "source_document": "chunk 17, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

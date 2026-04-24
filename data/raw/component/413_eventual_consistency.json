@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:component:eventual_consistency",
+  "entity_type": "component",
+  "name": "Eventual Consistency",
+  "aliases": [],
+  "description": "Eventual Consistency is a subsystem within CareLink Network that ensures system state converges over time, rather than requiring immediate synchronization. It supports asynchronous review and delayed reconciliation of device data, allowing for flexible workflow execution. The component does not guarantee real-time consistency or immediate workflow halts, and is constrained by explicit domain boundaries to prevent direct feedback loops.",
+  "owner": "orion:product:carelink_network",
+  "responsibilities": [
+    "Allows system state to converge over time",
+    "Supports asynchronous review and reconciliation"
+  ],
+  "non_responsibilities": [
+    "Does not enforce real-time consistency",
+    "Does not halt workflows immediately upon failure"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:explicit_domain_boundaries",
+      "context": "Eventual Consistency depends on explicit domain boundaries to prevent uncontrolled cross-domain data propagation."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:workflow:remote_device_data_flow",
+      "context": "Eventual Consistency enables Remote Device Data Flow by allowing asynchronous review and reconciliation."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

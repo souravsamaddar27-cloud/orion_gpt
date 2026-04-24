@@ -1,0 +1,38 @@
+{
+  "entity_id": "orion:constraint:not_a_general_purpose_data_analytics_platform",
+  "entity_type": "constraint",
+  "name": "Not a General-Purpose Data Analytics Platform",
+  "aliases": [
+    "No Analytics Platform",
+    "No Business Intelligence"
+  ],
+  "description": "This constraint establishes that Orion is not intended for exploratory analytics or business intelligence use cases. Orion does not provide dashboards, ad-hoc querying, statistical analysis, or data science workflow support. The platform is not optimized for analytics tool integration or business insight generation, and is unsuitable for general-purpose analytics workloads. Analytics workloads have fundamentally different performance and governance requirements that Orion does not fulfill.",
+  "owner": "orion:product:orion",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT provide dashboards",
+    "does NOT support ad-hoc querying",
+    "does NOT perform statistical analysis",
+    "does NOT generate business insights",
+    "does NOT support data science workflows",
+    "does NOT optimize data for analytics tools"
+  ],
+  "why_it_exists": "Analytics workloads have fundamentally different performance and governance requirements. Orion is not designed to fulfill these needs.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion",
+      "context": "This constraint prevents Orion from being used as a general-purpose analytics platform, maintaining focus on its intended use cases."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:not_a_source_of_truth_for_enterprise_business_data",
+      "context": "Both constraints address data boundaries, but this one focuses on analytics while the other addresses enterprise data authority."
+    }
+  ],
+  "source_document": "chunk 23, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

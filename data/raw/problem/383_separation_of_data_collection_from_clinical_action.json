@@ -1,0 +1,51 @@
+{
+  "entity_id": "orion:problem:separation_of_data_collection_from_clinical_action",
+  "entity_type": "problem",
+  "name": "Separation of Data Collection from Clinical Action",
+  "aliases": [
+    "Data Collection vs Clinical Action",
+    "Remote Data Ingestion Boundary"
+  ],
+  "description": "This problem concerns the strict separation between remote data collection and immediate clinical action in healthcare monitoring systems. Users may misinterpret alerts as requiring urgent response, and automation can foster false expectations, risking regulatory violations. Regulatory boundaries mandate that clinical action must not be triggered automatically by data arrival, preserving clinician judgment and preventing unintended device changes. The constraint is that clinical action remains distinct from data ingestion, ensuring compliance and safety.",
+  "owner": "orion:product:carelink_network",
+  "why_hard": [
+    "Users may assume alerts imply urgency",
+    "Data arrival does not equal clinical significance",
+    "Automation risks false expectations",
+    "Regulatory boundaries are strict"
+  ],
+  "consequences_without": [
+    "False real-time expectations",
+    "Automatic device changes without clinician review",
+    "Regulatory violations",
+    "Loss of clinician judgment"
+  ],
+  "how_solved": [
+    "Clearly separates ingestion from action",
+    "Avoids real-time clinical control semantics",
+    "Prevents automatic device changes",
+    "Preserves clinician judgment"
+  ],
+  "relationships": [
+    {
+      "type": "solves",
+      "target_id": "orion:product:carelink_network",
+      "context": "CareLink Network separates data collection from clinical action to preserve judgment and avoid regulatory issues."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:avoidance_of_real_time_clinical_control",
+      "context": "The problem is addressed by enforcing the constraint of avoiding real-time clinical control."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "This problem is less relevant in SmartSync Astra, which enables real-time clinical action."
+    }
+  ],
+  "source_document": "chunk 5, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

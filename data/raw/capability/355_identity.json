@@ -1,0 +1,34 @@
+{
+  "entity_id": "orion:capability:identity",
+  "entity_type": "capability",
+  "name": "Identity",
+  "aliases": [],
+  "description": "Identity is a platform capability responsible for managing user and device identification across Orion products. It enforces access boundaries and session strictness, focusing on authentication and authorization. However, it does not generalize session or edge safety requirements, limiting its scope to identity management and access control.",
+  "owner": "orion:product:cloud_only_orion_products",
+  "responsibility_class": "Identity management for authentication and authorization across products.",
+  "what_it_owns": [
+    "User authentication",
+    "Device identification"
+  ],
+  "what_it_does_not_own": [
+    "Session strictness",
+    "Edge safety requirements"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "Identity enables session enforcement in SmartSync Astra."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:session_strictness",
+      "context": "Identity manages authentication but does not enforce session strictness constraints."
+    }
+  ],
+  "source_document": "chunk 13, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

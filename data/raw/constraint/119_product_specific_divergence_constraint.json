@@ -1,0 +1,29 @@
+{
+  "entity_id": "orion:constraint:product_specific_divergence_constraint",
+  "entity_type": "constraint",
+  "name": "Product Specific Divergence Constraint",
+  "aliases": [],
+  "description": "The Product Specific Divergence Constraint permits products to diverge in workflow sequencing, feature enablement, UX choices, domain-specific data interpretation, and KPIs. It prevents the Orion platform from enforcing uniformity in these product-specific areas, ensuring that each product can address its unique requirements. This constraint does not apply to shared platform-level responsibilities and maintains flexibility for product innovation.",
+  "owner": "orion:product:orion",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT enforce uniformity in workflow sequencing",
+    "does NOT enforce uniformity in feature enablement",
+    "does NOT enforce uniformity in UX choices",
+    "does NOT enforce uniformity in domain-specific data interpretation",
+    "does NOT enforce uniformity in product KPIs"
+  ],
+  "why_it_exists": "Allowing divergence in these areas enables products to address their unique domain requirements and user needs.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion",
+      "context": "This constraint limits the Orion product from enforcing uniformity in product-specific areas."
+    }
+  ],
+  "source_document": "chunk 28, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.778,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

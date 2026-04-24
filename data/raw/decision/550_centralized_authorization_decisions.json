@@ -1,0 +1,44 @@
+{
+  "entity_id": "orion:decision:centralized_authorization_decisions",
+  "entity_type": "decision",
+  "name": "Centralized Authorization Decisions",
+  "aliases": [
+    "Centralized Authorization",
+    "Authorization Decision Logic"
+  ],
+  "description": "Centralized Authorization Decisions establish that authorization decisions are made centrally within Orion, while enforcement occurs in individual products. This separation maintains platform governance and ensures consistent authorization outcomes, without restricting product autonomy. The decision rejects decentralized authorization logic, which could undermine consistency and governance. Coordination between central logic and product enforcement is required, introducing integration complexity.",
+  "owner": "orion:product:orion_platform",
+  "decision_statement": "Authorization decisions are centralized; enforcement happens in products.",
+  "rationale": [
+    "Preserves governance across the platform",
+    "Allows product autonomy in enforcement",
+    "Ensures consistent authorization outcomes"
+  ],
+  "tradeoffs_accepted": [
+    "Requires coordination between central decision logic and product enforcement",
+    "Potential complexity in integrating enforcement mechanisms"
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Decentralized authorization logic",
+      "rejection_reason": "Would undermine consistency and governance across products."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:authorization_and_policy_enforcement_domain",
+      "context": "Centralized Authorization Decisions constrain the Authorization and Policy Enforcement Domain to maintain centralized decision logic."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:session_semantics_and_context_domain",
+      "context": "Centralized Authorization Decisions constrain Session Semantics and Context Domain to ensure session context is considered in authorization."
+    }
+  ],
+  "source_document": "chunk 1, pages 0–30",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}
