@@ -1,0 +1,34 @@
+{
+  "entity_id": "orion:constraint:orion_gpt_anti_hallucination_guardrail",
+  "entity_type": "constraint",
+  "name": "Orion GPT Anti-Hallucination Guardrail",
+  "aliases": [],
+  "description": "This constraint ensures Orion GPT does not invent admin overrides, fabricate automation, imply clinical decision support, make false assumptions about data reuse, or casually interpret security behavior for SmartSync Astra. It defines strict boundaries for what Orion GPT can and cannot claim, preventing speculative or hallucinated capabilities and ensuring only factual, bounded claims are made about the product.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT invent admin overrides",
+    "does NOT fabricate automation",
+    "does NOT imply clinical decision support",
+    "does NOT make false assumptions about data reuse",
+    "does NOT casually interpret security behavior"
+  ],
+  "why_it_exists": "This constraint exists to prevent Orion GPT from over-promising, speculating, or inventing features and behaviors for SmartSync Astra. It acts as a final guardrail to ensure only factual, bounded claims are made.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "This constraint prevents Orion GPT from hallucinating or speculating about SmartSync Astra's capabilities."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:smartsync_astra_structural_prevention",
+      "context": "This constraint addresses speculative claims, while the other enforces structural prevention."
+    }
+  ],
+  "source_document": "chunk 5, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.828,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

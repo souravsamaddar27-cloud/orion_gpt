@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:no_anonymous_ingestion_or_review_constraint",
+  "entity_type": "constraint",
+  "name": "No Anonymous Ingestion Or Review Constraint",
+  "aliases": [],
+  "description": "CareLink Network prohibits anonymous ingestion and review, requiring all access and actions to be tied to a verified identity. This boundary ensures accountability and traceability for all data and actions within the platform, preventing untraceable or unauthenticated operations. The constraint is limited by the requirement for comprehensive identity verification.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow anonymous data ingestion",
+    "does NOT permit anonymous review actions"
+  ],
+  "why_it_exists": "Accountability and traceability are critical for compliance and security, so all actions must be attributable to a verified identity.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:identity_assertion_time_bounded_constraint",
+      "context": "No anonymous actions are enforced by time-bounded identity assertions."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:identity_revocation_global_propagation_constraint",
+      "context": "No anonymous actions are ensured by global propagation of identity revocation."
+    }
+  ],
+  "source_document": "chunk 20, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

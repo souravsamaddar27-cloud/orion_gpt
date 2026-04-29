@@ -1,0 +1,43 @@
+{
+  "entity_id": "orion:capability:platform_trust_identity_authorization_audit_governance",
+  "entity_type": "capability",
+  "name": "Platform Trust, Identity, Authorization, Audit, and Governance",
+  "aliases": [
+    "Platform Security Controls",
+    "Platform Governance"
+  ],
+  "description": "This capability provides foundational controls for trust, identity, authorization, audit, and governance across Orion products. It enforces security and compliance boundaries, ensuring actions are performed safely and in accordance with regulatory requirements. The capability does not own clinical logic, workflows, devices, UI, or analytics, maintaining strict separation from product-specific behaviors. Its enforcement model is limited to platform-level controls and does not extend to product logic.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "responsibility_class": "Provides foundational security, compliance, and governance controls across products.",
+  "what_it_owns": [
+    "trust",
+    "identity",
+    "authorization",
+    "audit",
+    "governance"
+  ],
+  "what_it_does_not_own": [
+    "clinical logic",
+    "workflows",
+    "devices",
+    "UI",
+    "analytics"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:identity_services",
+      "context": "Platform trust and governance rely on verified identity assertions provided by Identity Services."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:product:orion_cloud_platform_services",
+      "context": "This capability enables Orion Cloud Platform Services to enforce foundational controls."
+    }
+  ],
+  "source_document": "chunk 9, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:identity_assertion_time_bounded_constraint",
+  "entity_type": "constraint",
+  "name": "Identity Assertion Time-Bounded Constraint",
+  "aliases": [],
+  "description": "Identity assertions within CareLink Network must be time-bounded and renewable, ensuring that access is only granted to verified identities for a limited period. This prevents indefinite access based on stale or expired identity assertions and prohibits permanent identity validity without renewal. The constraint is limited by the requirement for periodic re-verification.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT allow indefinite identity assertion validity",
+    "does NOT permit access based on expired identity assertions"
+  ],
+  "why_it_exists": "Time-bounded assertions reduce risk of unauthorized access from stale credentials and enforce periodic re-verification of identity.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:identity_revocation_global_propagation_constraint",
+      "context": "Time-bounded assertions support global propagation of identity revocation."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:no_anonymous_ingestion_or_review_constraint",
+      "context": "Time-bounded assertions reinforce the requirement for verified identity in all actions."
+    }
+  ],
+  "source_document": "chunk 20, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

@@ -1,0 +1,62 @@
+{
+  "entity_id": "orion:capability:audit_and_traceability",
+  "entity_type": "capability",
+  "name": "Audit And Traceability",
+  "aliases": [
+    "Audit Logging",
+    "Traceability"
+  ],
+  "description": "Audit And Traceability is a platform capability that ensures all actions and events across products are logged completely and immutably. It prevents fragmented audit evidence and incomplete traceability, supporting regulatory requirements. This capability does not handle product-specific workflows or clinical decision logic, and is strictly limited to centralized audit logging and traceability enforcement. It maintains compliance by avoiding gaps in audit coverage.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "responsibility_class": "Provides complete and immutable audit and traceability across products.",
+  "what_it_owns": [
+    "Audit trail generation",
+    "Traceability of user actions",
+    "Compliance logging",
+    "Audit logging",
+    "Traceability enforcement"
+  ],
+  "what_it_does_not_own": [
+    "Product KPIs",
+    "Product-specific analytics",
+    "Product-specific audit workflows",
+    "Clinical audit logic"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:product:in_clinic_interaction_products",
+      "context": "Enables compliance and traceability for in-clinic interaction products."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:product:remote_monitoring_cloud_first_products",
+      "context": "Supports audit and traceability for remote monitoring workflows."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:product:platform_adjacent_services",
+      "context": "Provides compliance logging for platform-adjacent services."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:orion_cloud_platform_services",
+      "context": "Relies on the platform for central governance and enforcement."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:capability:configuration_and_policy_governance",
+      "context": "Enables policy governance by providing traceable audit evidence."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:security_posture_consistency",
+      "context": "Constrains security posture by enforcing audit requirements."
+    }
+  ],
+  "source_document": "chunk 10, chunk 28, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

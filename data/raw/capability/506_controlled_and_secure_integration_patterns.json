@@ -1,0 +1,34 @@
+{
+  "entity_id": "orion:capability:controlled_and_secure_integration_patterns",
+  "entity_type": "capability",
+  "name": "Controlled And Secure Integration Patterns",
+  "aliases": [],
+  "description": "Controlled And Secure Integration Patterns is a platform capability that enforces secure and governed integration between products. It reduces risk and maintains regulatory compliance by preventing ad hoc or insecure integrations. This capability does not provide product-specific integration logic or clinical workflows, ensuring its scope is limited to platform-level enforcement.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "responsibility_class": "Controls and secures integration patterns across products.",
+  "what_it_owns": [
+    "Integration governance",
+    "Secure integration enforcement"
+  ],
+  "what_it_does_not_own": [
+    "Product-specific integration logic",
+    "Clinical integration workflows"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:product:orion_cloud_platform_services",
+      "context": "Enables the platform to maintain secure and compliant product integrations."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:observability_across_products",
+      "context": "Depends on observability to monitor and validate integration patterns across products."
+    }
+  ],
+  "source_document": "chunk 10, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

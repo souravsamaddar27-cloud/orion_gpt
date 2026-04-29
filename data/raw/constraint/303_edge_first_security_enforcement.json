@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:edge_first_security_enforcement",
+  "entity_type": "constraint",
+  "name": "Edge-First Security Enforcement",
+  "aliases": [],
+  "description": "Edge-First Security Enforcement mandates that security checks occur at the edge, not in the cloud. Safety-critical authorization is performed locally, ensuring controls remain strong even if cloud connectivity is lost. Deferred security checks and reliance on cloud availability for device interaction are prohibited, maintaining immediate and fail-safe enforcement.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "Does not defer security checks to the cloud",
+    "Does not allow unsafe operations during edge failures",
+    "Does not weaken controls if cloud connectivity is lost"
+  ],
+  "why_it_exists": "Edge enforcement is required because cloud availability cannot be assumed and latency is unacceptable for safety checks. Device interaction requires immediacy and local enforcement aligns with fail-safe philosophy.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:component:device_interaction_security",
+      "context": "Edge-first enforcement constrains device interaction to occur locally, not relying on the cloud."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:component:block_device_interaction_without_session_context",
+      "context": "Edge-first enforcement constrains session context validation to be performed at the edge."
+    }
+  ],
+  "source_document": "chunk_2_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

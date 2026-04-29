@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:component:smartsync_astra_session_management",
+  "entity_type": "component",
+  "name": "SmartSync Astra Session Management",
+  "aliases": [],
+  "description": "SmartSync Astra Session Management controls session lifecycle within SmartSync Astra, blocking actions on authorization failure and requiring audit before execution. It depends on platform capabilities for identity, audit, and policy enforcement, ensuring compliance with platform boundaries. It does not independently handle identity, audit, or policy enforcement, maintaining separation of responsibilities.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "manage sessions strictly",
+    "block actions on authorization failure",
+    "require audit before execution"
+  ],
+  "non_responsibilities": [
+    "does NOT handle identity independently",
+    "does NOT implement audit independently",
+    "does NOT enforce policy independently"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:observability_services",
+      "context": "Relies on platform for identity, audit, and policy enforcement."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:observability_platform_only",
+      "context": "Session management must comply with platform-only observability boundaries."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:component:carelink_network_session_authorization",
+      "context": "Session management in Astra is stricter and requires audit before execution, unlike CareLink Network."
+    }
+  ],
+  "source_document": "chunk 13, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

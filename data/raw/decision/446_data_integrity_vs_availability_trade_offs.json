@@ -1,0 +1,49 @@
+{
+  "entity_id": "orion:decision:data_integrity_vs_availability_trade_offs",
+  "entity_type": "decision",
+  "name": "Data Integrity Versus Availability Trade-Offs",
+  "aliases": [
+    "Integrity vs Availability Decision"
+  ],
+  "description": "This architectural decision for CareLink Network establishes a prioritization of data integrity, completeness, and traceability over immediacy, speed, and convenience. The system deliberately rejects real-time safety models, favoring correctness that emerges over time. The constraint is that data may not be immediately correct or available, but historical accuracy and auditability are preserved. This approach supports compliance and prevents unsafe inference, but users may experience delayed data correctness and reduced immediacy.",
+  "owner": "orion:product:carelink_network",
+  "decision_statement": "CareLink Network prioritizes integrity, completeness, and traceability over immediacy, speed, and convenience.",
+  "rationale": [
+    "Ensures data correctness and historical accuracy",
+    "Supports compliance and governance requirements",
+    "Prevents unsafe inference and premature conclusions"
+  ],
+  "tradeoffs_accepted": [
+    "Delayed data correctness",
+    "Reduced immediacy and speed",
+    "Potential inconvenience for real-time users"
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Real-time safety model (as used by SmartSync Astra)",
+      "rejection_reason": "Would compromise data integrity and traceability by prioritizing immediacy over correctness."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "CareLink Network deliberately chooses a different trade-off than SmartSync Astra's real-time safety model."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:workflow:carelink_network_data_flow",
+      "context": "The decision constrains the workflow to prioritize integrity and completeness over speed."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:problem:reasoning_about_time_and_delayed_correctness",
+      "context": "This decision enables the explicit handling of delayed correctness and timeline reasoning."
+    }
+  ],
+  "source_document": "chunk 18, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

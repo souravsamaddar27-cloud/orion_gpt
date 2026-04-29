@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:problem:legacy_device_management_workflows",
+  "entity_type": "problem",
+  "name": "Legacy Device Management Workflows",
+  "aliases": [],
+  "description": "Legacy device management workflows for implanted cardiac devices are hardware-centric, locally constrained, and difficult to evolve. These workflows are inconsistent across products and regions, making them unreliable for modern clinical needs. They lack cloud-enabled governance, traceability, and consistent clinician experience, which limits auditability and trust. The absence of modernization leads to outdated systems and reduced clinical reliability.",
+  "owner": "orion:product:smartsync_astra",
+  "why_hard": [
+    "Hardware-centric and locally constrained",
+    "Difficult to evolve and maintain",
+    "Inconsistent across products and regions"
+  ],
+  "consequences_without": [
+    "Clinicians rely on outdated systems",
+    "Loss of cloud-enabled governance and consistency",
+    "Reduced clinical trust and auditability"
+  ],
+  "how_solved": [
+    "Modernizing workflows with cloud-based solutions",
+    "Providing auditability and traceability",
+    "Ensuring consistent clinician experience"
+  ],
+  "relationships": [
+    {
+      "type": "solves",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "SmartSync Astra addresses the limitations of legacy device management workflows."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:clinical_environment_constraints",
+      "context": "Legacy workflows are limited by clinical environment constraints, impacting modernization."
+    }
+  ],
+  "source_document": "chunk 1, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

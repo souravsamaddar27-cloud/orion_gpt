@@ -1,0 +1,36 @@
+{
+  "entity_id": "orion:constraint:never_trust_cached_inferred_or_device_asserted_identity_cons",
+  "entity_type": "constraint",
+  "name": "Never Trust Cached, Inferred, or Device-Asserted Identity Constraint",
+  "aliases": [
+    "No Cached Identity Trust",
+    "No Inferred Identity Trust",
+    "No Device-Asserted Identity Trust"
+  ],
+  "description": "This constraint mandates that CareLink Network only accepts directly verified identities for access decisions, explicitly rejecting cached, inferred, or device-asserted identity claims. It enforces strict boundaries against reliance on potentially stale, ambiguous, or device-generated identity assertions. The mechanism ensures that access is granted solely on reliable, real-time verification, preventing security risks from ambiguous or outdated identity information.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT trust cached identity indefinitely",
+    "does NOT trust inferred identity",
+    "does NOT trust device-asserted user identity"
+  ],
+  "why_it_exists": "Direct verification is required to prevent security risks from ambiguous or stale identity claims, and to ensure access decisions are based on reliable information.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:system_identities_treated_as_first_class_actors_constraint",
+      "context": "This constraint reinforces that system identities must also be directly verified, not trusted based on device assertion."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:role_changes_affect_historical_access_rights_constraint",
+      "context": "By requiring direct verification, this constraint supports the enforcement of updated access rights after role changes."
+    }
+  ],
+  "source_document": "chunk 20, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

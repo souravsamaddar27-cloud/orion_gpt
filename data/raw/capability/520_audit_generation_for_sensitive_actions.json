@@ -1,0 +1,45 @@
+{
+  "entity_id": "orion:capability:audit_generation_for_sensitive_actions",
+  "entity_type": "capability",
+  "name": "Audit Generation For Sensitive Actions",
+  "aliases": [
+    "Centralized Audit Logging",
+    "Sensitive Action Audit"
+  ],
+  "description": "Audit generation for sensitive actions is a platform capability that centralizes audit storage and ensures integrity guarantees for critical operations. It preserves context such as identity, time, and intent, and enables cross-product audit queries. The capability is bounded by the requirement that audit logs must be append-only, immutable, and global, which individual products cannot safely guarantee in isolation. This capability does not own local product audit storage or mutable logs.",
+  "owner": "orion:product:platform",
+  "responsibility_class": "Provides centralized, immutable audit logging for sensitive actions across products.",
+  "what_it_owns": [
+    "Centralized audit storage",
+    "Integrity guarantees",
+    "Context preservation",
+    "Cross-product audit queries"
+  ],
+  "what_it_does_not_own": [
+    "Local product audit storage",
+    "Mutable audit logs",
+    "Product-specific audit guarantees"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:problem:lack_of_end_to_end_auditability_across_products",
+      "context": "Audit generation enables solving the problem of fragmented auditability by providing centralized logs."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:audit_must_be_append_only_immutable_and_global",
+      "context": "Audit generation depends on the constraint that logs are append-only, immutable, and global."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:authorization_must_be_governed_not_embedded",
+      "context": "Audit generation depends on centralized authorization governance to ensure audit policies are consistent."
+    }
+  ],
+  "source_document": "chunk_15_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

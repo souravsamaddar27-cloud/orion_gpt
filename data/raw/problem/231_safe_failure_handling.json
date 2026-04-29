@@ -1,0 +1,45 @@
+{
+  "entity_id": "orion:problem:safe_failure_handling",
+  "entity_type": "problem",
+  "name": "Safe Failure Handling",
+  "aliases": [],
+  "description": "Safe Failure Handling addresses the challenge of maintaining safety and providing clear, actionable feedback to clinicians during component, connectivity, or device failures in SmartSync Astra. The mechanism involves halting unsafe actions, entering degraded mode, and informing clinicians with recovery options. Only detected failures are handled; undetected issues may not trigger the workflow, limiting the scope of safety interventions. Traceability and auditability are enforced, but the boundary is that only failures recognized by the system are managed.",
+  "owner": "orion:product:smartsync_astra",
+  "why_hard": [
+    "Failures can occur unpredictably and impact critical operations",
+    "Ensuring safety and traceability during degraded operation is complex",
+    "Providing actionable feedback to clinicians under uncertainty is challenging"
+  ],
+  "consequences_without": [
+    "Unsafe actions may proceed during failures",
+    "Clinicians may lack feedback and make incorrect decisions",
+    "Audit and traceability may be compromised"
+  ],
+  "how_solved": [
+    "Halting unsafe actions upon failure detection",
+    "Entering degraded mode to limit system functionality",
+    "Informing clinicians and offering recovery paths"
+  ],
+  "relationships": [
+    {
+      "type": "solves",
+      "target_id": "orion:product:carelink_smartsync_azure_astra_application",
+      "context": "CareLink SmartSync Azure Astra Application implements workflows to address safe failure handling."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:data_concept:safety_aware_data_handling",
+      "context": "Safe failure handling relies on safety-aware data handling to prevent unsafe actions."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:data_concept:clinician_actor",
+      "context": "Safe failure handling requires authenticated clinician actors for traceable feedback."
+    }
+  ],
+  "source_document": "chunk 4, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

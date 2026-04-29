@@ -1,0 +1,48 @@
+{
+  "entity_id": "orion:problem:insider_risk_and_oversight",
+  "entity_type": "problem",
+  "name": "Insider Risk and Oversight",
+  "aliases": [
+    "Insider Risk",
+    "Oversight Defects"
+  ],
+  "description": "Insider Risk and Oversight addresses the prevention of unchecked control over critical operations within the platform. Oversight gaps are treated as defects, and privileged actions require elevated controls and logging. Emergency access must be tightly governed, and sensitive operations are always logged. The challenge is enforcing robust role separation and comprehensive oversight, with boundaries around emergency access and auditability.",
+  "owner": "orion:product:platform",
+  "why_hard": [
+    "Critical operations can be compromised by unchecked actors",
+    "Oversight mechanisms must be robust and comprehensive",
+    "Role separation is difficult to enforce"
+  ],
+  "consequences_without": [
+    "Increased systemic and insider risk",
+    "Potential for unauthorized actions",
+    "Failure to detect oversight gaps"
+  ],
+  "how_solved": [
+    "Privileged actions require elevated controls",
+    "Administrative functions are constrained",
+    "Oversight mechanisms and logging are implemented"
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:separation_of_duties_and_oversight",
+      "context": "Separation of duties and oversight constrains critical operations to reduce risk."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:problem:secure_incident_response_and_recovery",
+      "context": "Effective oversight depends on secure incident response and recovery to ensure auditability."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:deterministic_incident_response_and_recovery",
+      "context": "Deterministic incident response and recovery constrains emergency access and privileged actions."
+    }
+  ],
+  "source_document": "chunk_20_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

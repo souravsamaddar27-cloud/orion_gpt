@@ -1,0 +1,34 @@
+{
+  "entity_id": "orion:product:orion_platform_services",
+  "entity_type": "product",
+  "name": "Orion Platform Services",
+  "aliases": [],
+  "description": "Orion Platform Services is a centralized foundation delivering non-negotiable platform capabilities including identity, authentication, authorization, audit, and observability. It is consumed by products such as SmartSync Astra to prevent duplication of safety-critical infrastructure and to ensure regulatory consistency. The platform cannot be extended or modified by consuming products, and its responsibilities must remain unique and unduplicated. All consuming products must adhere to its boundaries and constraints.",
+  "product_type": "platform_service",
+  "orion_tier": "platform",
+  "deployment_model": "cloud",
+  "status": "active",
+  "purpose": "Orion Platform Services addresses fragmented safety-critical infrastructure by centralizing identity, authorization, audit, and governance controls. This ensures consistency, simplifies regulatory compliance, and reduces validation duplication across products.",
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "Orion Platform Services provides foundational capabilities required by SmartSync Astra."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:capability:identity_and_authentication_services",
+      "context": "Orion Platform Services is responsible for delivering centralized identity and authentication services."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:capability:authorization_and_policy_enforcement",
+      "context": "Orion Platform Services provides authorization and policy enforcement as a core capability."
+    }
+  ],
+  "source_document": "chunk_14_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

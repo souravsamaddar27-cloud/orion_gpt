@@ -1,0 +1,30 @@
+{
+  "entity_id": "orion:component:authorization_policy_evaluation",
+  "entity_type": "component",
+  "name": "Authorization Policy Evaluation",
+  "aliases": [],
+  "description": "Authorization Policy Evaluation determines access rights in real time, reflecting current state and user roles at the moment of access. It ensures that historical permissions do not grant ongoing access, and role changes are immediately reflected in authorization decisions. The component minimizes and contextualizes access scope, applying authorization to viewing, exporting, sharing, and downstream integration. Authorization results are not cached, preventing stale permissions from persisting and maintaining strict security boundaries.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Evaluate authorization at access time",
+    "Reflect role changes immediately in access decisions",
+    "Minimize and contextualize access scope",
+    "Apply authorization to viewing, exporting, sharing, and downstream integration"
+  ],
+  "non_responsibilities": [
+    "Does NOT cache authorization decisions across time horizons",
+    "Does NOT rely on historical permissions for current access"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:authorization_decision_caching_constraint",
+      "context": "Authorization Policy Evaluation relies on real-time constraints to prevent stale permissions."
+    }
+  ],
+  "source_document": "chunk_0_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

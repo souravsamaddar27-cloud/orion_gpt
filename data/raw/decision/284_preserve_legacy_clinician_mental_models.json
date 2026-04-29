@@ -1,0 +1,46 @@
+{
+  "entity_id": "orion:decision:preserve_legacy_clinician_mental_models",
+  "entity_type": "decision",
+  "name": "Preserve Legacy Clinician Mental Models",
+  "aliases": [
+    "Legacy Mental Model Preservation",
+    "Clinician Workflow Continuity"
+  ],
+  "description": "This decision requires the system to maintain legacy clinician mental models wherever feasible, minimizing retraining and preserving clinical trust. The mechanism ensures familiar workflows and interfaces, limiting abrupt changes that could slow adoption and increase validation costs. It constrains user experience innovation and may require architectural compromises, but prioritizes continuity and safety. Radical workflow redesign is explicitly rejected.",
+  "owner": "orion:product:smartsync_astra",
+  "decision_statement": "Preserve legacy clinician mental models where possible.",
+  "rationale": [
+    "Retraining introduces risk",
+    "Clinical trust depends on familiarity",
+    "Abrupt change slows adoption",
+    "Validation cost is high",
+    "Continuity improves safety"
+  ],
+  "tradeoffs_accepted": [
+    "Slower UX innovation",
+    "Some architectural compromises"
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Radical workflow redesign",
+      "rejection_reason": "Would disrupt clinician familiarity and increase risk."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "This decision constrains SmartSync Astra by requiring preservation of legacy clinician workflows and interfaces."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:decision:smartsync_astra_as_reference_product",
+      "context": "Preserving legacy mental models enables SmartSync Astra to serve as a reference product for Orion."
+    }
+  ],
+  "source_document": "chunk 16, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

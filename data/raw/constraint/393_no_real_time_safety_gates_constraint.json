@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:no_real_time_safety_gates_constraint",
+  "entity_type": "constraint",
+  "name": "No Real-Time Safety Gates Constraint",
+  "aliases": [],
+  "description": "The No Real-Time Safety Gates Constraint specifies that CareLink Network does not enforce real-time safety gates as part of its architecture. Safety enforcement is handled through governance and traceability rather than immediate action. This limitation means the system is not suitable for scenarios requiring instant clinician intervention or session-driven safety checks, optimizing for asynchronous, scalable workflows.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT enforce real-time safety gates",
+    "does NOT support session-driven safety checks"
+  ],
+  "why_it_exists": "This constraint exists because CareLink Network is designed for asynchronous, longitudinal data management rather than immediate, action-centric workflows. Real-time safety enforcement is excluded to optimize for scale and governance.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_network",
+      "context": "This constraint prevents CareLink Network from supporting real-time safety gates, enforcing asynchronous governance."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:no_edge_execution_constraint",
+      "context": "No Real-Time Safety Gates Constraint and No Edge Execution Constraint define distinct boundaries for CareLink Network's architecture."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

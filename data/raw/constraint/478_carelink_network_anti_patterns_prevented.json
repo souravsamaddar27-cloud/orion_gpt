@@ -1,0 +1,34 @@
+{
+  "entity_id": "orion:constraint:carelink_network_anti_patterns_prevented",
+  "entity_type": "constraint",
+  "name": "CareLink Network Anti-Patterns Prevented",
+  "aliases": [],
+  "description": "CareLink Network Anti-Patterns Prevented is a limitation constraint that structurally prevents long-lived broad access, implicit data reuse, shadow analytics pipelines, ungoverned exports, and retroactive permission expansion. These constraints are designed to protect privacy and maintain strict governance, reducing the risk of unauthorized data exposure or misuse.",
+  "owner": "orion:product:carelink_network_remote_monitoring_services",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "Does NOT allow long-lived broad access",
+    "Does NOT permit implicit data reuse",
+    "Does NOT support shadow analytics pipelines",
+    "Does NOT enable ungoverned exports",
+    "Does NOT allow retroactive permission expansion"
+  ],
+  "why_it_exists": "These limitations exist to protect privacy and maintain strict governance, reducing the risk of unauthorized data exposure or misuse.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:component:ink_network_owns",
+      "context": "CareLink Network Anti-Patterns Prevented restricts Ink Network Owns from enabling broad or ungoverned access."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_network_remote_monitoring_services",
+      "context": "CareLink Network Anti-Patterns Prevented limits the platform's ability to permit risky data practices."
+    }
+  ],
+  "source_document": "chunk 3, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.828,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "entity_id": "orion:product:orion_platform",
+  "entity_type": "product",
+  "name": "Orion Platform",
+  "aliases": [],
+  "description": "Orion Platform is a cloud-first platform service designed to support both real-time and asynchronous products. It balances governance with flexibility, reinforcing platform versatility and preventing over-specialization for in-clinic use cases. The platform is constrained by the need to accommodate differing architectural assumptions and safety models, ensuring broad applicability across legacy and modern products.",
+  "product_type": "platform_service",
+  "orion_tier": "platform",
+  "deployment_model": "cloud",
+  "status": "active",
+  "purpose": "Orion Platform exists to provide a cloud-first counterpart to legacy and real-time products, supporting diverse architectural and safety requirements. It demonstrates cloud-first capabilities and maintains platform versatility, avoiding over-specialization for in-clinic scenarios.",
+  "relationships": [
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:carelink_network",
+      "context": "Orion Platform supports real-time and asynchronous products, while CareLink Network is optimized for asynchronous, governance-centric workflows."
+    }
+  ],
+  "source_document": "chunk_7_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

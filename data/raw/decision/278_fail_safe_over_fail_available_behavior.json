@@ -1,0 +1,47 @@
+{
+  "entity_id": "orion:decision:fail_safe_over_fail_available_behavior",
+  "entity_type": "decision",
+  "name": "Fail-Safe Over Fail-Available Behavior",
+  "aliases": [],
+  "description": "This architectural decision mandates that the system should prefer fail-safe behavior, even at the cost of reduced availability. Patient safety and regulatory defensibility are prioritized over system uptime, ensuring ambiguous states are avoided and recovery is favored over continuation. The boundary is that fail-open strategies and best-effort execution are explicitly rejected, resulting in workflow interruptions during failures.",
+  "owner": "orion:product:clinical_workflow_engine",
+  "decision_statement": "Prefer fail-safe behavior even if it reduces availability.",
+  "rationale": [
+    "Patient safety outweighs system uptime",
+    "Ambiguous state is unacceptable",
+    "Conservative failure handling builds trust",
+    "Regulatory defensibility requires predictable behavior",
+    "Recovery is safer than continuation"
+  ],
+  "tradeoffs_accepted": [
+    "Workflow interruption during failures",
+    "Clinician frustration in edge cases"
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Fail-open strategies",
+      "rejection_reason": "Fail-open strategies risk patient safety and regulatory compliance."
+    },
+    {
+      "option": "Best-effort execution",
+      "rejection_reason": "Best-effort execution can lead to ambiguous or unsafe states."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:clinical_workflow_engine",
+      "context": "This decision constrains the Clinical Workflow Engine by requiring fail-safe behavior over fail-available strategies."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:decision:explicit_workflow_engines_instead_of_ad_hoc_logic",
+      "context": "This decision contrasts with explicit workflow modeling, as one prioritizes safety while the other emphasizes deterministic enforcement."
+    }
+  ],
+  "source_document": "chunk_14_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

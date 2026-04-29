@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:failure_semantics_consistency",
+  "entity_type": "constraint",
+  "name": "Failure Semantics Consistency",
+  "aliases": [],
+  "description": "Failure Semantics Consistency is a boundary constraint requiring that failure semantics remain consistent across the ecosystem. Products must not independently solve failure states, as this would lead to inconsistent recovery and unpredictable behavior. Only platform-level mechanisms can enforce deterministic recovery, ensuring reliability and predictability.",
+  "owner": "orion:product:platform",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "Products do NOT solve failure states independently",
+    "Products do NOT enforce their own recovery semantics"
+  ],
+  "why_it_exists": "Consistency in failure semantics is necessary to ensure deterministic recovery and predictable system behavior. Allowing products to solve failure states independently would undermine ecosystem-wide reliability.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:shared_observability_scaffolding",
+      "context": "Failure Semantics Consistency constrains Shared Observability Scaffolding by enforcing platform-level recovery mechanisms."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:cross_product_observability_boundary",
+      "context": "Failure Semantics Consistency constrains Cross-Product Observability Boundary to ensure consistent failure handling."
+    }
+  ],
+  "source_document": "chunk_17_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

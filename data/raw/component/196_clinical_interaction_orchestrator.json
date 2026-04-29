@@ -1,0 +1,51 @@
+{
+  "entity_id": "orion:component:clinical_interaction_orchestrator",
+  "entity_type": "component",
+  "name": "Clinical Interaction Orchestrator",
+  "aliases": [
+    "Core Product Brain"
+  ],
+  "description": "The Clinical Interaction Orchestrator is the central orchestration layer within CareLink SmartSync Azure Astra Application. It coordinates clinician intent, session context, edge execution, and platform services, acting as the 'traffic controller' for the product. It is responsible for workflow sequencing, session lifecycle transitions, and mediating between UI events and backend actions. The orchestrator is bounded by not handling identity verification, authorization policy logic, device firmware rules, audit storage, or clinical decision-making.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "responsibilities": [
+    "Translating clinician intent into structured actions",
+    "Enforcing product-level workflow sequencing",
+    "Coordinating session lifecycle transitions",
+    "Deciding when edge vs cloud actions occur",
+    "Handling user-visible success and failure states",
+    "Preserving workflow continuity under partial failures",
+    "Mediating between UI events and backend actions",
+    "Ensuring actions occur within valid session context",
+    "Preventing out-of-order or unsafe operations",
+    "Acting as the traffic controller of the product"
+  ],
+  "non_responsibilities": [
+    "Identity verification",
+    "Authorization policy logic",
+    "Device firmware rules",
+    "Audit storage",
+    "Clinical decision-making"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:session_lifecycle_manager",
+      "context": "The orchestrator depends on the Session Lifecycle Manager to enforce session boundaries and transitions."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:device_communication_mediator",
+      "context": "The orchestrator depends on the Device Communication Mediator for secure device interactions."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:problem:fragmented_workflow_without_orchestration",
+      "context": "The orchestrator solves the problem of fragmented workflow by providing central authority."
+    }
+  ],
+  "source_document": "chunk 17, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:03:27+00:00"
+}

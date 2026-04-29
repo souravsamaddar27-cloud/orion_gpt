@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:constraint:avoidance_of_real_time_clinical_control",
+  "entity_type": "constraint",
+  "name": "Avoidance of Real-Time Clinical Control",
+  "aliases": [
+    "No Real-Time Device Action",
+    "Remote Monitoring Boundary"
+  ],
+  "description": "This constraint ensures that the CareLink Network does not provide real-time clinical control semantics or automatic device changes. It preserves clinician judgment and respects regulatory boundaries by preventing immediate clinical action based on remote data ingestion. The system is strictly limited to observation, not intervention, maintaining compliance and safety.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT provide real-time clinical control",
+    "does NOT enable automatic device changes",
+    "does NOT imply immediate clinical action"
+  ],
+  "why_it_exists": "Regulatory requirements and clinical best practices mandate that remote data collection must not trigger automatic clinical actions. This preserves clinician judgment and prevents false expectations.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_network",
+      "context": "CareLink Network is limited by regulatory boundaries and avoids real-time clinical control."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:problem:separation_of_data_collection_from_clinical_action",
+      "context": "This constraint enforces the separation between data collection and clinical action."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "SmartSync Astra does not have this constraint and enables real-time clinical control."
+    }
+  ],
+  "source_document": "chunk 5, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

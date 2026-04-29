@@ -1,0 +1,30 @@
+{
+  "entity_id": "orion:constraint:non_goal_rapid_experimentation_at_the_product_core",
+  "entity_type": "constraint",
+  "name": "Non-Goal: Rapid Experimentation At The Product Core",
+  "aliases": [
+    "No Rapid Experimentation",
+    "Core Workflow Stability"
+  ],
+  "description": "This constraint establishes that SmartSync Astra is not intended as a sandbox for rapid experimentation. Core workflows are designed to change slowly, and experiments are conducted outside safety-critical paths. Feature flags are tightly governed, and rollbacks must be safe, limiting the ability to quickly test changes in the core product. This ensures stability and safety in essential workflows, preventing experimental changes from impacting critical operations.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "non_goal",
+  "what_is_prevented": [
+    "does NOT allow rapid experimentation in the product core",
+    "does NOT permit uncontrolled changes to core workflows",
+    "does NOT enable unsafe rollbacks"
+  ],
+  "why_it_exists": "The rationale is to ensure safety and stability in critical product areas, preventing experimental changes from impacting essential workflows.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:non_goal_optimizing_for_developer_convenience",
+      "context": "Limiting rapid experimentation constrains developer convenience and flexibility."
+    }
+  ],
+  "source_document": "chunk 9, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

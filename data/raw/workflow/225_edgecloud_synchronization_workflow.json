@@ -1,0 +1,42 @@
+{
+  "entity_id": "orion:workflow:edgecloud_synchronization_workflow",
+  "entity_type": "workflow",
+  "name": "Edge–Cloud Synchronization Workflow",
+  "aliases": [
+    "Edge Cloud Sync Workflow",
+    "Cloud Synchronization Workflow"
+  ],
+  "description": "Edge–Cloud Synchronization Workflow coordinates product state updates between edge devices and cloud services. It ensures auditability and traceability by publishing state asynchronously and handling delays through reconciliation logic. The workflow is bounded by the requirement to queue updates if the cloud is unavailable and retries reconciliation failures deterministically, maintaining consistency and preventing duplication.",
+  "owner": "orion:product:product",
+  "trigger": "Session state or significant action occurs.",
+  "steps": [
+    "Edge publishes state updates asynchronously",
+    "Cloud services acknowledge receipt",
+    "Reconciliation logic handles delays",
+    "Idempotency prevents duplication",
+    "Cloud state is updated safely"
+  ],
+  "completion_condition": "Cloud state is updated safely and all state changes are acknowledged.",
+  "failure_handling": [
+    "Cloud unavailable → queue updates",
+    "Reconciliation failure → retry deterministically"
+  ],
+  "invariants": [],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:workflow:device_discovery_and_pairing_workflow",
+      "context": "Edge–Cloud Synchronization Workflow enables Device Discovery and Pairing Workflow by ensuring paired device state is reflected in the cloud."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:workflow:device_interrogation_workflow",
+      "context": "Edge–Cloud Synchronization Workflow enables Device Interrogation Workflow by synchronizing interrogation results with cloud state."
+    }
+  ],
+  "source_document": "chunk 3, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

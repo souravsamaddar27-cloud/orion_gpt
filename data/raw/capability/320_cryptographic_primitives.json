@@ -1,0 +1,30 @@
+{
+  "entity_id": "orion:capability:cryptographic_primitives",
+  "entity_type": "capability",
+  "name": "Cryptographic Primitives",
+  "aliases": [],
+  "description": "Cryptographic Primitives is a platform capability owned by Orion Platform that provides foundational cryptographic functions such as encryption, hashing, and digital signing. It supports secure data handling and authentication for clinical workflows, but does not manage keys or enforce product-level security. The capability is constrained to algorithmic primitives only.",
+  "owner": "orion:product:orion_platform",
+  "responsibility_class": "Provides foundational cryptographic functions for secure operations.",
+  "what_it_owns": [
+    "Encryption algorithms",
+    "Hashing functions",
+    "Digital signing primitives"
+  ],
+  "what_it_does_not_own": [
+    "Key management",
+    "Product-level enforcement"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:capability:authorization_logic",
+      "context": "Cryptographic Primitives enables Authorization Logic by providing secure functions for authentication and access evaluation."
+    }
+  ],
+  "source_document": "chunk_4_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.778,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

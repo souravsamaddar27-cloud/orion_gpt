@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:anonymous_actions_prohibited",
+  "entity_type": "constraint",
+  "name": "Anonymous Actions Prohibited",
+  "aliases": [],
+  "description": "Anonymous Actions Prohibited enforces that all sensitive operations must be attributable to a verified identity, blocking execution if identity ambiguity exists. This boundary ensures accountability and traceability by preventing any sensitive operation from proceeding without identity verification, reducing the risk of unauthorized access and critical failures.",
+  "owner": "orion:product:ew",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow anonymous actions for sensitive operations",
+    "does NOT permit execution with ambiguous identity"
+  ],
+  "why_it_exists": "The constraint exists to ensure accountability and traceability for sensitive operations, reducing risk of unauthorized access and critical failures.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:identity_management",
+      "context": "Anonymous Actions Prohibited constrains Identity Management by enforcing verified identity requirements."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:identity_state",
+      "context": "Anonymous Actions Prohibited constrains Identity State by requiring all actions to be linked to a verified identity."
+    }
+  ],
+  "source_document": "chunk_16_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.828,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

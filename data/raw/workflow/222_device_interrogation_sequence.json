@@ -1,0 +1,48 @@
+{
+  "entity_id": "orion:workflow:device_interrogation_sequence",
+  "entity_type": "workflow",
+  "name": "Device Interrogation Sequence",
+  "aliases": [
+    "Device Interrogation Workflow",
+    "Interrogation Sequence"
+  ],
+  "description": "Device Interrogation Sequence is an end-to-end workflow enabling clinicians to interrogate medical devices during an active session. It verifies session and authorization, initiates interrogation commands, validates responses, contextualizes data, presents results, and records the event. The workflow is bounded by session validity and response integrity, denying requests if no active session exists or discarding invalid data to ensure safety and accuracy.",
+  "owner": "orion:product:edge_mediator",
+  "trigger": "Clinician initiates a device interrogation request during an active session.",
+  "steps": [
+    "Verify session and authorization",
+    "Initiate interrogation command",
+    "Edge mediator communicates with device",
+    "Responses are validated",
+    "Data is contextualized",
+    "Results are presented to clinician",
+    "Interrogation event is recorded"
+  ],
+  "completion_condition": "Interrogation event is successfully recorded and results are presented to the clinician.",
+  "safety_gates": [
+    "No active session → deny request",
+    "Invalid response → discard data"
+  ],
+  "failure_handling": [
+    "Communication failure → no stale data shown",
+    "Partial data → marked invalid"
+  ],
+  "invariants": [],
+  "relationships": [
+    {
+      "type": "uses",
+      "target_id": "orion:workflow:session_scoped_workflow_enforcement",
+      "context": "Device Interrogation Sequence relies on session validation and workflow order enforced by Session-Scoped Workflow Enforcement."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:workflow:edgecloud_synchronization_workflow",
+      "context": "Interrogation events and results are synchronized with cloud state using Edge–Cloud Synchronization Workflow."
+    }
+  ],
+  "source_document": "chunk 2, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

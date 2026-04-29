@@ -1,0 +1,35 @@
+{
+  "entity_id": "orion:constraint:smartsync_astra_device_programming",
+  "entity_type": "constraint",
+  "name": "SmartSync Astra Device Programming",
+  "aliases": [
+    "SmartSync Astra Programming",
+    "Astra Therapy Adjustment"
+  ],
+  "description": "SmartSync Astra enables controlled device programming, therapy adjustments, firmware interaction, and command execution. The system is constrained to operate only in environments where such interventional actions are safe and compliant. It cannot be used for observational-only workflows, ensuring that device management is always actionable and clinician-directed.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT operate in observational-only workflows",
+    "does NOT exclude device programming",
+    "does NOT prohibit therapy adjustments"
+  ],
+  "why_it_exists": "Device programming and interventional actions are required for clinical device management. Observational-only workflows are excluded to ensure the system fulfills its intended purpose.",
+  "relationships": [
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:carelink_network_is_not_a_clinical_decision_support_system",
+      "context": "SmartSync Astra enables device programming, while CareLink Network prohibits clinical decision support and device control."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:smartsync_astra_real_time_clinical_interaction",
+      "context": "Device programming depends on real-time clinical interaction for safe execution."
+    }
+  ],
+  "source_document": "chunk 4, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

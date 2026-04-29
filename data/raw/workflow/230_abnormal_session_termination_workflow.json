@@ -1,0 +1,39 @@
+{
+  "entity_id": "orion:workflow:abnormal_session_termination_workflow",
+  "entity_type": "workflow",
+  "name": "Abnormal Session Termination Workflow",
+  "aliases": [],
+  "description": "The Abnormal Session Termination Workflow handles unexpected session terminations such as crashes or power loss. It preserves safety and traceability by marking the session as incomplete, emitting an abnormal termination record, and requiring recovery on next startup. It does not attempt immediate recovery during the abnormal event and is constrained by workflow invariants to prevent unsafe actions.",
+  "owner": "orion:product:smartsync_astra",
+  "trigger": "Unexpected termination such as crash or power loss.",
+  "steps": [
+    "Detect abnormal termination",
+    "Mark session as incomplete",
+    "Preserve available state",
+    "Emit abnormal termination record",
+    "Require recovery on next startup"
+  ],
+  "completion_condition": "Abnormal termination record is emitted and recovery is required on next startup.",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:workflow_invariants",
+      "context": "Abnormal session termination depends on workflow invariants to ensure only safe actions are performed during unexpected events."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:workflow:session_termination_workflow",
+      "context": "Abnormal session termination contrasts with session termination by handling unexpected failures rather than normal session ends."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:workflow:audit_event_generation_workflow",
+      "context": "Abnormal session termination uses audit event generation to record abnormal events for traceability."
+    }
+  ],
+  "source_document": "chunk 4, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

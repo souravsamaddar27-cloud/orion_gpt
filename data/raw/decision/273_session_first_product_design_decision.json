@@ -1,0 +1,53 @@
+{
+  "entity_id": "orion:decision:session_first_product_design_decision",
+  "entity_type": "decision",
+  "name": "Session-First Product Design Decision",
+  "aliases": [],
+  "description": "The Session-First Product Design Decision requires sessions to be mandatory and explicit for all meaningful interactions within the product. This approach is driven by the session-bounded nature of clinical workflows and the need for audit, traceability, and safer failure recovery. It prevents ambiguous or orphaned actions and enables deterministic reasoning, but imposes upfront workflow constraints and reduces flexibility for ad-hoc actions.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "decision_statement": "Make sessions mandatory and explicit for all meaningful interactions.",
+  "rationale": [
+    "Clinical workflows are naturally session-bounded.",
+    "Audit and traceability require explicit boundaries.",
+    "Failure recovery is safer with session context.",
+    "Prevents ambiguous or orphaned actions.",
+    "Enables deterministic reasoning."
+  ],
+  "tradeoffs_accepted": [
+    "More upfront workflow constraints.",
+    "Reduced flexibility for ad-hoc actions.",
+    "Additional state management complexity."
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Implicit session inference",
+      "rejection_reason": "Does not provide explicit boundaries for audit and traceability."
+    },
+    {
+      "option": "Stateless interaction models",
+      "rejection_reason": "Cannot support session-bounded clinical workflows."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:smartsync_astra_session_anchored_data",
+      "context": "This decision constrains the data model to require explicit session boundaries."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:product:carelink_smartsync_azure_astra_application",
+      "context": "This decision enables the product to enforce session-based workflows."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:decision:conservative_non_automated_clinical_interaction_model_decisi",
+      "context": "This decision focuses on session boundaries, while the other emphasizes non-automation."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

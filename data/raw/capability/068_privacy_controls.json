@@ -1,0 +1,43 @@
+{
+  "entity_id": "orion:capability:privacy_controls",
+  "entity_type": "capability",
+  "name": "Privacy Controls",
+  "aliases": [
+    "Privacy Mechanisms"
+  ],
+  "description": "Privacy controls are platform-level mechanisms embedded in system design to ensure that data collection, usage, and exposure are limited to specific purposes and contexts. These controls require privacy impact assessments during design, explicit governance for secondary data use, and provide auditable enforcement. Privacy controls do not guarantee absolute anonymity and require oversight for secondary use, with violations treated as serious incidents.",
+  "owner": "orion:product:nd_default",
+  "responsibility_class": "Provides mechanisms to enforce privacy requirements across products.",
+  "what_it_owns": [
+    "Purpose-limited data collection",
+    "Role- and context-restricted access",
+    "Controlled data linkage",
+    "Auditable privacy controls"
+  ],
+  "what_it_does_not_own": [
+    "Absolute anonymity",
+    "Unrestricted secondary data use"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:data_minimization_and_retention_governance",
+      "context": "Privacy controls require data minimization and retention governance to ensure only necessary data is collected and retained."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:auditability_and_non_repudiation",
+      "context": "Privacy controls rely on auditability to ensure privacy-related actions are traceable and defensible."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:product:nd_default",
+      "context": "Privacy controls enable the product to meet privacy and compliance requirements."
+    }
+  ],
+  "source_document": "chunk 19, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

@@ -1,0 +1,41 @@
+{
+  "entity_id": "orion:capability:observability_services",
+  "entity_type": "capability",
+  "name": "Observability Services",
+  "aliases": [],
+  "description": "Observability Services provide platform-standard mechanisms for emitting metrics, logs, and propagating tracing context. They enable cross-product correlation and ensure system health can be assessed. Products are prohibited from building isolated monitoring silos or hiding failures from platform visibility. Observability Services do not generate audit trails and do not own isolated monitoring silos, maintaining unified health and telemetry visibility.",
+  "owner": "orion:product:platform",
+  "responsibility_class": "Provides unified health and telemetry visibility across products.",
+  "what_it_owns": [
+    "metrics emission",
+    "log emission",
+    "tracing context propagation",
+    "cross-product correlation"
+  ],
+  "what_it_does_not_own": [
+    "audit trail generation",
+    "isolated monitoring silos"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:capability:integration_services",
+      "context": "Observability Services enable Integration Services to monitor integration health and detect failures."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:constraint:session_semantics_platform_boundary",
+      "context": "Observability Services support enforcement of session boundaries by providing visibility into session events."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:constraint:audit_services_explainability_boundary",
+      "context": "Observability Services provide correlation and visibility needed for audit explainability."
+    }
+  ],
+  "source_document": "chunk 13, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

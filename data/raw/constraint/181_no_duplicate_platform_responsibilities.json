@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:no_duplicate_platform_responsibilities",
+  "entity_type": "constraint",
+  "name": "No Duplicate Platform Responsibilities",
+  "aliases": [],
+  "description": "The No Duplicate Platform Responsibilities constraint prohibits duplication of Orion platform responsibilities such as identity, authorization, and audit in consuming products. Products like SmartSync Astra must not replicate these platform capabilities, ensuring clear separation of concerns and avoiding redundant infrastructure. This constraint enforces centralized control and prevents fragmentation of safety-critical logic.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT duplicate Orion platform responsibilities",
+    "does NOT re-implement identity, authorization, or audit"
+  ],
+  "why_it_exists": "This constraint prevents fragmentation and redundancy in safety-critical infrastructure, ensuring that platform responsibilities remain centralized and consistent.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "SmartSync Astra must not duplicate Orion platform responsibilities."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion_platform_services",
+      "context": "Orion Platform Services must remain the sole provider of platform responsibilities."
+    }
+  ],
+  "source_document": "chunk_14_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

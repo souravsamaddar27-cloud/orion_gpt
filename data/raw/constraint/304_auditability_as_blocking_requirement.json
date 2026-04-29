@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:auditability_as_blocking_requirement",
+  "entity_type": "constraint",
+  "name": "Auditability As Blocking Requirement",
+  "aliases": [],
+  "description": "Auditability As Blocking Requirement ensures SmartSync Astra refuses to perform sensitive actions if audit guarantees cannot be met. Audit events must be generated for all critical actions, and missing audit context blocks execution. Audit publication failures halt sensitive workflows, making auditability a correctness requirement rather than best effort.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "Does not perform sensitive actions without audit guarantees",
+    "Does not allow missing audit context",
+    "Does not treat auditability as best effort"
+  ],
+  "why_it_exists": "Auditability is required for correctness and to ensure traceability of all critical actions. Sensitive workflows must be halted if audit publication fails or context is missing.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:component:device_interaction_security",
+      "context": "Auditability constrains device interaction by requiring audit guarantees for all sensitive actions."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:component:block_device_interaction_without_session_context",
+      "context": "Auditability constrains session-based device interaction, blocking commands without audit context."
+    }
+  ],
+  "source_document": "chunk_2_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

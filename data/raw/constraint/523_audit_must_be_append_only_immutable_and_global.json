@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:constraint:audit_must_be_append_only_immutable_and_global",
+  "entity_type": "constraint",
+  "name": "Audit Must Be Append-Only, Immutable, And Global",
+  "aliases": [
+    "Global Immutable Audit Logs",
+    "Append-Only Audit Requirement"
+  ],
+  "description": "This constraint requires that audit logs for sensitive actions must be append-only, immutable, and globally accessible. Individual products cannot guarantee these properties in isolation, necessitating platform-level enforcement. The constraint prevents local modification or deletion of audit records, ensuring audit integrity and global visibility. This boundary is critical for preventing tampering and maintaining compliance across the platform.",
+  "owner": "orion:product:platform",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow local modification of audit logs",
+    "does NOT allow deletion of audit records",
+    "does NOT permit product-specific audit guarantees"
+  ],
+  "why_it_exists": "Ensuring audit integrity and global visibility requires append-only, immutable logs that cannot be altered or deleted by individual products. This prevents tampering and ensures compliance across the platform.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:audit_generation_for_sensitive_actions",
+      "context": "Audit logs must be append-only, immutable, and global, constraining how audit generation operates."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:problem:lack_of_end_to_end_auditability_across_products",
+      "context": "This constraint ensures auditability across products by preventing local modification or deletion of audit records."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:problem:uncontrolled_configuration_and_policy_changes",
+      "context": "Global immutable audit logs constrain uncontrolled configuration changes by enforcing audit integrity."
+    }
+  ],
+  "source_document": "chunk_15_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

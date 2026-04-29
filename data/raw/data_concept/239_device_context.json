@@ -1,0 +1,43 @@
+{
+  "entity_id": "orion:data_concept:device_context",
+  "entity_type": "data_concept",
+  "name": "Device Context",
+  "aliases": [],
+  "description": "Device Context models the abstracted view of an implanted device during a clinical session in SmartSync Astra. It includes device identity, compatibility profile, communication state, and safety status flags. Device Context is ephemeral, existing only within session scope, and does not replace device firmware state, limiting its persistence and authority. Device Context is constrained by minimal necessary persistence and separation of interpretation from collection.",
+  "concept_type": "entity",
+  "represents": "The abstracted view of an implanted device during a session.",
+  "key_attributes": [
+    "Device identity",
+    "Compatibility profile",
+    "Communication state",
+    "Safety status flags"
+  ],
+  "data_constraints": [
+    "Device context is ephemeral",
+    "Does not replace device firmware state",
+    "Exists only within session scope"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:data_concept:clinical_session",
+      "context": "Device Context depends on Clinical Session for its scope and correlation."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:device_telemetry_snapshot",
+      "context": "Device Context constrains Device Telemetry Snapshot by defining device-specific boundaries for telemetry."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:minimal_necessary_persistence",
+      "context": "Device Context is constrained by Minimal Necessary Persistence, limiting its retention to session scope."
+    }
+  ],
+  "owner": "orion:product:smartsync_astra",
+  "source_document": "chunk 6, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

@@ -1,0 +1,46 @@
+{
+  "entity_id": "orion:decision:safety_first_failure_handling",
+  "entity_type": "decision",
+  "name": "Safety-First Failure Handling",
+  "aliases": [
+    "Fail-Safe Design"
+  ],
+  "description": "This decision requires all Orion workflows to be designed to fail safe, prioritizing patient safety over system uptime. Partial or ambiguous states are not allowed, and predictable failure modes are emphasized to reduce risk and support regulatory defensibility. Fail-open strategies are explicitly rejected due to safety concerns, and this approach may reduce functionality during failures and frustrate users.",
+  "owner": "orion:product:platform",
+  "decision_statement": "Design all workflows to fail safe, even at the cost of availability.",
+  "rationale": [
+    "Patient safety outweighs system uptime.",
+    "Partial or ambiguous state is unacceptable.",
+    "Predictable failure modes reduce risk.",
+    "Supports regulatory defensibility.",
+    "Builds clinical trust."
+  ],
+  "tradeoffs_accepted": [
+    "Reduced functionality during failures.",
+    "Conservative behavior in uncertain states.",
+    "Possible user frustration."
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Fail-open strategies",
+      "rejection_reason": "Rejected due to safety risk."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:decision:clean_architectural_boundaries",
+      "context": "Safety-first failure handling depends on clean architectural boundaries to isolate failures."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:decision:sessions_as_first_class_concept",
+      "context": "Safety-first failure handling depends on explicit session management for clear state transitions."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

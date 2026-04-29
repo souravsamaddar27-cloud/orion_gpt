@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:component:device_interaction_security",
+  "entity_type": "component",
+  "name": "Device Interaction Security",
+  "aliases": [],
+  "description": "Device Interaction Security enforces secure pairing procedures, validates device identity and compatibility, and prevents unauthorized device access. It blocks device interaction without session context and ensures commands originate from validated workflows. The component does not handle device interaction outside session boundaries, maintaining strict session-based security.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Enforce secure pairing procedures",
+    "Validate device identity and compatibility",
+    "Prevent unauthorized device access",
+    "Block device interaction without session context",
+    "Ensure device commands originate from validated workflows"
+  ],
+  "non_responsibilities": [
+    "Does not handle device interaction outside session boundaries"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:authorization_as_continuous_gate",
+      "context": "Device Interaction Security depends on continuous authorization to validate device commands."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:session_scoped_security_model",
+      "context": "It relies on session-scoped security to enforce session boundaries for device interaction."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:block_device_interaction_without_session_context",
+      "context": "Device Interaction Security owns the session context enforcement component for device commands."
+    }
+  ],
+  "source_document": "chunk 1, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

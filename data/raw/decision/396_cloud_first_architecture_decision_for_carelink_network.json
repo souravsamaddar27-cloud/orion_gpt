@@ -1,0 +1,51 @@
+{
+  "entity_id": "orion:decision:cloud_first_architecture_decision_for_carelink_network",
+  "entity_type": "decision",
+  "name": "Cloud-First Architecture Decision for CareLink Network",
+  "aliases": [],
+  "description": "This decision establishes CareLink Network as a cloud-first, asynchronous system, optimizing for scale, durability, and governance. It avoids dependencies on edge execution or real-time clinician presence, creating boundaries for safety enforcement and session management. The architecture is constrained to tolerate latency and prioritize longitudinal data traceability, but cannot provide immediate local responses or session-driven workflows.",
+  "owner": "orion:product:carelink_network",
+  "decision_statement": "CareLink Network is architected as a cloud-first, asynchronous system.",
+  "rationale": [
+    "Optimizes for scale and durability",
+    "Supports governance-heavy workflows",
+    "Enables longitudinal data traceability"
+  ],
+  "tradeoffs_accepted": [
+    "Cannot provide real-time local responses",
+    "Safety enforcement is not immediate",
+    "Session-driven workflows are excluded"
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Edge execution architecture",
+      "rejection_reason": "Would complicate scalability and governance, and require real-time clinician presence."
+    },
+    {
+      "option": "Session-driven, latency-critical model",
+      "rejection_reason": "Not suitable for longitudinal, asynchronous data management."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:clinician_presence_not_assumed",
+      "context": "The cloud-first decision enforces the boundary that clinician presence is not assumed."
+    },
+    {
+      "type": "rejects",
+      "target_id": "orion:component:implanted_device_transmission_domain",
+      "context": "The decision rejects session-driven, latency-critical models for the Implanted Device and Transmission Domain."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:problem:asynchronous_data_arrival",
+      "context": "The cloud-first architecture addresses the challenge of asynchronous data arrival."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

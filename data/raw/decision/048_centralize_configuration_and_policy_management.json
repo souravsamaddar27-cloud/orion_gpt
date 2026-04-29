@@ -1,0 +1,52 @@
+{
+  "entity_id": "orion:decision:centralize_configuration_and_policy_management",
+  "entity_type": "decision",
+  "name": "Centralize Configuration And Policy Management",
+  "aliases": [
+    "Centralized Configuration",
+    "Central Policy Management"
+  ],
+  "description": "This architectural decision mandates that configuration and policy management be centralized with strict governance, preventing configuration drift and enabling controlled rollouts. It imposes slower configuration changes and increased process overhead, requiring disciplined change management. Decentralized configuration is rejected due to instability concerns. The boundary is that all configuration must be managed centrally.",
+  "owner": "orion:product:platform",
+  "decision_statement": "Centralize configuration and policy management with strict governance.",
+  "rationale": [
+    "Prevents configuration drift",
+    "Enables controlled rollouts",
+    "Supports traceability of changes",
+    "Reduces operational risk",
+    "Aligns with compliance needs"
+  ],
+  "tradeoffs_accepted": [
+    "Slower configuration changes",
+    "Increased process overhead",
+    "Need for change management discipline"
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Decentralized configuration",
+      "rejection_reason": "Rejected due to instability"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:decision:explicit_governance_over_configuration_and_change",
+      "context": "Centralization focuses on structure, while explicit governance focuses on process; both address configuration control."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:decision:controlled_integration_with_external_systems",
+      "context": "Centralized configuration constrains how integrations are managed and changed."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:decision:bias_toward_explicitness_over_convenience",
+      "context": "Centralization constrains the use of implicit conventions in configuration."
+    }
+  ],
+  "source_document": "chunk 13, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

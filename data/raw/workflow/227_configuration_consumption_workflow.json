@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:workflow:configuration_consumption_workflow",
+  "entity_type": "workflow",
+  "name": "Configuration Consumption Workflow",
+  "aliases": [],
+  "description": "The Configuration Consumption Workflow applies governed configuration safely at product startup or when configuration changes occur. It retrieves configuration from the platform, validates integrity, applies settings deterministically, and confirms readiness. The workflow is limited by a safe fallback mechanism if invalid configuration is detected, and does not permit operation with invalid settings.",
+  "owner": "orion:product:product",
+  "trigger": "Product startup or configuration change.",
+  "steps": [
+    "Retrieve configuration from platform",
+    "Validate configuration integrity",
+    "Apply configuration deterministically",
+    "Confirm readiness"
+  ],
+  "completion_condition": "Configuration is applied and system is ready.",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:workflow_invariants",
+      "context": "Configuration consumption depends on workflow invariants to ensure only authorized and safe configuration is applied."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:workflow:audit_event_generation_workflow",
+      "context": "Configuration consumption enables audit event generation by providing necessary settings for compliant audit."
+    }
+  ],
+  "source_document": "chunk 3, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

@@ -14,6 +14,7 @@ import time
 from dataclasses import dataclass, field
 
 from config import settings
+from config.keywords import TOPIC_SWITCH_KEYWORDS
 from core.intent import Classification, Intent, classify
 from core.query_enricher import enrich
 from core.topic_memory import ConversationWindow, TopicMemory, extract_topic
@@ -118,10 +119,16 @@ class Orchestrator:
         )
 
     def _handle_explain(self, query: str, start: float) -> Response:
-        # Topic: explicit match wins; otherwise inherit from memory.
+        # Check for "go back" to previous topic
+        q_lower = query.lower()
+        go_back = any(kw in q_lower for kw in TOPIC_SWITCH_KEYWORDS)
+
+        # Topic: explicit match wins; "go back" resolves to previous; else inherit.
         explicit = extract_topic(query)
         if explicit is not None:
             new_topic, source = explicit, "explicit"
+        elif go_back and self.session.memory.previous_topic is not None:
+            new_topic, source = self.session.memory.previous_topic, "explicit"
         elif self.session.memory.current_topic is not None:
             new_topic, source = self.session.memory.current_topic, "inherited"
         else:
@@ -133,12 +140,21 @@ class Orchestrator:
             source=source,
         )
 
-        enriched = enrich(query, new_topic)
+        enriched = enrich(
+            query,
+            new_topic,
+            fallback_topic=(
+                self.session.memory.previous_topic
+                if self.session.memory.is_stale()
+                else None
+            ),
+        )
         chunks = retrieve(enriched, top_k=settings.FAISS_TOP_K)
         prompt = build_prompt(
             query=enriched,
             chunks=chunks,
             window=self.session.window,
+            topic=new_topic,
         )
 
         try:

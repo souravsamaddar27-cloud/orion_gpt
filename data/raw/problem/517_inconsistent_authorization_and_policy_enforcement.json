@@ -1,0 +1,48 @@
+{
+  "entity_id": "orion:problem:inconsistent_authorization_and_policy_enforcement",
+  "entity_type": "problem",
+  "name": "Inconsistent Authorization And Policy Enforcement",
+  "aliases": [
+    "Authorization Drift",
+    "Policy Enforcement Divergence"
+  ],
+  "description": "Inconsistent authorization and policy enforcement occurs when each product independently implements authorization logic, causing divergence in role and permission interpretation. Over time, permissions drift, exceptions become permanent, and least-privilege principles are violated without detection. Product-level authorization cannot be safely audited or evolved, making centralized policy management essential for security and compliance.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "why_hard": [
+    "Different products interpret roles differently",
+    "Permissions drift over time",
+    "Temporary exceptions become permanent",
+    "Least-privilege is violated silently",
+    "Audits reveal contradictions",
+    "Security posture becomes unpredictable"
+  ],
+  "consequences_without": [
+    "Security posture becomes unpredictable",
+    "Audits reveal contradictions",
+    "Least-privilege violations go undetected"
+  ],
+  "how_solved": [
+    "Centralizes policy definition and evaluation",
+    "Enforces least-privilege consistently",
+    "Makes authorization decisions explainable",
+    "Applies policies uniformly across products",
+    "Allows policy evolution without product rewrites"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:orion_cloud_platform_services",
+      "context": "Solving inconsistent authorization depends on the platform for centralized policy enforcement."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:product_level_identity_is_local_and_brittle",
+      "context": "The problem is constrained by the limitation that product-level identity is local and brittle."
+    }
+  ],
+  "source_document": "chunk_14_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

@@ -1,0 +1,30 @@
+{
+  "entity_id": "orion:constraint:non_goal_solving_all_product_or_market_needs",
+  "entity_type": "constraint",
+  "name": "Non-Goal: Solving All Product Or Market Needs",
+  "aliases": [
+    "No Universal Solution",
+    "Scope Limitation Non-Goal"
+  ],
+  "description": "This constraint defines the deliberate scope of SmartSync Astra, stating that not all product or market needs will be addressed. Some needs are intentionally left out of scope, and exceptions are rare and subject to review. The product avoids becoming a catch-all, preserving platform coherence and focus, and cannot frequently make exceptions to its defined boundaries. This ensures that only well-justified exceptions are considered, maintaining a focused and coherent platform and preventing scope creep.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "non_goal",
+  "what_is_prevented": [
+    "does NOT attempt to solve all product or market needs",
+    "does NOT become a catch-all solution",
+    "does NOT frequently make exceptions to scope"
+  ],
+  "why_it_exists": "The rationale is to maintain a focused and coherent platform, avoiding scope creep and ensuring that only well-justified exceptions are considered.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:backward_compatibility_with_legacy_clinical_workflows",
+      "context": "Scope limitation constrains backward compatibility by preventing disruptive changes to legacy workflows."
+    }
+  ],
+  "source_document": "chunk 9, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

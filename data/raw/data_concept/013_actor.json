@@ -1,0 +1,36 @@
+{
+  "entity_id": "orion:data_concept:actor",
+  "entity_type": "data_concept",
+  "name": "Actor",
+  "aliases": [
+    "User",
+    "System Service",
+    "Authorized Application"
+  ],
+  "description": "Actor is a conceptual data entity representing any entity that initiates or participates in actions within Orion, including human users, system services, and authorized applications. Each actor has an identity context, operates within authorization constraints, and participates in sessions. Actor attribution is required for every meaningful action, and actors cannot operate outside defined authorization boundaries. The concept is bounded by strict identity and authorization requirements.",
+  "owner": "orion:product:orion",
+  "concept_type": "entity",
+  "represents": "An entity that initiates or participates in actions within Orion.",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:workflow_invariants",
+      "context": "Actors depend on workflow invariants to ensure actions are attributable and authorized."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:workflow:data_persistence_and_governance_workflow",
+      "context": "Actors enable data classification and persistence actions within governance workflows."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:workflow:integration_and_external_data_exchange_workflow",
+      "context": "Actors enable secure and authorized external data exchanges."
+    }
+  ],
+  "source_document": "chunk_5_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

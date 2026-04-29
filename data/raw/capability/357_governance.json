@@ -1,0 +1,34 @@
+{
+  "entity_id": "orion:capability:governance",
+  "entity_type": "capability",
+  "name": "Governance",
+  "aliases": [],
+  "description": "Governance is a platform capability that manages configuration and authorization enforcement for Orion products. It constrains platform designs by enforcing policy boundaries, but does not generalize session strictness or edge safety requirements. Governance is limited to cloud environments where latency is tolerated, restricting its applicability in real-time or edge contexts.",
+  "owner": "orion:product:cloud_only_orion_products",
+  "responsibility_class": "Configuration and authorization enforcement for platform consistency.",
+  "what_it_owns": [
+    "Configuration governance",
+    "Authorization enforcement"
+  ],
+  "what_it_does_not_own": [
+    "Session strictness",
+    "Edge safety requirements"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "Governance enables configuration and authorization enforcement for SmartSync Astra."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:edge_safety_requirements",
+      "context": "Governance enforces policy boundaries but does not enforce edge safety requirements."
+    }
+  ],
+  "source_document": "chunk 13, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

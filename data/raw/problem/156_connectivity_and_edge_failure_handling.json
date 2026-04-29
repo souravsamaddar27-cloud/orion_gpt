@@ -1,0 +1,48 @@
+{
+  "entity_id": "orion:problem:connectivity_and_edge_failure_handling",
+  "entity_type": "problem",
+  "name": "Connectivity And Edge Failure Handling",
+  "aliases": [
+    "Edge Failure Handling",
+    "Connectivity Failure Management"
+  ],
+  "description": "Connectivity and Edge Failure Handling addresses the challenge of maintaining safe and reliable operation when connectivity drops mid-session or edge systems fail unexpectedly. Partial actions during such failures can be dangerous, requiring clinicians to have clear information for appropriate response. Recovery mechanisms must preserve trust and device state integrity even in unpredictable failure scenarios, constrained by the need for deterministic halting and controlled recovery.",
+  "owner": "orion:product:smartsync_astra",
+  "why_hard": [
+    "Connectivity may drop mid-session",
+    "Edge systems can fail unexpectedly",
+    "Partial actions are dangerous",
+    "Clinicians need clarity during failures",
+    "Recovery must preserve trust"
+  ],
+  "consequences_without": [
+    "Unsafe operations may proceed",
+    "Device state may become inconsistent",
+    "Clinicians may lose trust in the system",
+    "Recovery may be uncontrolled or incomplete"
+  ],
+  "how_solved": [
+    "Detects and classifies failures",
+    "Halts unsafe operations deterministically",
+    "Preserves device state integrity",
+    "Communicates failure clearly to clinicians",
+    "Supports controlled recovery"
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "Connectivity and edge failures limit SmartSync Astra's ability to maintain safe operations."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:problem:session_based_clinical_workflows_at_scale",
+      "context": "Connectivity failures are unpredictable, while session-based workflows require strict lifecycle enforcement."
+    }
+  ],
+  "source_document": "chunk 9, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

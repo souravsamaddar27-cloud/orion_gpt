@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:capability:trust_boundaries_security_posture_enforcement",
+  "entity_type": "capability",
+  "name": "Trust Boundaries And Security Posture Enforcement",
+  "aliases": [
+    "Trust Boundaries",
+    "Security Posture Enforcement"
+  ],
+  "description": "Trust Boundaries And Security Posture Enforcement is a platform capability responsible for defining trust zones, inter-domain trust rules, secure communication standards, and cryptographic policy governance. It implements defense-in-depth patterns and prevents implicit trust, ensuring no informal trust assumptions are allowed. Informal or undocumented trust relationships are strictly prohibited, maintaining platform security.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "responsibility_class": "Enforces security boundaries and trust policies across platform domains.",
+  "what_it_owns": [
+    "Definition of trust zones",
+    "Inter-domain trust rules",
+    "Secure communication standards",
+    "Cryptographic policy governance",
+    "Defense-in-depth patterns",
+    "Prevention of implicit trust"
+  ],
+  "what_it_does_not_own": [
+    "Informal trust assumptions"
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:isolation_from_external_failures",
+      "context": "Trust Boundaries And Security Posture Enforcement prevents direct external integration, supporting isolation from external failures."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:capability:secure_integration_api_governance",
+      "context": "Trust Boundaries And Security Posture Enforcement enables secure integration by establishing trust zones and secure communication standards."
+    }
+  ],
+  "source_document": "chunk 7, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

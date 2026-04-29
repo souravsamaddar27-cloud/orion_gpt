@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:constraint:no_device_interaction_semantics",
+  "entity_type": "constraint",
+  "name": "No Device Interaction Semantics",
+  "aliases": [],
+  "description": "This constraint prohibits the platform from engaging in device communication, enforcing device safety rules, interpreting device protocols, managing firmware constraints, or participating in real-time control loops. Device interaction is strictly a product-level responsibility, ensuring regulatory compliance and clear separation of concerns. The platform must not absorb device-specific logic, maintaining boundaries for safety and innovation. This limitation prevents platform-level risk and complexity.",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT communicate with devices",
+    "does NOT enforce device safety rules",
+    "does NOT understand device protocols",
+    "does NOT manage firmware constraints",
+    "does NOT participate in real-time control loops"
+  ],
+  "why_it_exists": "This limitation ensures device-specific logic and safety remain under product control, avoiding regulatory complications and maintaining clear boundaries between platform and product responsibilities.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:critical_platform_non_absorption_responsibilities",
+      "context": "This constraint supports the critical platform non-absorption responsibilities by preventing device interaction at the platform level."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:platform_enforced_product_boundaries",
+      "context": "It reinforces platform-enforced product boundaries by restricting device interaction to products."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:data_concept:audit_completeness_metric",
+  "entity_type": "data_concept",
+  "name": "Audit Completeness Metric",
+  "aliases": [],
+  "description": "Audit Completeness Metric measures compliance posture in SmartSync Astra by tracking missing audit events and delayed audit propagation. Missing events are considered critical failures, while delays signal infrastructure issues. These metrics do not assess operational speed and are focused on completeness for compliance.",
+  "concept_type": "metric",
+  "represents": "A measurable signal indicating the completeness of audit events for compliance.",
+  "owner": "orion:product:smartsync_astra",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:data_concept:directed_relationship_graph",
+      "context": "Audit completeness metrics depend on the graph to model event relationships."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:data_concept:session_integrity_metric",
+      "context": "Audit completeness metrics differ from session metrics in compliance focus."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:data_concept:authorization_and_security_metric",
+      "context": "Audit completeness metrics differ from authorization metrics in compliance scope."
+    }
+  ],
+  "source_document": "chunk 9, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

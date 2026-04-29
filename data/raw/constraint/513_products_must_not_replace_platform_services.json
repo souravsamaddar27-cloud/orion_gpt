@@ -1,0 +1,36 @@
+{
+  "entity_id": "orion:constraint:products_must_not_replace_platform_services",
+  "entity_type": "constraint",
+  "name": "Products Must Not Replace Platform Services",
+  "aliases": [],
+  "description": "This constraint prohibits individual products from replacing Orion Cloud Platform Services, ensuring that cross-cutting concerns remain centralized. Products must consume platform services for identity, trust, and governance, rather than implementing their own solutions. This boundary maintains structural integrity and prevents fragmentation, supporting compliance and operational safety.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow products to replace platform services",
+    "does NOT permit products to enforce their own identity or governance"
+  ],
+  "why_it_exists": "Centralizing enforcement of cross-cutting concerns prevents fragmentation and ensures consistent governance. Allowing products to replace platform services would undermine system integrity and compliance.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion_cloud_platform_services",
+      "context": "Ensures platform services are consumed, not replaced, by products."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:platform_vs_product_canonical_distinction",
+      "context": "Depends on the canonical distinction between platform and product responsibilities."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:decision:centralized_platform_logic",
+      "context": "Constrains the architectural decision to centralize platform logic."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

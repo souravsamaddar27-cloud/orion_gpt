@@ -1,0 +1,36 @@
+{
+  "entity_id": "orion:constraint:smartsync_astra_is_not_remote_monitoring_or_longitudinal_car",
+  "entity_type": "constraint",
+  "name": "SmartSync Astra Is Not Remote Monitoring Or Longitudinal Care Platform",
+  "aliases": [],
+  "description": "SmartSync Astra is explicitly limited to in-clinic, session-based use cases and is not designed for remote patient monitoring or longitudinal care. The system does not provide continuous patient monitoring or data trending, and cannot be used for asynchronous or population-level engagement. This boundary ensures the product remains focused on episodic clinical workflows and avoids regulatory risks associated with remote monitoring.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT provide continuous patient monitoring",
+    "does NOT provide longitudinal data trending"
+  ],
+  "why_it_exists": "Remote monitoring and longitudinal care introduce additional clinical and regulatory risks that SmartSync Astra is not intended to address.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "This constraint limits SmartSync Astra to in-clinic, session-based workflows and prevents remote or longitudinal use."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:no_continuous_patient_monitoring",
+      "context": "Both constraints reinforce Astra's exclusion of continuous and remote monitoring, but this one emphasizes longitudinal care."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:regulatory_and_compliance_obligations",
+      "context": "The regulatory obligations reinforce the exclusion of remote and longitudinal care features."
+    }
+  ],
+  "source_document": "chunk 6, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

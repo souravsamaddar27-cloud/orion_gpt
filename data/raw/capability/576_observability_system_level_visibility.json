@@ -1,0 +1,39 @@
+{
+  "entity_id": "orion:capability:observability_system_level_visibility",
+  "entity_type": "capability",
+  "name": "Observability And System-Level Visibility",
+  "aliases": [
+    "Observability",
+    "System-Level Visibility"
+  ],
+  "description": "Observability And System-Level Visibility is a platform capability that provides cross-product metrics scaffolding, structured logging standards, distributed tracing context, platform health indicators, and incident correlation. It is designed to answer whether the system is healthy, not to track user actions. User activity monitoring is explicitly excluded, focusing solely on system health and reliability.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "responsibility_class": "Enables system-wide health monitoring and incident correlation.",
+  "what_it_owns": [
+    "Cross-product metrics scaffolding",
+    "Structured logging standards",
+    "Distributed tracing context",
+    "Platform health indicators",
+    "Incident correlation capabilities"
+  ],
+  "what_it_does_not_own": [
+    "User activity tracking"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:configuration_policy_control_plane",
+      "context": "Observability And System-Level Visibility depends on configuration and policy control for consistent metrics and logging standards."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:no_clinical_logic_ever",
+      "context": "Observability And System-Level Visibility does not interpret clinical data, aligning with the platform's clinical logic exclusion constraint."
+    }
+  ],
+  "source_document": "chunk 7, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

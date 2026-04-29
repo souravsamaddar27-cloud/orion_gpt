@@ -1,0 +1,27 @@
+{
+  "entity_id": "orion:data_concept:identity_attributed_data",
+  "entity_type": "data_concept",
+  "name": "Identity-Attributed Data",
+  "aliases": [],
+  "description": "Identity-Attributed Data is information always attributable to an authenticated clinician or system actor in SmartSync Astra. This mechanism ensures accountability and prevents anonymous or unauditable actions. Data cannot exist without a clear identity association, enforcing strict traceability constraints.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "concept_type": "entity",
+  "represents": "Data linked to a specific authenticated user or system actor.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:purpose_bound_data",
+      "context": "Identity attribution restricts data creation to defined purposes."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:data_concept:clinician_actor",
+      "context": "Identity-attributed data depends on authenticated clinician actors for attribution."
+    }
+  ],
+  "source_document": "chunk 5, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

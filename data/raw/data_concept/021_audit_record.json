@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:data_concept:audit_record",
+  "entity_type": "data_concept",
+  "name": "Audit Record",
+  "aliases": [],
+  "description": "Audit Record is an authoritative record of a security- or compliance-relevant action, capturing actor, action, context, and outcome. Audit records are append-only, integrity-protected, and non-repudiable, forming the foundation for regulatory compliance. Audit records cannot be modified or deleted, which restricts their use for mutable tracking and ensures accountability.",
+  "concept_type": "entity",
+  "represents": "A non-repudiable, integrity-protected record of actions relevant to security or compliance.",
+  "key_attributes": [
+    "actor",
+    "action",
+    "context",
+    "outcome"
+  ],
+  "data_constraints": [
+    "append-only",
+    "integrity-protected",
+    "non-repudiable"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:data_concept:event",
+      "context": "Audit records capture critical actions and decisions, which are often represented as events."
+    }
+  ],
+  "owner": "orion:product:orion",
+  "source_document": "chunk 7, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

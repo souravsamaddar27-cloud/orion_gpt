@@ -1,0 +1,45 @@
+{
+  "entity_id": "orion:problem:remote_monitoring_data_lifecycle_governance",
+  "entity_type": "problem",
+  "name": "Remote Monitoring Data Lifecycle Governance",
+  "aliases": [],
+  "description": "Remote monitoring systems face the challenge of managing end-to-end data movement, state transitions, and lifecycle governance. Incorrect assumptions about data flow and lifecycle, rather than infrastructure failures, are the primary cause of system breakdowns. The problem is bounded by the need to treat remote monitoring data differently from in-clinic data, requiring explicit governance and avoidance of real-time and edge-dependent patterns.",
+  "owner": "orion:product:carelink_network_remote_monitoring_services",
+  "why_hard": [
+    "Data moves asynchronously and longitudinally, requiring robust governance.",
+    "Remote contexts lack real-time and edge-dependent capabilities.",
+    "Lifecycle state transitions must be explicit and governed."
+  ],
+  "consequences_without": [
+    "System failures due to incorrect data flow assumptions.",
+    "Loss of data integrity and governance.",
+    "Misapplication of safety and edge requirements."
+  ],
+  "how_solved": [
+    "Cloud-first, event-driven architecture.",
+    "Explicit avoidance of incompatible architectural anti-patterns.",
+    "Governance-centric lifecycle management."
+  ],
+  "relationships": [
+    {
+      "type": "solves",
+      "target_id": "orion:product:carelink_network_remote_monitoring_services",
+      "context": "CareLink Network addresses the challenge of remote monitoring data lifecycle governance."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:carelink_network_explicit_architectural_anti_patterns",
+      "context": "Problem solution depends on explicit architectural constraints to avoid anti-patterns."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:data_concept:remote_monitoring_data_lifecycle_state",
+      "context": "Problem solution depends on modeling lifecycle states for remote monitoring data."
+    }
+  ],
+  "source_document": "chunk 13, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

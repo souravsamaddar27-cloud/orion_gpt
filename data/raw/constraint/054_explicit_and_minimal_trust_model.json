@@ -1,0 +1,34 @@
+{
+  "entity_id": "orion:constraint:explicit_and_minimal_trust_model",
+  "entity_type": "constraint",
+  "name": "Explicit and Minimal Trust Model",
+  "aliases": [
+    "Minimal Trust Boundaries"
+  ],
+  "description": "Trust relationships in Orion must be explicit, minimal, and justified, with no implicit or transitive trust. Trust is established through verifiable mechanisms, limited in scope and time, and periodically re-evaluated. Violation of trust assumptions is treated as a failure condition, preventing systemic vulnerabilities and privilege escalation. Legacy trust assumptions are not accepted without review.",
+  "owner": "orion:product:orion_platform",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "Implicit trust between components",
+    "Transitive trust without explicit review",
+    "Unlimited trust scope"
+  ],
+  "why_it_exists": "Explicit and minimal trust boundaries prevent systemic vulnerabilities and ensure trust assumptions are documented, reviewable, and periodically re-evaluated.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:identity_management",
+      "context": "This constraint requires identity management to establish explicit trust relationships for system actors."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:security_as_system_property",
+      "context": "Explicit trust boundaries reinforce security as a system property by preventing implicit vulnerabilities."
+    }
+  ],
+  "source_document": "chunk_15_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

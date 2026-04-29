@@ -1,0 +1,36 @@
+{
+  "entity_id": "orion:constraint:platform_non_goals",
+  "entity_type": "constraint",
+  "name": "Platform Non-Goals",
+  "aliases": [],
+  "description": "Platform Non-Goals defines explicit boundaries for Orion Cloud Platform Services, specifying what they are not intended to provide. The platform is not a clinician-facing application, workflow engine, clinical decision-support system, device interaction layer, data analytics or BI platform, generic cloud utility layer, or a replacement for product logic. These non-goals are intentional safeguards to prevent misuse and ensure clear separation of responsibilities.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "constraint_type": "non_goal",
+  "what_is_prevented": [
+    "does NOT provide clinician-facing application functionality",
+    "does NOT act as a workflow engine",
+    "does NOT serve as a clinical decision-support system",
+    "does NOT function as a device interaction layer",
+    "does NOT deliver data analytics or BI platform capabilities",
+    "does NOT operate as a generic cloud utility layer",
+    "does NOT replace product-specific logic"
+  ],
+  "why_it_exists": "These boundaries exist to safeguard the platform from being misused as a product feature set and to maintain clear separation between platform and product responsibilities.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion_cloud_platform_services",
+      "context": "Defines what the platform is explicitly not responsible for, ensuring separation of concerns."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:controlled_and_secure_integration_patterns",
+      "context": "Constrains integration patterns by preventing platform misuse as a product feature."
+    }
+  ],
+  "source_document": "chunk 11, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

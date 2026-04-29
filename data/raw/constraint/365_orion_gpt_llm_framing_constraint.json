@@ -1,0 +1,38 @@
+{
+  "entity_id": "orion:constraint:orion_gpt_llm_framing_constraint",
+  "entity_type": "constraint",
+  "name": "Orion GPT LLM Framing Constraint",
+  "aliases": [],
+  "description": "This constraint prevents Orion GPT from collapsing Orion into SmartSync Astra, attributing clinical behavior to the platform, assuming all products require edge execution, or hallucinating cross-product guarantees. It enforces controlled generalization and maintains clear separation between product and platform behaviors, ensuring safe and accurate framing.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT collapse Orion into SmartSync Astra",
+    "does NOT attribute clinical behavior to the platform",
+    "does NOT assume all products require edge execution",
+    "does NOT hallucinate cross-product guarantees"
+  ],
+  "why_it_exists": "The constraint exists to teach controlled generalization and prevent Orion GPT from making unsafe or inaccurate assumptions about platform and product relationships.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "This constraint ensures SmartSync Astra and Orion platform are not conflated in LLM outputs."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:smartsync_astra_does_not_override_platform_principles",
+      "context": "This constraint is reinforced by the platform principles constraint."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:orion_gpt_cross_product_reasoning_constraint",
+      "context": "This constraint is supported by the cross-product reasoning constraint to maintain safe boundaries."
+    }
+  ],
+  "source_document": "chunk_14_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.911,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

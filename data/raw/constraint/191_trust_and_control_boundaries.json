@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:trust_and_control_boundaries",
+  "entity_type": "constraint",
+  "name": "Trust and Control Boundaries",
+  "aliases": [],
+  "description": "Trust and Control Boundaries are explicit architectural boundaries that separate device firmware, edge, cloud, product, platform, and enterprise domains. These boundaries prevent responsibility leakage, simplify failure reasoning, and enable audit and compliance clarity. The constraint reduces the blast radius of defects by limiting cross-domain interactions and does not permit uncontrolled domain interaction.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow responsibility leakage across domains",
+    "does NOT permit uncontrolled cross-domain interactions"
+  ],
+  "why_it_exists": "Boundaries are established to prevent responsibility leakage, simplify reasoning about failures, and enable audit and compliance clarity. This reduces the blast radius of defects.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:enterprise_integration_domain",
+      "context": "Trust and Control Boundaries constrain the Enterprise Integration Domain by preventing uncontrolled cross-domain interactions."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:component:cross_domain_coordination_patterns",
+      "context": "Trust and Control Boundaries constrain Cross-Domain Coordination Patterns by enforcing explicit separation between domains."
+    }
+  ],
+  "source_document": "chunk_15_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

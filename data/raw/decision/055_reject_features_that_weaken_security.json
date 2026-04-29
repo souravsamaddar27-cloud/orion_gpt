@@ -1,0 +1,47 @@
+{
+  "entity_id": "orion:decision:reject_features_that_weaken_security",
+  "entity_type": "decision",
+  "name": "Reject Features That Weaken Security",
+  "aliases": [
+    "Security-First Feature Rejection"
+  ],
+  "description": "This architectural decision mandates that any features weakening security are rejected, regardless of business value. Security remains a non-negotiable system property, and technical debt related to security is treated as real debt. Security posture must be explainable and deterministic, even under failure, ensuring that workflows are valid only if security is preserved. The decision accepts reduced convenience and potential loss of business value as tradeoffs.",
+  "owner": "orion:product:orion_platform",
+  "decision_statement": "Features that weaken security are rejected regardless of business value.",
+  "rationale": [
+    "Security is an intrinsic system property, not a negotiable feature.",
+    "Weakening security introduces systemic risk and technical debt.",
+    "Security failures invalidate otherwise successful workflows."
+  ],
+  "tradeoffs_accepted": [
+    "Potential loss of business value from rejected features.",
+    "Reduced convenience for users and developers."
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Allow features with business value that weaken security",
+      "rejection_reason": "Business value cannot justify systemic security risk."
+    },
+    {
+      "option": "Permit convenience to override security controls",
+      "rejection_reason": "Convenience is never a sufficient justification for weakening controls."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion_platform",
+      "context": "This decision constrains product development by prioritizing security over business value."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:security_as_system_property",
+      "context": "This decision depends on the constraint that security is an intrinsic system property."
+    }
+  ],
+  "source_document": "chunk_15_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

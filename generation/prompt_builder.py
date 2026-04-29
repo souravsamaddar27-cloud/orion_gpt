@@ -19,8 +19,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Iterable
 
-from core.topic_memory import ConversationWindow
+from core.topic_memory import ConversationWindow, filter_turns
 from retrieval.retriever import RetrievedChunk
+from config import settings
 
 
 # ---------------------------------------------------------------------------
@@ -76,15 +77,47 @@ def _render_chunk(chunk: RetrievedChunk) -> str:
     return f"[Source: {entity_id}]\n{chunk.text}"
 
 
-def _render_history(window: ConversationWindow | None) -> str:
+def _render_history(window: ConversationWindow | None, topic: str | None = None) -> tuple[str, int]:
+    """Render conversation history. Returns (text, turns_filtered)."""
     if window is None or len(window) == 0:
-        return ""
-    lines: list[str] = ["Recent conversation:"]
-    for turn in window.turns():
-        lines.append(f"Q: {turn.user}")
-        lines.append(f"A: {turn.assistant}")
+        return "", 0
+
+    all_turns = window.turns()
+    filtered = filter_turns(all_turns, topic)
+    turns_filtered = len(all_turns) - len(filtered)
+
+    # Split filtered turns into summary (old) and recent buckets
+    summary_count = settings.CONVERSATION_WINDOW_SUMMARY_AFTER
+    if len(filtered) > summary_count:
+        summary_part = filtered[:-summary_count]
+        recent_part = filtered[-summary_count:]
+    else:
+        summary_part = []
+        recent_part = filtered
+
+    lines: list[str] = []
+
+    # Older turns rendered as compact summaries
+    for turn in summary_part:
+        q_short = turn.user[:80].rstrip()
+        if len(turn.user) > 80:
+            q_short += "..."
+        lines.append(f"Previously discussed: {q_short}")
+
+    # Recent turns rendered verbatim
+    if recent_part:
+        lines.append("Recent conversation:")
+        for turn in recent_part:
+            lines.append(f"Q: {turn.user}")
+            lines.append(f"A: {turn.assistant}")
+
     lines.append("")  # trailing blank line
-    return "\n".join(lines)
+    text = "\n".join(lines)
+
+    # Hard cap to protect prompt budget
+    if len(text) > settings.MAX_HISTORY_CHARS:
+        text = text[: settings.MAX_HISTORY_CHARS - 3].rstrip() + "..."
+    return text, turns_filtered
 
 
 def _pack_chunks(
@@ -130,6 +163,7 @@ def build_prompt(
     query: str,
     chunks: list[RetrievedChunk],
     window: ConversationWindow | None = None,
+    topic: str | None = None,
 ) -> Prompt:
     """
     Build the final OpenAI-format messages list for the LLM call.
@@ -143,6 +177,8 @@ def build_prompt(
     window : ConversationWindow | None
         Optional recent-turn history for pronoun/continuity resolution only.
         Does NOT influence chunk ranking.
+    topic : str | None
+        Current topic, used to filter irrelevant turns from history.
 
     Returns
     -------
@@ -152,7 +188,7 @@ def build_prompt(
     if not query or not query.strip():
         raise ValueError("query must be a non-empty string")
 
-    history_text = _render_history(window)
+    history_text, turns_filtered = _render_history(window, topic)
 
     # Reserve space for instructions + history + question, rest is chunks.
     fixed_cost = (
@@ -187,5 +223,6 @@ def build_prompt(
         "chunks_dropped": dropped,
         "approx_chars": len(system_content) + len(user_content),
         "has_history": bool(history_text),
+        "turns_filtered": turns_filtered,
     }
     return Prompt(messages=messages, stats=stats)

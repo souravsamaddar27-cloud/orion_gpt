@@ -1,0 +1,43 @@
+{
+  "entity_id": "orion:component:device_interaction_manager",
+  "entity_type": "component",
+  "name": "Device Interaction Manager",
+  "aliases": [],
+  "description": "Device Interaction Manager is responsible for handling device responses, telemetry, detecting communication failures, enforcing device interaction ordering, and ensuring device state consistency. It prevents invalid or unsafe command sequences and acts as a boundary between product logic and device firmware. The manager does not own device firmware logic, clinical interpretation of telemetry, or cloud synchronization logic. Its operation is constrained by the need to maintain safety boundaries and decouple product logic from firmware.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Handling device responses and telemetry",
+    "Detecting communication failures",
+    "Enforcing device interaction ordering",
+    "Ensuring device state consistency",
+    "Preventing invalid or unsafe command sequences"
+  ],
+  "non_responsibilities": [
+    "Device firmware logic",
+    "Clinical interpretation of telemetry",
+    "Cloud synchronization logic"
+  ],
+  "why_exists": "Direct device access from product logic would violate safety boundaries, tightly couple product to firmware, and make reasoning and validation impossible.",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:edge_safety_enforcement_module",
+      "context": "Device Interaction Manager relies on Edge Safety Enforcement Module to ensure safety checks before device actions."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:component:product_workflow_engine",
+      "context": "Device Interaction Manager uses Product Workflow Engine to coordinate device actions with workflow state."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:workflow_transition_manager",
+      "context": "Device Interaction Manager owns Workflow Transition Manager to handle workflow branching and conditional logic."
+    }
+  ],
+  "source_document": "chunk 19, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T10:03:27+00:00"
+}

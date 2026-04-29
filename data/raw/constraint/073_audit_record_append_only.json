@@ -1,0 +1,36 @@
+{
+  "entity_id": "orion:constraint:audit_record_append_only",
+  "entity_type": "constraint",
+  "name": "Audit Record Append-Only",
+  "aliases": [],
+  "description": "Audit records are strictly append-only, ensuring that historical audit data cannot be altered or deleted. This constraint protects the integrity of audit trails and supports forensic analysis by prohibiting modification or removal of existing audit entries. It enforces traceability and defensibility for compliance and security purposes.",
+  "owner": "orion:product:nd_default",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow modification of audit records",
+    "does NOT permit deletion of historical audit entries"
+  ],
+  "why_it_exists": "Append-only audit records ensure traceability and defensibility of actions for compliance and security purposes.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:nd_default",
+      "context": "Append-only audit records constrain the product's audit subsystem."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:data_retention_period_enforcement",
+      "context": "Audit record retention is constrained by retention period enforcement."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:data_collection_purpose_limitation",
+      "context": "Audit record collection is constrained by purpose limitation."
+    }
+  ],
+  "source_document": "chunk 19, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

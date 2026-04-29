@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:asynchronous_failure_models",
+  "entity_type": "constraint",
+  "name": "Asynchronous Failure Models",
+  "aliases": [],
+  "description": "This constraint allows CareLink Network to accept asynchronous failures, meaning failures do not require immediate clinician response and delayed correction is normal. Retry and reconciliation are permitted, but silent data loss is unacceptable and partial data must be flagged. Failure classification is important for recovery pipelines, ensuring operational flexibility and data integrity.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT require immediate clinician response to failures",
+    "does NOT allow silent data loss"
+  ],
+  "why_it_exists": "This constraint allows for operational flexibility in handling failures, enabling recovery pipelines and delayed correction while ensuring data integrity and visibility of partial failures.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_network",
+      "context": "This constraint governs CareLink Network's failure handling, enabling recovery pipelines and delayed correction."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "SmartSync Astra halts workflows on failure, while CareLink Network triggers recovery pipelines."
+    }
+  ],
+  "source_document": "chunk 6, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

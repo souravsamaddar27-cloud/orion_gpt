@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:data_concept:trustworthiness_of_stored_data",
+  "entity_type": "data_concept",
+  "name": "Trustworthiness Of Stored Data",
+  "aliases": [],
+  "description": "Trustworthiness Of Stored Data is a metric reflecting the reliability and integrity of information retained within the Orion platform. It is used to assess whether records are complete and accurate, which is critical for compliance and operational assurance. The metric is bounded to platform-level concerns and does not account for clinical outcomes or user productivity.",
+  "concept_type": "metric",
+  "represents": "The reliability and integrity of data stored in the system.",
+  "owner": "orion:product:orion_platform",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:data_concept:persistence_success_rate",
+      "context": "Trustworthiness Of Stored Data depends on Persistence Success Rate to ensure reliable data storage."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:data_concept:data_reconciliation_discrepancies",
+      "context": "Trustworthiness Of Stored Data depends on Data Reconciliation Discrepancies to assess data integrity."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:orion_metrics_non_goals",
+      "context": "Trustworthiness Of Stored Data is constrained by the non-goals, excluding clinical and business outcomes."
+    }
+  ],
+  "source_document": "chunk 9, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

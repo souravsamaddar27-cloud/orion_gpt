@@ -1,0 +1,47 @@
+{
+  "entity_id": "orion:capability:authorization_policy_governance",
+  "entity_type": "capability",
+  "name": "Authorization And Policy Governance",
+  "aliases": [
+    "Authorization Governance",
+    "Policy Governance"
+  ],
+  "description": "Authorization And Policy Governance is a platform capability responsible for defining and evaluating access policies, role and attribute semantics, and enforcing least-privilege rules. It centralizes policy logic, explainability, versioning, and exception governance. Products may enforce outcomes but cannot define policy logic, maintaining strict boundaries for policy definition and enforcement.",
+  "owner": "orion:product:platform",
+  "responsibility_class": "Centralizes and governs authorization policy logic and enforcement across products.",
+  "what_it_owns": [
+    "Policy definition and evaluation",
+    "Role and attribute semantics",
+    "Least-privilege enforcement rules",
+    "Context-aware authorization logic",
+    "Policy versioning and deprecation",
+    "Explainability of authorization decisions",
+    "Centralized enforcement semantics",
+    "Governance of exceptions"
+  ],
+  "what_it_does_not_own": [
+    "Product-level policy logic definition"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:component:identity_authority_trust_establishment",
+      "context": "Enables the Identity Authority And Trust Establishment component to enforce access policies and least-privilege rules."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:capability:session_semantics_invariants",
+      "context": "Uses Session Semantics & Invariants to ensure authorization policies are consistent across sessions."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:capability:audit_compliance_infrastructure",
+      "context": "Uses Audit & Compliance Infrastructure to ensure policy enforcement actions are auditable and compliant."
+    }
+  ],
+  "source_document": "chunk 6, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

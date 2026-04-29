@@ -10,6 +10,7 @@ from __future__ import annotations
 __all__ = [
     "RESET_KEYWORDS",
     "COMPARISON_KEYWORDS",
+    "TOPIC_SWITCH_KEYWORDS",
     "ORION_DOMAINS",
     "ENTITY_TYPE_MAP",
 ]
@@ -103,6 +104,19 @@ ORION_DOMAINS: tuple[str, ...] = (
     "clinical session",
     # Problem domains
     "fragmentation",
+)
+
+# ---------------------------------------------------------------------------
+# TOPIC_SWITCH_KEYWORDS — trigger "go back to previous topic" behaviour.
+# Checked in the orchestrator (not the classifier) because the action depends
+# on topic-stack state, not a dedicated Intent variant.
+# ---------------------------------------------------------------------------
+TOPIC_SWITCH_KEYWORDS: tuple[str, ...] = (
+    "go back",
+    "previous topic",
+    "back to previous",
+    "return to previous",
+    "last topic",
 )
 
 # ---------------------------------------------------------------------------

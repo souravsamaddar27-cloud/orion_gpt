@@ -1,0 +1,36 @@
+{
+  "entity_id": "orion:constraint:data_collection_purpose_limitation",
+  "entity_type": "constraint",
+  "name": "Data Collection Purpose Limitation",
+  "aliases": [],
+  "description": "Data collection is strictly limited to explicit, stated purposes and must not exceed the scope of intended use. This constraint enforces boundaries by preventing the collection of unnecessary or unrelated data and mandates governance for any secondary use. It prohibits unrestricted data collection or use beyond the original intent, ensuring privacy risk is minimized and compliance with privacy principles is maintained.",
+  "owner": "orion:product:nd_default",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow collection of data beyond stated purpose",
+    "does NOT permit secondary use without governance"
+  ],
+  "why_it_exists": "Limiting data collection reduces privacy risk and ensures compliance with privacy principles. It prevents misuse and exposure of sensitive information.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:data_retention_period_enforcement",
+      "context": "Limiting data collection scope constrains how long and what data can be retained."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:audit_record_append_only",
+      "context": "Purpose limitation constrains the types of audit records that may be collected."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:product:nd_default",
+      "context": "Purpose limitation constrains the product's data handling to stated purposes."
+    }
+  ],
+  "source_document": "chunk 19, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

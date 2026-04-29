@@ -1,0 +1,35 @@
+{
+  "entity_id": "orion:component:clinical_edge_programmer_domain",
+  "entity_type": "component",
+  "name": "Clinical Edge Programmer Domain",
+  "aliases": [
+    "Clinical Edge / Programmer Domain"
+  ],
+  "description": "The Clinical Edge Programmer Domain hosts logic that must execute close to the implanted device for safety, latency, and reliability. It is responsible for safety-critical execution and operates under constraints requiring proximity to the device. This domain cannot operate independently of the device and is limited by device communication protocols, ensuring only validated interactions occur.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Host safety-critical logic near the device",
+    "Ensure low-latency and reliable execution"
+  ],
+  "non_responsibilities": [
+    "Does not operate independently of the device",
+    "Does not bypass device communication constraints"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:implanted_device_domain",
+      "context": "The Clinical Edge Programmer Domain requires access to the Implanted Device Domain for execution."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:component:smartsync_application_logic_domain",
+      "context": "The Clinical Edge Programmer Domain limits the SmartSync Application Logic Domain to orchestrate only validated workflows."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

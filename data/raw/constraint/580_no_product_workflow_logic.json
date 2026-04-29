@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:no_product_workflow_logic",
+  "entity_type": "constraint",
+  "name": "No Product Workflow Logic",
+  "aliases": [
+    "Workflow Logic Exclusion"
+  ],
+  "description": "No Product Workflow Logic is a platform constraint that prohibits the platform from defining workflow steps, enforcing workflow order, controlling user journeys, handling UI state, or encoding product behavior. All workflow logic must reside entirely within products, ensuring the platform does not dictate product-specific operational sequences or become a medical device.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT define workflow steps",
+    "does NOT enforce workflow order",
+    "does NOT control user journeys",
+    "does NOT handle UI state",
+    "does NOT encode product behavior"
+  ],
+  "why_it_exists": "This limitation ensures that workflow logic remains flexible and product-specific, preventing the platform from becoming a medical device or dictating product operations.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:configuration_policy_control_plane",
+      "context": "No Product Workflow Logic constrains configuration and policy control by prohibiting workflow management at the platform level."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.744,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

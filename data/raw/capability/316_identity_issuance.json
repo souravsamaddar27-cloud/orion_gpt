@@ -1,0 +1,34 @@
+{
+  "entity_id": "orion:capability:identity_issuance",
+  "entity_type": "capability",
+  "name": "Identity Issuance",
+  "aliases": [],
+  "description": "Identity Issuance is a platform capability owned by Orion Platform that enables creation and management of unique user identities for clinical workflows. It ensures users are authenticated before accessing product features, supporting secure access boundaries. The capability does not attribute actions or manage session anchoring, focusing solely on identity lifecycle.",
+  "owner": "orion:product:orion_platform",
+  "responsibility_class": "Provides unique identity creation and management for clinical users.",
+  "what_it_owns": [
+    "User identity creation",
+    "User identity management"
+  ],
+  "what_it_does_not_own": [
+    "Action attribution",
+    "Session anchoring"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:capability:authorization_logic",
+      "context": "Identity Issuance enables Authorization Logic by providing authenticated user identities for access evaluation."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:capability:audit_storage",
+      "context": "Identity Issuance enables Audit Storage by supplying user identity information for audit records."
+    }
+  ],
+  "source_document": "chunk_4_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

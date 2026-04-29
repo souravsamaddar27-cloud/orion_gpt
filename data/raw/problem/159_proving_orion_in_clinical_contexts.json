@@ -1,0 +1,47 @@
+{
+  "entity_id": "orion:problem:proving_orion_in_clinical_contexts",
+  "entity_type": "problem",
+  "name": "Proving Orion in Clinical Contexts",
+  "aliases": [],
+  "description": "Demonstrating Orion's value in real clinical environments is challenging due to demanding settings that expose edge cases and limit experimentation for safety. Clinical contexts have low tolerance for failure and amplify platform weaknesses. If unresolved, compliance may be compromised and clinical products may not meet safety requirements. The problem is addressed by exercising Orion capabilities, validating platform assumptions, surfacing gaps, and establishing best practices.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "why_hard": [
+    "Clinical environments expose edge cases.",
+    "Safety constraints limit experimentation.",
+    "Failure tolerance is low.",
+    "Platform weaknesses are amplified."
+  ],
+  "consequences_without": [
+    "Platform weaknesses may go undetected.",
+    "Compliance posture could be compromised.",
+    "Clinical products may not meet safety requirements."
+  ],
+  "how_solved": [
+    "SmartSync Astra exercises all Orion capabilities.",
+    "It validates platform assumptions.",
+    "It surfaces gaps and constraints.",
+    "It establishes best practices for future products."
+  ],
+  "relationships": [
+    {
+      "type": "solves",
+      "target_id": "orion:product:carelink_smartsync_azure_astra_application",
+      "context": "SmartSync Astra addresses the challenge of validating Orion in clinical contexts."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:clinical_safety_experimentation_limit",
+      "context": "The problem is shaped by limits on experimentation imposed by clinical safety requirements."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:clinical_safety_overrides_architectural_elegance",
+      "context": "The problem is shaped by the requirement to prioritize clinical safety over architectural elegance."
+    }
+  ],
+  "source_document": "chunk 10, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

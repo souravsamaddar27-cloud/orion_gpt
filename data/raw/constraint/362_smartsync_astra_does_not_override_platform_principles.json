@@ -1,0 +1,36 @@
+{
+  "entity_id": "orion:constraint:smartsync_astra_does_not_override_platform_principles",
+  "entity_type": "constraint",
+  "name": "SmartSync Astra Does Not Override Platform Principles",
+  "aliases": [],
+  "description": "This constraint ensures that SmartSync Astra's product needs do not override or dictate Orion platform principles or roadmap. It preserves the integrity of platform-wide rules and prevents product-specific requirements from influencing platform direction. The constraint is essential for maintaining platform consistency and boundaries.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT override platform principles",
+    "does NOT dictate Orion roadmap"
+  ],
+  "why_it_exists": "The constraint exists to preserve platform integrity and prevent SmartSync Astra from influencing platform-level decisions or commitments.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "This constraint ensures SmartSync Astra cannot override platform principles."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:smartsync_astra_is_not_the_orion_platform",
+      "context": "This constraint focuses on platform principle boundaries, while the other focuses on identity."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:orion_gpt_llm_framing_constraint",
+      "context": "This constraint supports the LLM framing constraint by reinforcing platform boundaries."
+    }
+  ],
+  "source_document": "chunk_14_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

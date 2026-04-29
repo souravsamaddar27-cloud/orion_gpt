@@ -28,11 +28,28 @@ _MODEL: Optional[SentenceTransformer] = None
 
 def _load_model() -> SentenceTransformer:
     """Load gte-base-en-v1.5 (cached on disk after first call)."""
-    return SentenceTransformer(
+    import torch
+
+    model = SentenceTransformer(
         settings.EMBEDDING_MODEL_NAME,
         device=settings.EMBEDDING_DEVICE,
         trust_remote_code=settings.EMBEDDING_TRUST_REMOTE_CODE,
     )
+
+    # Workaround: transformers 5.x replaces non-persistent buffers with
+    # uninitialized memory during state-dict loading, corrupting the
+    # position_ids buffer that gte-base-en-v1.5's custom code relies on.
+    # Re-fill it with the correct sequential values.
+    # The HF model lives under .model (new sentence-transformers) or
+    # .auto_model (gte-base-en-v1.5 custom remote code).
+    transformer = model[0]
+    hf_model = getattr(transformer, "model", None) or getattr(transformer, "auto_model", None)
+    if hf_model is not None and hasattr(hf_model, "embeddings"):
+        emb = hf_model.embeddings
+        if hasattr(emb, "position_ids"):
+            emb.position_ids = torch.arange(emb.position_ids.shape[0])
+
+    return model
 
 
 def get_model() -> SentenceTransformer:

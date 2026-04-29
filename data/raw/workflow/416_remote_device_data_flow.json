@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:workflow:remote_device_data_flow",
+  "entity_type": "workflow",
+  "name": "Remote Device Data Flow",
+  "aliases": [],
+  "description": "Remote Device Data Flow is an end-to-end sequence in CareLink Network where device data is transmitted, ingested, normalized, audited, reviewed, and consumed by enterprise systems. The workflow is triggered by device transmission and does not include direct feedback to the device. Completion is defined by enterprise consumption of curated views, and the flow is constrained by domain boundaries and audit requirements.",
+  "owner": "orion:product:carelink_network",
+  "trigger": "Device transmission initiates the workflow.",
+  "steps": [
+    "Device transmits data remotely",
+    "Cloud ingestion authenticates and validates data",
+    "Data is normalized and persisted",
+    "Governance metadata is attached",
+    "Clinicians review data asynchronously",
+    "Enterprise systems consume curated views"
+  ],
+  "completion_condition": "Enterprise systems successfully consume curated views of the data.",
+  "relationships": [
+    {
+      "type": "uses",
+      "target_id": "orion:component:idempotent_processing",
+      "context": "Remote Device Data Flow uses Idempotent Processing to prevent duplicate actions during data ingestion."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:component:audit_first_propagation",
+      "context": "Remote Device Data Flow uses Audit First Propagation to attach governance metadata for compliance."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:no_direct_feedback_to_device",
+      "context": "Remote Device Data Flow is constrained by No Direct Feedback To Device, ensuring one-way communication."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

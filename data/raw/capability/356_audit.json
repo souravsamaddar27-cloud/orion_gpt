@@ -1,0 +1,52 @@
+{
+  "entity_id": "orion:capability:audit",
+  "entity_type": "capability",
+  "name": "Audit",
+  "aliases": [],
+  "description": "Audit is a platform capability that records actions and events for compliance and traceability within Orion Cloud Platform Services. It is responsible for audit logging and event recording at the platform level, supporting regulatory and operational requirements. Audit does not manage product-specific workflow or user interface logic, maintaining separation from product concerns. Its scope is restricted to platform-wide logging and does not include individual product features.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "responsibility_class": "Records actions and events for compliance and traceability.",
+  "what_it_owns": [
+    "Audit logging",
+    "Security model validation",
+    "Event recording"
+  ],
+  "what_it_does_not_own": [
+    "Real-time guarantees",
+    "Session strictness",
+    "Product workflow logic",
+    "User interface rendering"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "Audit enables compliance and traceability for SmartSync Astra."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:real_time_guarantees",
+      "context": "Audit supports compliance but does not enforce real-time guarantees required by edge products."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:product:orion_cloud_platform_services",
+      "context": "Audit enables platform-level compliance and traceability for all products."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:platform_product_boundary",
+      "context": "Audit is constrained by the Platform-Product Boundary, preventing it from handling product-specific workflow or UI logic."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:capability:authorization",
+      "context": "Audit records actions for compliance, while Authorization enforces access permissions."
+    }
+  ],
+  "source_document": "chunk 13, chunk 14, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

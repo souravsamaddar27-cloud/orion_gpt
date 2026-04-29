@@ -1,0 +1,43 @@
+{
+  "entity_id": "orion:capability:audit_and_traceability_mechanisms",
+  "entity_type": "capability",
+  "name": "Audit and Traceability Mechanisms",
+  "aliases": [
+    "Audit Logging",
+    "Traceability Infrastructure"
+  ],
+  "description": "Audit and Traceability Mechanisms are platform-level services owned by Orion that provide comprehensive logging, monitoring, and accountability for actions across products. These mechanisms ensure compliance and operational transparency, supporting regulatory requirements. They do not cover product-specific workflows or clinical logic, maintaining platform boundaries.",
+  "owner": "orion:product:orion_platform",
+  "responsibility_class": "Provides audit trails and traceability for actions within Orion-based products.",
+  "what_it_owns": [
+    "Audit logging",
+    "Traceability infrastructure"
+  ],
+  "what_it_does_not_own": [
+    "Product-specific workflows",
+    "Clinical logic",
+    "UI/UX decisions"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:platform_level_security_and_compliance_enforcement",
+      "context": "Audit and Traceability Mechanisms depend on platform-level security and compliance enforcement for standards and requirements."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:constraint:application_agnostic_platform_constraint",
+      "context": "Audit and traceability mechanisms enable the platform to remain application-agnostic by providing independent accountability."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:capability:integration_governance_patterns",
+      "context": "Audit and traceability mechanisms use integration governance patterns to ensure consistent logging across integrations."
+    }
+  ],
+  "source_document": "chunk_27_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

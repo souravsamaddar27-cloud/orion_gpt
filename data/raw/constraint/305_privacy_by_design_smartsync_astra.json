@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:privacy_by_design_smartsync_astra",
+  "entity_type": "constraint",
+  "name": "Privacy By Design (SmartSync Astra)",
+  "aliases": [],
+  "description": "Privacy By Design (SmartSync Astra) enforces minimal data collection and retention by default, collecting only session-relevant data. Telemetry is contextualized and unnecessary data is not retained, limiting exposure and aligning with privacy principles. This constraint ensures compliance with regulatory and ethical requirements by restricting data to session context.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "Does not collect data beyond session relevance",
+    "Does not hoard telemetry data"
+  ],
+  "why_it_exists": "Privacy by design reduces unnecessary data exposure and aligns with regulatory and ethical requirements. The system limits data collection and retention to only what is needed for session context.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:component:device_interaction_security",
+      "context": "Privacy by design constrains device interaction security to minimize data collection and retention."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:component:block_device_interaction_without_session_context",
+      "context": "Privacy by design constrains session-based device interaction to only collect session-relevant data."
+    }
+  ],
+  "source_document": "chunk_2_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

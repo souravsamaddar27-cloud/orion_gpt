@@ -1,0 +1,34 @@
+{
+  "entity_id": "orion:product:platform_adjacent_services",
+  "entity_type": "product",
+  "name": "Platform-Adjacent Services",
+  "aliases": [],
+  "description": "Platform-Adjacent Services are specialized platform services that extend Orion's operational capabilities without defining clinical behavior. They consume Orion APIs and policies to provide domain-specific processing and scoped functionality. These services are limited in scope, do not participate in clinical workflow logic, and are constrained to operational extensions rather than clinical responsibilities.",
+  "product_type": "platform_service",
+  "orion_tier": "tier_2",
+  "deployment_model": "cloud",
+  "status": "active",
+  "purpose": "Addresses the need for specialized processing and domain-specific extensions, solving operational challenges without overlapping with clinical responsibilities.",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:identity_and_authorization",
+      "context": "Uses identity and authorization to enforce security and access control for platform extensions."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:audit_and_traceability",
+      "context": "Relies on audit and traceability for compliance and operational review of platform-adjacent services."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:session_management",
+      "context": "Depends on session management for tracking operational sessions within platform services."
+    }
+  ],
+  "source_document": "chunk 28, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

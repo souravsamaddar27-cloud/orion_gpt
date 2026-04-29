@@ -1,0 +1,41 @@
+{
+  "entity_id": "orion:component:carelink_network",
+  "entity_type": "component",
+  "name": "CareLink Network",
+  "aliases": [
+    "Remote Monitoring Services"
+  ],
+  "description": "CareLink Network is a component of the Longitudinal Remote Monitoring product family, providing remote connectivity and persistent data storage for patient monitoring workflows. It operates asynchronously, enabling clinicians to review data long after creation and supporting regulatory scrutiny over extended periods. The network is constrained by requirements for continuous security and compliance controls, rather than real-time enforcement. It does not provide real-time safety gates or tie identity to live clinical sessions.",
+  "owner": "orion:product:longitudinal_remote_monitoring",
+  "responsibilities": [
+    "Enable remote data collection and persistence",
+    "Support asynchronous clinician actions",
+    "Facilitate regulatory review of historical data"
+  ],
+  "non_responsibilities": [
+    "Provide real-time safety enforcement",
+    "Tie identity to live clinical sessions"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:longitudinal_remote_monitoring",
+      "context": "CareLink Network is a component within the Longitudinal Remote Monitoring product family."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:remote_monitoring_governance_constraint",
+      "context": "CareLink Network is limited by the governance constraint requiring durable controls."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:data_concept:remote_monitoring_identity_model",
+      "context": "CareLink Network enables persistent identity anchors for remote monitoring workflows."
+    }
+  ],
+  "source_document": "chunk 19, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

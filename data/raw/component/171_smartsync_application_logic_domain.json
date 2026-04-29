@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:component:smartsync_application_logic_domain",
+  "entity_type": "component",
+  "name": "SmartSync Application Logic Domain",
+  "aliases": [],
+  "description": "The SmartSync Application Logic Domain is responsible for core processing and orchestration within SmartSync Astra. It coordinates workflows between edge, cloud, and integration domains but does not directly control or modify implanted devices. Its operation is bounded by device and safety domain constraints, ensuring compliance with architectural boundaries and regulatory requirements.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Coordinate application logic across domains",
+    "Orchestrate workflows between edge and cloud"
+  ],
+  "non_responsibilities": [
+    "Does not directly control implanted devices",
+    "Does not bypass safety or protocol constraints"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:clinical_edge_programmer_domain",
+      "context": "The SmartSync Application Logic Domain relies on the Clinical Edge Programmer Domain for safety-critical execution."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:orion_platform_services_domain",
+      "context": "The SmartSync Application Logic Domain uses Orion Platform Services Domain for shared platform capabilities."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

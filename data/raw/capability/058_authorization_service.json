@@ -1,0 +1,41 @@
+{
+  "entity_id": "orion:capability:authorization_service",
+  "entity_type": "capability",
+  "name": "Authorization Service",
+  "aliases": [],
+  "description": "Authorization Service centrally evaluates access decisions using contextual information such as session, environment, and state, rather than relying on static roles. It governs authorization rules, enforces default-deny on failures, and prohibits partial authorization, ensuring privilege escalation and emergency access are tightly controlled. The service does not handle identity verification or application-specific permission logic, and all authorization logic is auditable and centrally managed.",
+  "owner": "orion:product:ew",
+  "responsibility_class": "Determines and enforces access permissions based on session, environment, and state context.",
+  "what_it_owns": [
+    "Contextual authorization evaluation",
+    "Centralized authorization rule governance",
+    "Authorization auditing",
+    "Privilege escalation controls"
+  ],
+  "what_it_does_not_own": [
+    "Identity verification",
+    "Application-specific permission logic"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:identity_management",
+      "context": "Authorization Service depends on Identity Management to verify identities before granting access."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:data_concept:identity_state",
+      "context": "Authorization Service enables the enforcement of privileges as represented in Identity State."
+    },
+    {
+      "type": "constrained_by",
+      "target_id": "orion:constraint:authorization_is_contextual",
+      "context": "Authorization Service is constrained by Authorization Is Contextual to ensure context-aware access decisions."
+    }
+  ],
+  "source_document": "chunk_16_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

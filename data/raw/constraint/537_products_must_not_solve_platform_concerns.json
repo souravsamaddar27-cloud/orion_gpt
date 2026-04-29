@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:constraint:products_must_not_solve_platform_concerns",
+  "entity_type": "constraint",
+  "name": "Products Must Not Solve Platform Concerns",
+  "aliases": [],
+  "description": "Products Must Not Solve Platform Concerns is a boundary constraint that prohibits individual products from addressing platform-level responsibilities such as security, audit, and trust. Only the platform can enforce global invariants and remain product-agnostic, preventing decentralization of governance-heavy functions. The constraint ensures platform responsibilities are not distributed to products, maintaining architectural integrity and flexibility.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow products to solve platform-level concerns",
+    "does NOT permit decentralization of governance-heavy responsibilities",
+    "does NOT let products enforce global invariants"
+  ],
+  "why_it_exists": "Only a platform can remain product-agnostic and enforce shared concerns without bias. Decentralizing platform responsibilities to products leads to unnecessary constraints and brittle architecture.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion_cloud_platform_services",
+      "context": "This constraint ensures that platform concerns are handled centrally and not by individual products."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:platform_governance_enforcement",
+      "context": "The constraint prevents decentralization of governance enforcement, ensuring it remains a platform responsibility."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:problem:single_product_platform_bias",
+      "context": "Enforcing this constraint enables solving the problem of platform bias by keeping platform concerns centralized."
+    }
+  ],
+  "source_document": "chunk_18_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:constraint:smartsync_astra_non_decisions",
+  "entity_type": "constraint",
+  "name": "SmartSync Astra Non-Decisions Constraint",
+  "aliases": [
+    "SmartSync Astra Non-Decisions"
+  ],
+  "description": "The SmartSync Astra Non-Decisions Constraint documents explicit non-decisions for SmartSync Astra, serving as intentional safeguards. The product does not provide AI-based recommendations, dynamically optimize workflows, infer clinician intent, hide failures, bypass Orion governance, prioritize speed over safety, or collapse product and platform logic. These boundaries are set to maintain safety, transparency, and governance compliance, preventing unvalidated automation and ensuring clear separation between product and platform logic.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "non_goal",
+  "what_is_prevented": [
+    "Does NOT provide AI-based recommendations",
+    "Does NOT optimize workflows dynamically",
+    "Does NOT infer clinician intent",
+    "Does NOT hide failures",
+    "Does NOT bypass Orion governance",
+    "Does NOT prioritize speed over safety",
+    "Does NOT collapse product and platform logic"
+  ],
+  "why_it_exists": "These non-decisions are intentional safeguards to ensure safety, transparency, and adherence to governance. They prevent the introduction of unvalidated automation and maintain clear separation between product and platform logic.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "Explicit non-decisions restrict the product's features and automation scope."
+    }
+  ],
+  "source_document": "chunk 16, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

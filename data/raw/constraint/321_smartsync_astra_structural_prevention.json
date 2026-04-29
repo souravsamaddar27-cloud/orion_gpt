@@ -1,0 +1,35 @@
+{
+  "entity_id": "orion:constraint:smartsync_astra_structural_prevention",
+  "entity_type": "constraint",
+  "name": "SmartSync Astra Structural Prevention",
+  "aliases": [],
+  "description": "This constraint defines structural prevention mechanisms within SmartSync Astra, categorically blocking UI-driven security logic, unauthorized device access, cloud-only enforcement of safety, implicit trust relationships, silent audit gaps, and cross-session privilege carryover. These behaviors are not merely discouraged but are made impossible by design, ensuring the product cannot be misused or misinterpreted in these ways. The constraint enforces strict boundaries to maintain clinical trust and prevent over-promising or hallucinated features.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow UI-driven security logic",
+    "does NOT permit device access without authorization",
+    "does NOT support cloud-only enforcement of safety",
+    "does NOT enable implicit trust relationships",
+    "does NOT tolerate silent audit gaps",
+    "does NOT allow cross-session privilege carryover"
+  ],
+  "why_it_exists": "The constraint exists to ensure that SmartSync Astra cannot be misused for insecure behaviors or speculative capabilities. It enforces strict boundaries to maintain clinical trust and prevent over-promising or hallucinated features.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "This constraint defines the structural boundaries and exclusions for SmartSync Astra."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:orion_gpt_anti_hallucination_guardrail",
+      "context": "This constraint focuses on structural prevention, while the other addresses speculative claims."
+    }
+  ],
+  "source_document": "chunk 5, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

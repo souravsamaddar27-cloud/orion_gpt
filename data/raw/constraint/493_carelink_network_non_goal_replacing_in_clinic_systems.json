@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:carelink_network_non_goal_replacing_in_clinic_systems",
+  "entity_type": "constraint",
+  "name": "CareLink Network Non-Goal: Replacing In-Clinic Systems",
+  "aliases": [],
+  "description": "CareLink Network is designed to complement, not replace, existing in-clinic tools. It does not subsume SmartSync Astra or merge real-time workflows, and avoids cross-product shortcut assumptions. This constraint preserves distinct clinical roles and boundaries, preventing workflow overlap and confusion.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "non_goal",
+  "what_is_prevented": [
+    "does NOT attempt to subsume SmartSync Astra",
+    "does NOT merge real-time workflows",
+    "does NOT assume cross-product shortcuts"
+  ],
+  "why_it_exists": "To preserve the distinct clinical roles of CareLink Network and in-clinic systems, preventing overlap and confusion in workflow responsibilities.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_network",
+      "context": "CareLink Network must not replace in-clinic systems or merge real-time workflows."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "CareLink Network complements but does not replace SmartSync Astra."
+    }
+  ],
+  "source_document": "chunk 7, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

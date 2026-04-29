@@ -1,0 +1,43 @@
+{
+  "entity_id": "orion:component:implanted_device_transmission_domain",
+  "entity_type": "component",
+  "name": "Implanted Device and Transmission Domain",
+  "aliases": [
+    "Implanted Device Transmission Domain"
+  ],
+  "description": "The Implanted Device and Transmission Domain is an architectural component responsible for handling remote data transmission from implanted medical devices. It operates externally and is uncontrolled by the platform, with transmissions occurring without clinician supervision and timing dependent on patient activity. Payloads may be partial or repeated, and transmission protocols are constrained by device limitations and independent safety certification. The domain does not enforce clinician oversight and is designed for compatibility with regulatory requirements.",
+  "owner": "orion:product:carelink_network",
+  "responsibilities": [
+    "Handles remote data transmission from implanted devices",
+    "Manages patient-dependent timing of transmissions",
+    "Supports partial and repeated payloads",
+    "Operates under independent safety certification"
+  ],
+  "non_responsibilities": [
+    "Does NOT supervise transmissions with clinicians",
+    "Does NOT control device safety certification",
+    "Does NOT guarantee complete payloads"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:transmission_protocols_constrained",
+      "context": "Implanted Device and Transmission Domain must comply with constrained transmission protocols for safety and certification."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:clinician_presence_not_assumed",
+      "context": "Implanted Device and Transmission Domain enforces the boundary that clinician presence is not assumed during transmission."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:product:carelink_network",
+      "context": "Implanted Device and Transmission Domain enables CareLink Network to receive asynchronous device data."
+    }
+  ],
+  "source_document": "chunk 9, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

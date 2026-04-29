@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:capability:enterprise_integration_domain",
+  "entity_type": "capability",
+  "name": "Enterprise Integration Domain",
+  "aliases": [
+    "Governed Connectivity"
+  ],
+  "description": "Enterprise Integration Domain is a platform capability that supports controlled data exchange between products and enterprise systems. It enforces governance, contract-based integrations, data normalization, and filtering, while isolating products from external failures. Direct device-to-enterprise coupling and uncontrolled data flows are explicitly prevented, ensuring that real-time dependencies on enterprise systems do not occur. The capability is limited to governed, contract-based interfaces.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibility_class": "Facilitates secure and governed connectivity between platform products and enterprise systems.",
+  "what_it_owns": [
+    "Contract-based integrations",
+    "Data normalization and filtering",
+    "Governance enforcement",
+    "Isolation from external failures",
+    "Versioned interface management"
+  ],
+  "what_it_does_not_own": [
+    "Direct device-to-enterprise coupling",
+    "Uncontrolled data flows",
+    "Real-time dependency on enterprise systems"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:cross_domain_coordination_patterns",
+      "context": "Enterprise Integration Domain relies on cross-domain coordination patterns to manage safe and predictable interactions between edge and enterprise systems."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:trust_and_control_boundaries",
+      "context": "Enterprise Integration Domain enforces trust and control boundaries by preventing uncontrolled cross-domain interactions."
+    }
+  ],
+  "source_document": "chunk_15_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

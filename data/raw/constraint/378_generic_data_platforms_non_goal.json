@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:generic_data_platforms_non_goal",
+  "entity_type": "constraint",
+  "name": "Generic Data Platforms Non-Goal",
+  "aliases": [],
+  "description": "Generic data platforms are explicitly excluded from solving remote monitoring and ingestion challenges for CareLink Network. This constraint prevents reliance on ad-hoc cloud storage or generic platforms for clinically relevant device data outside the clinic. Only Orion-governed, product-specific solutions are permitted, ensuring safety and compliance boundaries are maintained.",
+  "owner": "orion:product:carelink_network_remote_monitoring_services",
+  "constraint_type": "non_goal",
+  "what_is_prevented": [
+    "does NOT use generic data platforms for remote device data ingestion",
+    "does NOT rely on ad-hoc cloud storage for clinical device data",
+    "does NOT solve problems with in-clinic systems"
+  ],
+  "why_it_exists": "Remote monitoring requires product-specific, governed solutions due to unique data semantics, safety, and failure models. Generic platforms cannot address these requirements.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_network_remote_monitoring_services",
+      "context": "The constraint prevents CareLink Network Remote Monitoring Services from using generic data platforms for remote device data ingestion."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "Generic Data Platforms Non-Goal contrasts with SmartSync Astra, which operates in-clinic and is not subject to this constraint."
+    }
+  ],
+  "source_document": "chunk 3, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

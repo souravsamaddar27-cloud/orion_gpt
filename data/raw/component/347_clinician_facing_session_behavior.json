@@ -1,0 +1,34 @@
+{
+  "entity_id": "orion:component:clinician_facing_session_behavior",
+  "entity_type": "component",
+  "name": "Clinician-Facing Session Behavior",
+  "aliases": [],
+  "description": "Clinician-Facing Session Behavior is a SmartSync Astra component that manages session workflows and user experience for clinicians. It orchestrates device interactions and ensures usability during clinical sessions. The component does not own platform-level authorization or policy enforcement, maintaining clear separation from platform logic.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Manage session workflows for clinicians",
+    "Orchestrate device interactions",
+    "Ensure clinical usability"
+  ],
+  "non_responsibilities": [
+    "Does not own platform-level authorization",
+    "Does not enforce platform policy"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:platform_product_boundary",
+      "context": "Clinician-Facing Session Behavior depends on Platform-Product Boundary to avoid platform-level authorization and policy enforcement."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:component:edge_anchored_safety_enforcement",
+      "context": "Clinician-Facing Session Behavior enables Edge-Anchored Safety Enforcement by providing session context and device orchestration."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

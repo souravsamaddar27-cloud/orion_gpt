@@ -14,12 +14,12 @@ from __future__ import annotations
 from core.topic_memory import extract_topic
 
 
-def enrich(query: str, topic: str | None) -> str:
+def enrich(query: str, topic: str | None, fallback_topic: str | None = None) -> str:
     """
     Return the query, optionally prepended with the current topic.
 
     Rules:
-        1. No topic in memory     -> return query unchanged.
+        1. No topic in memory     -> try fallback_topic, else return query unchanged.
         2. Query self-identifies  -> return query unchanged.
            (extract_topic(query) is not None)
         3. Otherwise              -> return f"{topic}: {query}".
@@ -31,10 +31,11 @@ def enrich(query: str, topic: str | None) -> str:
     if not q:
         return q
 
-    if not topic:
-        return q
-
     if extract_topic(q) is not None:
         return q
 
-    return f"{topic}: {q}"
+    effective_topic = topic or fallback_topic
+    if not effective_topic:
+        return q
+
+    return f"{effective_topic}: {q}"

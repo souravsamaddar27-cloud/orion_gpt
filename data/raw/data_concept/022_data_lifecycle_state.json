@@ -1,0 +1,73 @@
+{
+  "entity_id": "orion:data_concept:data_lifecycle_state",
+  "entity_type": "data_concept",
+  "name": "Data Lifecycle State",
+  "aliases": [],
+  "description": "Data Lifecycle State models the explicit progression of each data element within the CareLink Network, covering states such as Generated, Transmitted, Received, Validated, Normalized, Persisted, Accessible, Archived, and Disposed. No state is skipped or implicit, ensuring deterministic handling and traceability. This concept enforces strict boundaries for data processing and auditability, preventing ambiguity in lifecycle transitions.",
+  "concept_type": "lifecycle_state",
+  "represents": "The lifecycle progression of a data element from creation to disposal within the CareLink Network.",
+  "lifecycle_states": [
+    "transient",
+    "session-bound",
+    "persisted",
+    "Transient",
+    "Session-bound",
+    "Persisted",
+    "Archived",
+    "Disposed",
+    "Generated",
+    "Transmitted",
+    "Received",
+    "Validated",
+    "Normalized",
+    "Accessible"
+  ],
+  "relationships": [
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:data_concept:lifecycle_state",
+      "context": "Data Lifecycle State covers a subset of the broader Lifecycle State, focusing on operational stages rather than compliance endpoints."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:orion_platform",
+      "context": "Data Lifecycle State is defined and enforced within the Orion Platform."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:configuration_snapshot",
+      "context": "Data Lifecycle State constrains Configuration Snapshot by enforcing session-bound and archival stages."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:failure_event",
+      "context": "Data Lifecycle State constrains Failure Event by governing its persistence and disposal."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:data_concept:lifecycle_metadata",
+      "context": "Data Lifecycle State relies on Lifecycle Metadata to track transitions and ensure auditability."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_network",
+      "context": "Data Lifecycle State enforces explicit lifecycle transitions within CareLink Network."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:data_lifecycle_anti_patterns_explicitly_prevented",
+      "context": "Data Lifecycle State prevents implicit transitions and silent mutations as defined by this constraint."
+    }
+  ],
+  "source_document": "chunk 17, chunk 7, chunk 8, pages 0–0",
+  "confidence": 0.95,
+  "owner": "orion:product:carelink_network",
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T04:17:45+00:00",
+  "data_constraints": [
+    "No implicit transitions exist",
+    "No state is skipped",
+    "No state is implicit"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "entity_id": "orion:constraint:orion_platform_workflow_boundary",
+  "entity_type": "constraint",
+  "name": "Orion Platform Workflow Boundary",
+  "aliases": [],
+  "description": "This constraint enforces that no meaningful action occurs outside a defined workflow within SmartSync Astra. All workflows must comply with Orion platform constraints, preventing bypass or circumvention. The application cannot execute actions outside explicit, session-anchored workflows, ensuring safety, auditability, and compliance.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow actions outside explicit workflows",
+    "does NOT permit workflow bypass of Orion constraints"
+  ],
+  "why_it_exists": "The constraint ensures safety, auditability, and compliance by restricting all actions to defined workflows and enforcing platform-level boundaries.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:workflow:clinician_authentication_and_product_entry_workflow",
+      "context": "This constraint limits the workflow to operate within Orion platform boundaries."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:workflow:session_initiation_workflow_in_clinic",
+      "context": "This constraint limits the workflow to operate within Orion platform boundaries."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_smartsync_azure_astra_application",
+      "context": "This constraint restricts the application to operate only within defined workflows."
+    }
+  ],
+  "source_document": "chunk_0_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

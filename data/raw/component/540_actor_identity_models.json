@@ -1,0 +1,28 @@
+{
+  "entity_id": "orion:component:actor_identity_models",
+  "entity_type": "component",
+  "name": "Actor Identity Models",
+  "aliases": [],
+  "description": "Actor Identity Models are components within the Identity And Authentication Services Domain that represent human, system, and service identities. They provide structured modeling of actors in the Orion platform, ensuring global consistency and revocability. These models do not handle authorization or UI-level identity handling, focusing solely on actor representation and integrity.",
+  "owner": "orion:capability:identity_authentication_services_domain",
+  "responsibilities": [
+    "Model human, system, and service identities",
+    "Enable global consistency of actor representation"
+  ],
+  "non_responsibilities": [
+    "Authorization decisions",
+    "UI-level identity handling"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:component:authentication_mechanisms",
+      "context": "Actor Identity Models depend on Authentication Mechanisms to verify modeled identities."
+    }
+  ],
+  "source_document": "chunk 0, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.778,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

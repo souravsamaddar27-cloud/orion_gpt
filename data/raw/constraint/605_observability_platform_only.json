@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:constraint:observability_platform_only",
+  "entity_type": "constraint",
+  "name": "Observability Platform Only",
+  "aliases": [],
+  "description": "This constraint prohibits products from creating isolated monitoring silos, hiding failures from platform visibility, or conflating observability with audit. Observability is strictly a platform concern, ensuring consistent health monitoring and transparency. It enforces centralized visibility and prevents fragmentation, maintaining reliability and actionable system health insights.",
+  "owner": "orion:product:platform",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT build isolated monitoring silos",
+    "does NOT hide failures from platform visibility",
+    "does NOT conflate observability with audit"
+  ],
+  "why_it_exists": "Centralized observability ensures system health is visible and actionable. Isolated monitoring would fragment visibility and reduce reliability.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:observability_services",
+      "context": "Defines boundaries for observability capability, preventing siloed monitoring."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:component:smartsync_astra_session_management",
+      "context": "Ensures session management does not implement isolated monitoring or audit."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:component:carelink_network_session_authorization",
+      "context": "Prevents session authorization from conflating observability and audit."
+    }
+  ],
+  "source_document": "chunk 13, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

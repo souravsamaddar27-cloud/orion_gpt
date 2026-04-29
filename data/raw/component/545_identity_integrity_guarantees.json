@@ -1,0 +1,41 @@
+{
+  "entity_id": "orion:component:identity_integrity_guarantees",
+  "entity_type": "component",
+  "name": "Identity Integrity Guarantees",
+  "aliases": [
+    "Identity Integrity",
+    "Identity Consistency"
+  ],
+  "description": "Identity Integrity Guarantees are components within the Identity & Authentication Services Domain that ensure the correctness and consistency of identity information across Orion. They provide mechanisms to detect and prevent identity tampering or inconsistency, maintaining trust boundaries and supporting unified governance. These guarantees do not handle authorization decisions or product roles, focusing solely on identity data integrity and reliability.",
+  "owner": "orion:capability:identity_authentication_services_domain",
+  "responsibilities": [
+    "Ensure correctness and consistency of identity information",
+    "Detect and prevent identity tampering"
+  ],
+  "non_responsibilities": [
+    "Authorization decisions",
+    "Product roles or permissions"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:global_consistent_revocable_identity_constraint",
+      "context": "Identity Integrity Guarantees depend on the Global Consistent Revocable Identity Constraint to enforce platform-wide identity consistency."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:capability:authorization_and_policy_enforcement_domain",
+      "context": "Identity Integrity Guarantees use the Authorization and Policy Enforcement Domain to validate identity-related policy enforcement."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:session_semantics_and_context_domain",
+      "context": "Identity Integrity Guarantees depend on Session Semantics and Context Domain to maintain session-based identity consistency."
+    }
+  ],
+  "source_document": "chunk 0, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

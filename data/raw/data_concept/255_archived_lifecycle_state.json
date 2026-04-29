@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:data_concept:archived_lifecycle_state",
+  "entity_type": "data_concept",
+  "name": "Archived Lifecycle State",
+  "aliases": [],
+  "description": "Archived Lifecycle State represents data retained according to organizational or regulatory policy in SmartSync Astra. This state ensures compliance with retention requirements and prevents premature deletion. Data must be explicitly transitioned into or out of this state, supporting traceability and auditability.",
+  "concept_type": "lifecycle_state",
+  "represents": "A data entity retained per organizational or regulatory policy.",
+  "owner": "orion:product:smartsync_astra",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:no_implicit_transitions",
+      "context": "Archived state is governed by the constraint preventing implicit transitions."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:data_concept:persisted_lifecycle_state",
+      "context": "Archived state differs from persisted state in retention policy and transition requirements."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:data_concept:disposed_lifecycle_state",
+      "context": "Archived state differs from disposed state in recoverability and retention duration."
+    }
+  ],
+  "source_document": "chunk 9, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:auditability_invariant",
+  "entity_type": "constraint",
+  "name": "Auditability Invariant",
+  "aliases": [
+    "Audit Constraint"
+  ],
+  "description": "Auditability Invariant is an architectural constraint requiring that only auditable actions are permitted. It ensures all system actions are explainable and traceable, preventing unrecorded or opaque operations. The boundary prohibits any action lacking audit capability, maintaining compliance and integrity guarantees.",
+  "owner": "orion:capability:audit_compliance_logging_domain",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow actions that cannot be audited"
+  ],
+  "why_it_exists": "This constraint exists to ensure all actions are explainable and traceable for compliance and integrity. It prevents unrecorded operations that could undermine audit guarantees.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:audit_compliance_logging_domain",
+      "context": "Enforces that only auditable actions are permitted within the domain."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:configuration_policy_management_domain",
+      "context": "Ensures configuration changes are auditable and traceable."
+    }
+  ],
+  "source_document": "chunk_2_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

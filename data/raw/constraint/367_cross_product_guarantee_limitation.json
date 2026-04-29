@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:constraint:cross_product_guarantee_limitation",
+  "entity_type": "constraint",
+  "name": "Cross-Product Guarantee Limitation",
+  "aliases": [
+    "No Universal Guarantee Constraint"
+  ],
+  "description": "This constraint clarifies that neither the CareLink SmartSync Azure Astra Application nor the Orion platform provide cross-product guarantees. Each product must be independently evaluated for safety and platform compliance, and assumptions of universal safety or platform behavior are explicitly prevented. The limitation exists to avoid hallucinating guarantees that do not explicitly exist across products, maintaining strict product-specific boundaries and preventing overgeneralization.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT provide cross-product guarantees",
+    "does NOT allow assumptions of universal safety or platform behavior"
+  ],
+  "why_it_exists": "This limitation exists to ensure that guarantees are not incorrectly assumed to apply across all products, maintaining product-specific boundaries.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_smartsync_azure_astra_application",
+      "context": "Prevents assumptions that the application provides guarantees for other Orion products."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:reference_not_universal_template_constraint",
+      "context": "Highlights the difference between referencing for safety and providing universal guarantees."
+    }
+  ],
+  "source_document": "chunk 15, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

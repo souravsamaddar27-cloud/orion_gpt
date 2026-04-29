@@ -33,6 +33,16 @@ class TopicMemory:
     turn_count: int = 0
     last_intent: str | None = None
     source: str = "none"   # "explicit" | "inherited" | "none"
+    topic_history: tuple[str, ...] = ()  # newest-first, capped at TOPIC_HISTORY_SIZE
+
+    @property
+    def previous_topic(self) -> str | None:
+        """The topic before the current one, or None."""
+        return self.topic_history[1] if len(self.topic_history) > 1 else None
+
+    @property
+    def has_topic_history(self) -> bool:
+        return len(self.topic_history) > 1
 
     def update(
         self,
@@ -42,11 +52,23 @@ class TopicMemory:
         source: str,
     ) -> "TopicMemory":
         """Return a new TopicMemory reflecting the current turn."""
+        # Build updated topic history stack
+        if topic is not None:
+            # Don't push consecutive duplicates
+            if not self.topic_history or self.topic_history[0] != topic:
+                new_history = (topic,) + self.topic_history
+                new_history = new_history[: settings.TOPIC_HISTORY_SIZE]
+            else:
+                new_history = self.topic_history
+        else:
+            new_history = self.topic_history
+
         return TopicMemory(
             current_topic=topic,
             turn_count=self.turn_count + 1 if topic == self.current_topic else 1,
             last_intent=intent,
             source=source,
+            topic_history=new_history,
         )
 
     def reset(self) -> "TopicMemory":
@@ -90,8 +112,48 @@ class ConversationWindow:
         """Snapshot of the current window, oldest first."""
         return list(self._buf)
 
+    def recent_turns(self, n: int | None = None) -> list[Turn]:
+        """Return the *n* most-recent turns (default: CONVERSATION_WINDOW_SUMMARY_AFTER)."""
+        count = n if n is not None else settings.CONVERSATION_WINDOW_SUMMARY_AFTER
+        all_turns = list(self._buf)
+        return all_turns[-count:] if len(all_turns) > count else all_turns
+
+    def summary_turns(self, n: int | None = None) -> list[Turn]:
+        """Return the older turns that fall outside the recent window."""
+        count = n if n is not None else settings.CONVERSATION_WINDOW_SUMMARY_AFTER
+        all_turns = list(self._buf)
+        return all_turns[:-count] if len(all_turns) > count else []
+
     def __len__(self) -> int:
         return len(self._buf)
+
+
+# ---------------------------------------------------------------------------
+# Turn filtering
+# ---------------------------------------------------------------------------
+
+def filter_turns(
+    turns: list[Turn],
+    topic: str | None,
+    keep_recent: int = 2,
+) -> list[Turn]:
+    """Return turns relevant to *topic*, always keeping the last *keep_recent*.
+
+    A turn is relevant when the user query contains the topic keyword
+    (case-insensitive). If topic is ``None``, all turns are returned.
+    """
+    if topic is None or not turns:
+        return turns
+
+    n = len(turns)
+    recent_start = max(n - keep_recent, 0)
+    topic_lower = topic.lower()
+
+    result: list[Turn] = []
+    for i, turn in enumerate(turns):
+        if i >= recent_start or topic_lower in turn.user.lower():
+            result.append(turn)
+    return result
 
 
 # ---------------------------------------------------------------------------

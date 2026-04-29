@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:safety_first_behavior",
+  "entity_type": "constraint",
+  "name": "Safety-First Behavior",
+  "aliases": [],
+  "description": "This constraint enforces that safety is prioritized above availability and convenience in Orion. Failures must default to safe states, and workflows halt in cases of ambiguity. User frustration and partial functionality loss are accepted to preserve safety, which restricts recovery paths and workflow continuation when risk is present.",
+  "owner": "orion:product:orion",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT prioritize availability over safety",
+    "does NOT allow ambiguous workflow continuation",
+    "does NOT permit unsafe recovery paths"
+  ],
+  "why_it_exists": "Safety is prioritized to prevent harm or unacceptable risk, even at the cost of user experience or system availability.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:optimizing_for_developer_convenience",
+      "context": "Safety-first behavior constrains developer convenience by enforcing strict guardrails and explicitness."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:latency_and_real_time_limits",
+      "context": "Safety requirements constrain real-time limits by mandating safe defaults and halting workflows in ambiguous states."
+    }
+  ],
+  "source_document": "chunk 24, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

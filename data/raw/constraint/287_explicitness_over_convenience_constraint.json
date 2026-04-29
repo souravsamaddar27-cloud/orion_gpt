@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:explicitness_over_convenience_constraint",
+  "entity_type": "constraint",
+  "name": "Explicitness Over Convenience Constraint",
+  "aliases": [],
+  "description": "The Explicitness Over Convenience Constraint mandates that the CareLink SmartSync Azure Astra Application favors explicit, well-defined actions over user convenience. The system prohibits implicit or ambiguous operations, requiring users to follow clear, auditable steps. This boundary prevents features that could introduce ambiguity or reduce traceability, supporting regulatory defensibility and minimizing risk from unsafe automation.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow implicit or ambiguous user actions",
+    "does NOT support convenience features that reduce auditability"
+  ],
+  "why_it_exists": "The constraint ensures that all clinical actions are explicit and traceable, supporting regulatory defensibility and reducing the risk of unsafe automation.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_smartsync_azure_astra_application",
+      "context": "Explicitness requirements restrict convenience features."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:constraint:safety_over_speed_constraint",
+      "context": "Explicitness prioritization is distinct from safety prioritization, though both restrict convenience."
+    }
+  ],
+  "source_document": "chunk 17, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

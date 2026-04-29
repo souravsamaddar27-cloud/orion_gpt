@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:decision:strong_separation_between_platform_and_application_logic",
+  "entity_type": "decision",
+  "name": "Strong Separation Between Platform and Application Logic",
+  "aliases": [
+    "Platform-Application Separation"
+  ],
+  "description": "This decision enforces a strict separation between platform and application responsibilities within Orion, ensuring that platform evolution does not destabilize products. The separation protects safety-critical mechanisms and encourages clean architectural boundaries, but may require additional coordination and discipline. Blending platform and application logic is not permitted, reducing coupling and change blast radius.",
+  "owner": "orion:product:orion",
+  "decision_statement": "Strictly separate platform responsibilities from application responsibilities.",
+  "rationale": [
+    "Allows platform evolution without destabilizing products",
+    "Protects safety-critical mechanisms",
+    "Encourages clean architectural boundaries",
+    "Reduces change blast radius",
+    "Supports multiple applications with shared infrastructure"
+  ],
+  "tradeoffs_accepted": [],
+  "alternatives_rejected": [],
+  "relationships": [
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:decision:clean_architectural_boundaries",
+      "context": "This decision is closely related to, but distinct from, clean architectural boundaries."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:decision:centralized_identity_and_authorization",
+      "context": "Separation depends on centralized identity and authorization for consistent boundaries."
+    }
+  ],
+  "source_document": "chunk 11, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

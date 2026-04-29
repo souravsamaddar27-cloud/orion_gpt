@@ -1,0 +1,48 @@
+{
+  "entity_id": "orion:problem:session_based_clinical_workflows_at_scale",
+  "entity_type": "problem",
+  "name": "Session-Based Clinical Workflows At Scale",
+  "aliases": [
+    "Session-Based Workflows",
+    "Clinical Session Management"
+  ],
+  "description": "Session-Based Clinical Workflows At Scale concerns the need to treat clinical interactions as bounded sessions rather than ad-hoc actions. Legacy systems often lack explicit session models, and session state may span multiple components, making explicit termination and correct data retention difficult. Scaling session-based workflows increases complexity and requires strict lifecycle enforcement, constrained by the need for safe concurrent sessions and reliable traceability.",
+  "owner": "orion:product:smartsync_astra",
+  "why_hard": [
+    "Legacy systems often lack explicit session models",
+    "Session state spans multiple components",
+    "Session termination must be explicit",
+    "Session data must be retained correctly",
+    "Scaling sessions increases complexity"
+  ],
+  "consequences_without": [
+    "Session data may be lost or corrupted",
+    "Actions may be performed outside of proper context",
+    "Traceability and reasoning are impaired",
+    "Concurrent sessions may interfere unsafely"
+  ],
+  "how_solved": [
+    "Makes sessions explicit and mandatory",
+    "Binds devices, clinicians, and actions",
+    "Enforces session lifecycle rules",
+    "Supports concurrent sessions safely",
+    "Improves traceability and reasoning"
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "Session-based workflow scaling increases complexity and constrains SmartSync Astra's session management."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:problem:connectivity_and_edge_failure_handling",
+      "context": "Session-based workflows require strict lifecycle enforcement, while connectivity failures are unpredictable."
+    }
+  ],
+  "source_document": "chunk 9, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

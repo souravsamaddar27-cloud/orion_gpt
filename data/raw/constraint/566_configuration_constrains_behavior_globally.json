@@ -1,0 +1,30 @@
+{
+  "entity_id": "orion:constraint:configuration_constrains_behavior_globally",
+  "entity_type": "constraint",
+  "name": "Configuration Constrains Behavior Globally",
+  "aliases": [],
+  "description": "This constraint ensures that configuration settings within Orion Cloud Platform Services apply globally across all domains. It enforces consistent platform-wide rules and prevents domain-specific configuration overrides. The constraint maintains global consistency and prevents fragmentation of platform behavior.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow domain-specific configuration overrides"
+  ],
+  "why_it_exists": "This boundary ensures global consistency and prevents fragmentation of platform behavior.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:orion_cloud_platform_services",
+      "context": "Configuration enforces global behavioral constraints across all domains."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:observability_spans_all_domains",
+      "context": "Global configuration supports consistent observability across domains."
+    }
+  ],
+  "source_document": "chunk 4, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

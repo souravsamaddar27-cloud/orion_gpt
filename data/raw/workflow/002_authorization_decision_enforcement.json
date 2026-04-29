@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:workflow:authorization_decision_enforcement",
+  "entity_type": "workflow",
+  "name": "Authorization Decision Enforcement Workflow",
+  "aliases": [
+    "Authorization Enforcement",
+    "Policy Enforcement Workflow"
+  ],
+  "description": "The Authorization Decision Enforcement Workflow evaluates requested actions against authorization policies, considering contextual attributes such as role, session, and environment. It renders allow or deny decisions, enforces outcomes before action execution, and records decisions for auditability. If policy evaluation fails or context is ambiguous or missing, the action is denied and not executed, ensuring strict adherence to authorization boundaries.",
+  "owner": "orion:product:orion_platform",
+  "trigger": "A requested action is initiated that requires authorization.",
+  "steps": [
+    "The requested action is evaluated against authorization policies.",
+    "Contextual attributes (role, session, environment) are considered.",
+    "A decision is rendered (allow or deny).",
+    "The decision is enforced before action execution.",
+    "Authorization decisions are recorded."
+  ],
+  "completion_condition": "Action is either permitted and executed or denied.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:policy_evaluation_failure_denial",
+      "context": "Authorization enforcement is constrained by policy evaluation failure denial, which prevents actions when policy evaluation fails."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:workflow:session_initialization_workflow",
+      "context": "Authorization enforcement uses session initialization to validate session context for authorization decisions."
+    }
+  ],
+  "source_document": "chunk 1, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

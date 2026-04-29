@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:rapid_experimentation_at_platform_level",
+  "entity_type": "constraint",
+  "name": "Rapid Experimentation at Platform Level",
+  "aliases": [],
+  "description": "This constraint clarifies that Orion's platform is not intended for fast experimentation. Platform changes are deliberate, with experiments confined to the application level. Platform stability and safety are prioritized, feature flags are tightly governed, and rollbacks must be safe, limiting the speed and scope of change.",
+  "owner": "orion:product:orion",
+  "constraint_type": "non_goal",
+  "what_is_prevented": [
+    "does NOT allow rapid or ad hoc experimentation at the platform level",
+    "does NOT permit uncontrolled feature flag usage",
+    "does NOT prioritize speed over stability"
+  ],
+  "why_it_exists": "Platform stability and safety are prioritized over rapid change. Experimentation is intentionally limited to maintain reliability.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:optimizing_for_developer_convenience",
+      "context": "Rapid experimentation constraints limit developer convenience by enforcing deliberate platform changes and strict feature flag governance."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:backward_compatibility",
+      "context": "Rapid experimentation is constrained by backward compatibility requirements, which slow platform change."
+    }
+  ],
+  "source_document": "chunk 25, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

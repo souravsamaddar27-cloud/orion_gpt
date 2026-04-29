@@ -1,0 +1,30 @@
+{
+  "entity_id": "orion:capability:session_services",
+  "entity_type": "capability",
+  "name": "Session Services",
+  "aliases": [],
+  "description": "Session Services manage platform-defined session context and invariants for products, requiring products to accept and bind session information correctly. Products may use sessions strictly or lightly but must respect session invariants and never redefine session meaning. The capability prevents creation of incompatible session models, ignoring session invalidation, or reinterpreting session scope, ensuring consistent session semantics and security across products.",
+  "owner": "orion:product:platform",
+  "responsibility_class": "Manages session context and invariants for products.",
+  "what_it_owns": [
+    "Platform session definition",
+    "Session invariants enforcement"
+  ],
+  "what_it_does_not_own": [
+    "Incompatible session model creation",
+    "Session invalidation ignoring",
+    "Session scope reinterpretation"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:constraint:product_session_consumption_constraint",
+      "context": "Session Services enable enforcement of the product session consumption constraint."
+    }
+  ],
+  "source_document": "chunk 11, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.778,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:no_guest_or_anonymous_modes",
+  "entity_type": "constraint",
+  "name": "No Guest Or Anonymous Modes",
+  "aliases": [],
+  "description": "This constraint prohibits guest or anonymous modes in SmartSync Astra, requiring explicit identification for all users. It prevents bypassing identity requirements, limits unauthorized access, and enforces accountability. The system cannot operate without established user identity, maintaining auditability and access control.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow guest mode",
+    "does NOT allow anonymous mode"
+  ],
+  "why_it_exists": "Explicit identification is required for all users to maintain security and traceability. Allowing guest or anonymous modes would undermine auditability and access control.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "This constraint ensures SmartSync Astra cannot operate in guest or anonymous modes, enforcing user identification."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:identity_enforcement_constraint",
+      "context": "No guest or anonymous modes is a specific aspect of the broader identity enforcement constraint."
+    }
+  ],
+  "source_document": "chunk 1, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

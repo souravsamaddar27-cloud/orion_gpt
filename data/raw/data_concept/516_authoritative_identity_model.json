@@ -1,0 +1,35 @@
+{
+  "entity_id": "orion:data_concept:authoritative_identity_model",
+  "entity_type": "data_concept",
+  "name": "Authoritative Identity Model",
+  "aliases": [
+    "Central Identity Model",
+    "Global Identity Source"
+  ],
+  "description": "The Authoritative Identity Model is a centralized data entity representing the definitive source of identity and authentication for all products within the Orion platform. It ensures consistent role interpretation, immediate revocation, and reliable auditability. The model is strictly owned by the platform and cannot be managed by individual products, maintaining global consistency and regulatory compliance.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "concept_type": "entity",
+  "represents": "A single, authoritative source of identity and authentication for all platform products.",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:orion_cloud_platform_services",
+      "context": "The Authoritative Identity Model depends on the platform for centralized management and enforcement."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:problem:fragmentation_of_identity_across_products",
+      "context": "The model enables solving identity fragmentation by providing a single source of truth."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:product_level_identity_is_local_and_brittle",
+      "context": "The model constrains local identity management, enforcing platform-level ownership."
+    }
+  ],
+  "source_document": "chunk 13, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:component:idempotent_processing",
+  "entity_type": "component",
+  "name": "Idempotent Processing",
+  "aliases": [],
+  "description": "Idempotent Processing is a module within CareLink Network that ensures duplicate device data does not result in duplicate meaning or actions. It maintains data integrity in event-driven architectures where retransmissions may occur, using deduplication logic for device transmissions. The component does not handle data normalization or persistence, and is constrained by explicit domain boundaries to prevent uncontrolled propagation.",
+  "owner": "orion:product:carelink_network",
+  "responsibilities": [
+    "Ensures duplicate data does not create duplicate meaning",
+    "Handles deduplication logic for device transmissions"
+  ],
+  "non_responsibilities": [
+    "Does not normalize data",
+    "Does not persist data"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:explicit_domain_boundaries",
+      "context": "Idempotent Processing depends on explicit domain boundaries to prevent uncontrolled cross-domain data propagation."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:workflow:remote_device_data_flow",
+      "context": "Idempotent Processing enables Remote Device Data Flow by ensuring duplicate device data does not result in duplicate actions."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:17:45+00:00"
+}

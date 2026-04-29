@@ -1,0 +1,36 @@
+{
+  "entity_id": "orion:constraint:no_implicit_transitions",
+  "entity_type": "constraint",
+  "name": "No Implicit Transitions",
+  "aliases": [],
+  "description": "The No Implicit Transitions constraint prevents data entities in SmartSync Astra from transitioning between lifecycle states without explicit action. This ensures that state changes such as archiving or disposal are deliberate and traceable, reducing the risk of accidental data loss and supporting compliance requirements.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT allow implicit lifecycle state transitions",
+    "does NOT permit automatic data removal"
+  ],
+  "why_it_exists": "Explicit transitions are required to ensure traceability and prevent accidental data loss.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:persisted_lifecycle_state",
+      "context": "Constraint prevents persisted state from transitioning implicitly."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:archived_lifecycle_state",
+      "context": "Constraint prevents archived state from transitioning implicitly."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:disposed_lifecycle_state",
+      "context": "Constraint prevents disposed state from transitioning implicitly."
+    }
+  ],
+  "source_document": "chunk 9, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.898,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

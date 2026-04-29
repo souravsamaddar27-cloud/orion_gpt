@@ -49,8 +49,11 @@ LLM_TIMEOUT_S: int = 120
 # Memory / conversation context
 # ---------------------------------------------------------------------------
 TOPIC_MEMORY_MAX_TURNS: int = 3               # turns before topic memory is considered stale
-CONVERSATION_WINDOW_SIZE: int = 4             # last N (user, assistant) pairs passed to prompt
+CONVERSATION_WINDOW_SIZE: int = 6             # last N (user, assistant) pairs passed to prompt
+CONVERSATION_WINDOW_SUMMARY_AFTER: int = 4    # turns older than last N are summarised compactly
+MAX_HISTORY_CHARS: int = 2_000                # hard cap for rendered history inside prompt
 TOPIC_STALE_WARN_AFTER: int = 3
+TOPIC_HISTORY_SIZE: int = 3                   # max topics kept in topic stack (newest first)
 
 # ---------------------------------------------------------------------------
 # Intent / routing messages

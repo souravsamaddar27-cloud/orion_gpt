@@ -1,0 +1,29 @@
+{
+  "entity_id": "orion:constraint:policy_evaluation_failure_denial",
+  "entity_type": "constraint",
+  "name": "Policy Evaluation Failure Denial Constraint",
+  "aliases": [
+    "Policy Failure Denial",
+    "Authorization Failure Constraint"
+  ],
+  "description": "The Policy Evaluation Failure Denial Constraint enforces that any failure in policy evaluation results in denial of the requested action. It prevents execution when context is ambiguous or missing, ensuring only actions with clear and validated authorization proceed. This boundary ensures no action is taken without explicit authorization, reducing risk of unauthorized access and enforcing strict policy compliance.",
+  "owner": "orion:product:orion_platform",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "Does not allow action execution if policy evaluation fails.",
+    "Does not permit execution with ambiguous or missing context."
+  ],
+  "why_it_exists": "To ensure that only actions with validated and unambiguous authorization context are executed, reducing risk of unauthorized access.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:workflow:authorization_decision_enforcement",
+      "context": "Policy evaluation failure denial constrains authorization enforcement by preventing actions when policy evaluation fails."
+    }
+  ],
+  "source_document": "chunk 1, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.778,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

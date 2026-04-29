@@ -1,0 +1,36 @@
+{
+  "entity_id": "orion:product:carelink_smartsync",
+  "entity_type": "product",
+  "name": "CareLink SmartSync",
+  "aliases": [
+    "SmartSync"
+  ],
+  "description": "CareLink SmartSync is a tier-1 clinical application within the Orion ecosystem, designed to deliver secure, governed workflows for healthcare environments. It integrates Orion Platform Services for identity, authorization, audit, and governance, but retains its own product-specific workflow logic and compliance boundaries. The application is constrained by the MVP Existence Placeholder Constraint, which prevents deep architectural inference and capability transfer, ensuring strict separation from other Orion-aligned products.",
+  "product_type": "application",
+  "orion_tier": "tier_1",
+  "deployment_model": "cloud",
+  "status": "active",
+  "purpose": "CareLink SmartSync enables secure, governed clinical workflows by leveraging Orion Platform Services for foundational security, while maintaining distinct workflow boundaries and compliance constraints.",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:orion_platform_services",
+      "context": "CareLink SmartSync depends on Orion Platform Services for identity, authorization, audit, and governance."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:mvp_existence_placeholder_constraint",
+      "context": "CareLink SmartSync is constrained by the MVP Existence Placeholder Constraint, limiting deep reasoning and architectural inference."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:carelink_network",
+      "context": "CareLink SmartSync and CareLink Network are distinct applications with separate workflows and constraints."
+    }
+  ],
+  "source_document": "chunk 2, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T05:06:53+00:00"
+}

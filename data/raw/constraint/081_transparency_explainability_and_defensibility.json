@@ -1,0 +1,35 @@
+{
+  "entity_id": "orion:constraint:transparency_explainability_and_defensibility",
+  "entity_type": "constraint",
+  "name": "Transparency, Explainability, and Defensibility",
+  "aliases": [
+    "Transparency Constraint",
+    "Explainability Constraint"
+  ],
+  "description": "Transparency, Explainability, and Defensibility requires all security and compliance behaviors in Orion to be explainable and auditable. The system avoids opaque or 'magic' behavior, ensuring decisions are justified and policies align with documented intent. Explanations must not rely on tribal knowledge, and LLM-generated explanations must match platform reality. This constraint maintains trust and regulatory alignment by preventing unexplained or unjustified actions.",
+  "owner": "orion:product:orion",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow opaque or unexplained security behavior",
+    "does NOT permit explanations that rely on tribal knowledge",
+    "does NOT allow LLM explanations to diverge from platform reality"
+  ],
+  "why_it_exists": "This constraint exists to ensure that all security and compliance decisions are defensible during audits and can be reasoned about, maintaining trust and regulatory alignment.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:hallucination_control_layer_for_llm",
+      "context": "Transparency and explainability constrain the hallucination control layer for LLM to ensure explanations match platform reality."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:deterministic_incident_response_and_recovery",
+      "context": "Transparency and explainability constrain deterministic incident response to ensure actions are auditable."
+    }
+  ],
+  "source_document": "chunk 21, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

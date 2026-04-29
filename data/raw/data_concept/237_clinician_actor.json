@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:data_concept:clinician_actor",
+  "entity_type": "data_concept",
+  "name": "Clinician Actor",
+  "aliases": [],
+  "description": "Clinician Actor models the authenticated human user interacting with SmartSync Astra. It includes identity reference, role and privilege context, and session participation. The entity cannot act outside an active session, and identity must be current and valid. Actions are fully attributable, ensuring traceability and accountability. The boundary is that only authenticated, session-participating clinicians can perform actions.",
+  "owner": "orion:product:smartsync_astra",
+  "concept_type": "entity",
+  "represents": "The authenticated human user interacting with SmartSync Astra.",
+  "key_attributes": [
+    "Identity reference (via Orion)",
+    "Role and privilege context",
+    "Session participation"
+  ],
+  "data_constraints": [
+    "Cannot act outside an active session",
+    "Identity must be current and valid",
+    "Actions are fully attributable"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:data_concept:identity_attributed_data",
+      "context": "Clinician actors enable identity attribution for data and actions."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:problem:safe_failure_handling",
+      "context": "Clinician actors depend on safe failure handling to ensure safety during failures."
+    }
+  ],
+  "source_document": "chunk 6, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

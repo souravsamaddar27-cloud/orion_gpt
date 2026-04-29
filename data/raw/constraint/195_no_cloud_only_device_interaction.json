@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:no_cloud_only_device_interaction",
+  "entity_type": "constraint",
+  "name": "No Cloud-Only Device Interaction",
+  "aliases": [],
+  "description": "This constraint prohibits device interactions that rely solely on cloud connectivity, requiring edge participation for safety and resilience. Device data must always be contextualized and processed at the edge before any cloud involvement. The constraint prevents loss of safety controls in the event of cloud outages and ensures local control is preserved.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "Does NOT allow devices to interact exclusively with the cloud.",
+    "Does NOT permit bypassing edge processing for device data."
+  ],
+  "why_it_exists": "This constraint ensures safety-critical device interactions are not dependent on cloud availability, preserving resilience and local control.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:workflow:data_flow_at_architectural_level",
+      "context": "This constraint ensures device data is processed at the edge before cloud involvement in the workflow."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "The constraint is enforced by the SmartSync Astra product."
+    }
+  ],
+  "source_document": "chunk 16, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

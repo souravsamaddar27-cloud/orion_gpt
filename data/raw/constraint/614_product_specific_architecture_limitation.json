@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:constraint:product_specific_architecture_limitation",
+  "entity_type": "constraint",
+  "name": "Product-Specific Architecture Limitation",
+  "aliases": [],
+  "description": "Product-Specific Architecture Limitation refers to the design of legacy programmer-centric systems for individual products, resulting in isolated solutions with limited cross-product consistency. This constraint hinders scalability and complicates migration to platformized approaches, restricting broader integration and modernization.",
+  "owner": "orion:product:legacy_programmer_centric_systems",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "does NOT enable cross-product architectural consistency",
+    "does NOT scale easily across multiple products"
+  ],
+  "why_it_exists": "Independent optimization by product teams and lack of platform governance led to product-specific architectures, limiting broader integration and scalability.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:legacy_programmer_centric_systems",
+      "context": "Product-Specific Architecture Limitation restricts scalability and integration of legacy programmer-centric systems."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:problem:structural_constraints_of_legacy_systems",
+      "context": "Product-Specific Architecture Limitation is a root cause of structural constraints in legacy systems."
+    }
+  ],
+  "source_document": "chunk 0, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.815,
+  "last_updated": "2026-04-24T05:06:53+00:00"
+}

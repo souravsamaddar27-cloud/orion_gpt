@@ -1,0 +1,38 @@
+{
+  "entity_id": "orion:data_concept:programming_safety_metric",
+  "entity_type": "component",
+  "name": "Programming Safety Metric",
+  "aliases": [],
+  "description": "Programming Safety Metric measures the effectiveness of safety gates in SmartSync Astra by tracking blocked unsafe attempts and rollbacks. These metrics demonstrate correct enforcement and resilience, focusing on safety rather than performance or efficiency.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Track blocked unsafe attempts",
+    "Monitor rollbacks"
+  ],
+  "non_responsibilities": [
+    "Do not indicate performance",
+    "Do not measure efficiency"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:data_concept:directed_relationship_graph",
+      "context": "Programming safety metrics depend on the graph to model action relationships."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:data_concept:session_integrity_metric",
+      "context": "Programming safety metrics differ from session metrics in reliability signals."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:data_concept:device_communication_reliability_metric",
+      "context": "Programming safety metrics differ from device communication metrics in focus and scope."
+    }
+  ],
+  "source_document": "chunk 9, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.898,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

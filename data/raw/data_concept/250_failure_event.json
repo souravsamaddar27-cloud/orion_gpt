@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:data_concept:failure_event",
+  "entity_type": "data_concept",
+  "name": "Failure Event",
+  "aliases": [],
+  "description": "Failure Event models abnormal conditions affecting product behavior, capturing classification, impacted components, severity, and recovery outcome. These events are treated as data for traceability and analysis, and are limited to representing only abnormal conditions, not normal operational states. This ensures focused monitoring and response to failures.",
+  "concept_type": "entity",
+  "represents": "An abnormal condition affecting product behavior.",
+  "key_attributes": [
+    "Failure classification",
+    "Impacted components",
+    "Severity",
+    "Recovery outcome"
+  ],
+  "owner": "orion:data_concept:workflow_state",
+  "relationships": [
+    {
+      "type": "uses",
+      "target_id": "orion:data_concept:audit_event",
+      "context": "Failure Event is recorded as an Audit Event for traceability and compliance."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:data_concept:data_lifecycle_state",
+      "context": "Failure Event depends on Data Lifecycle State to manage persistence and archival of failure records."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

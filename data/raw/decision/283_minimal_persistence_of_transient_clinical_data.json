@@ -1,0 +1,41 @@
+{
+  "entity_id": "orion:decision:minimal_persistence_of_transient_clinical_data",
+  "entity_type": "decision",
+  "name": "Minimal Persistence of Transient Clinical Data",
+  "aliases": [
+    "Transient Data Minimization",
+    "Minimal Data Persistence"
+  ],
+  "description": "This decision directs the system to avoid persisting transient or intermediate clinical data unless strictly required, reducing privacy and compliance risks. The mechanism minimizes data exposure and misinterpretation of partial data, relying more on structured audit events. Persist-everything strategies are explicitly rejected, resulting in less historical detail for debugging and greater reliance on audit trails. Persistence is limited to essential data only.",
+  "owner": "orion:product:unspecified",
+  "decision_statement": "Avoid persisting transient or intermediate data unless required.",
+  "rationale": [
+    "Reduces privacy and compliance risk.",
+    "Minimizes data exposure.",
+    "Avoids misinterpretation of partial data.",
+    "Simplifies data governance.",
+    "Aligns with purpose limitation principles."
+  ],
+  "tradeoffs_accepted": [
+    "Less historical detail for debugging.",
+    "Greater reliance on structured audit events."
+  ],
+  "alternatives_rejected": [
+    {
+      "option": "Persist-everything strategies",
+      "rejection_reason": "Increases privacy risk and data exposure."
+    }
+  ],
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:decision:deterministic_failure_classification",
+      "context": "Minimal persistence constrains deterministic failure classification by limiting available historical data for failure analysis."
+    }
+  ],
+  "source_document": "chunk 15, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-23T10:18:03+00:00"
+}

@@ -1,0 +1,41 @@
+{
+  "entity_id": "orion:component:block_device_interaction_without_session_context",
+  "entity_type": "component",
+  "name": "Block Device Interaction Without Session Context",
+  "aliases": [
+    "Session Context Device Blocker"
+  ],
+  "description": "Block Device Interaction Without Session Context ensures device commands are executed only when a valid session context is present. It prevents unauthorized access by requiring workflow validation and does not implement device cryptography or bypass firmware safeguards. Its scope is limited to session-based validation, reinforcing session boundaries for device interaction.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Ensure device commands originate from validated workflows",
+    "Block device interaction without session context"
+  ],
+  "non_responsibilities": [
+    "Does not implement device cryptography",
+    "Does not bypass firmware safeguards",
+    "Does not assume device trustworthiness beyond validation"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:authorization_as_continuous_gate",
+      "context": "This component depends on continuous authorization to validate each device command within session context."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:session_scoped_security_model",
+      "context": "It relies on the session-scoped security model to enforce session boundaries for device interaction."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:component:device_interaction_security",
+      "context": "This component uses Device Interaction Security to enforce session context for device commands."
+    }
+  ],
+  "source_document": "chunk_2_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

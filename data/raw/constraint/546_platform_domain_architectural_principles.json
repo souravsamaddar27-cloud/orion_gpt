@@ -1,0 +1,36 @@
+{
+  "entity_id": "orion:constraint:platform_domain_architectural_principles",
+  "entity_type": "constraint",
+  "name": "Platform Domain Architectural Principles",
+  "aliases": [
+    "Domain Principles",
+    "Platform Boundaries"
+  ],
+  "description": "Platform Domain Architectural Principles are boundaries that govern the organization and operation of Orion Cloud Platform Services. These principles enforce single responsibility classes for domains, prohibit domains from implementing product logic, and require composability without substitutability. Domains enforce invariants, not workflows, and evolve slower than products, preventing platform sprawl and logic leakage. The principles constrain domain behavior to maintain platform integrity.",
+  "owner": "orion:product:orion_cloud_platform_services",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow domains to implement product logic",
+    "does NOT allow domains to substitute for each other",
+    "does NOT allow domains to consume products",
+    "does NOT allow domains to enforce workflows"
+  ],
+  "why_it_exists": "These principles ensure clear responsibility boundaries, prevent platform sprawl, and avoid logic leakage from products into platform domains.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:authorization_and_policy_enforcement_domain",
+      "context": "Platform Domain Architectural Principles constrain the Authorization and Policy Enforcement Domain to prevent product logic implementation."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:session_semantics_and_context_domain",
+      "context": "Platform Domain Architectural Principles constrain Session Semantics and Context Domain to enforce domain invariants without workflow logic."
+    }
+  ],
+  "source_document": "chunk 0, pages 0–30",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T05:05:29+00:00"
+}

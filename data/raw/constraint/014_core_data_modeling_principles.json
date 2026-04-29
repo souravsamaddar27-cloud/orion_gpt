@@ -1,0 +1,32 @@
+{
+  "entity_id": "orion:constraint:core_data_modeling_principles",
+  "entity_type": "constraint",
+  "name": "Core Data Modeling Principles",
+  "aliases": [],
+  "description": "Core Data Modeling Principles establish strict boundaries for how Orion models, contextualizes, and governs data. They mandate context before content, explicit lifecycle, traceability, immutability where safety is critical, and minimal necessary persistence. These principles prevent treating data as incidental or retaining unnecessary transient data, ensuring data supports safety and reasoning but not convenience. The principles constrain data handling to promote intentional modeling and prevent misuse or loss of context.",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT treat data as an incidental by-product",
+    "does NOT retain all transient data",
+    "does NOT prioritize convenience over traceability"
+  ],
+  "why_it_exists": "These principles ensure data is intentionally modeled to support safety, traceability, and reasoning, and prevent misuse or loss of critical context.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:session",
+      "context": "Core Data Modeling Principles require explicit lifecycle and traceability for sessions."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:data_artifact",
+      "context": "Core Data Modeling Principles restrict indefinite retention and require governed lifecycle for data artifacts."
+    }
+  ],
+  "owner": "orion:product:orion",
+  "source_document": "chunk_5_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

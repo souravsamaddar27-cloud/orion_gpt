@@ -1,0 +1,199 @@
+{
+  "entity_id": "orion:product:carelink_network",
+  "entity_type": "product",
+  "name": "CareLink Network",
+  "aliases": [
+    "CareLink Network Remote Monitoring",
+    "CareLink",
+    "CareLink Remote Monitoring",
+    "Network"
+  ],
+  "description": "CareLink Network is a tier-1 Orion-aligned clinical application focused on secure clinical workflow integration. It utilizes Orion Platform Services for identity, authorization, audit, and governance, but operates with its own product-specific workflows and compliance boundaries. The application is constrained by the MVP Existence Placeholder Constraint, preventing deep architectural reasoning and capability transfer, and maintains strict separation from other Orion products.",
+  "product_type": "application",
+  "orion_tier": "tier_1",
+  "deployment_model": "cloud",
+  "status": "active",
+  "purpose": "CareLink Network addresses secure clinical workflow integration by leveraging Orion Platform Services for governance and identity management, while preserving distinct workflows and compliance boundaries.",
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:product:orion",
+      "context": "CareLink Network relies on Orion for trust, identity, authorization, audit, and governance infrastructure."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:carelink_network_remote_monitoring_services",
+      "context": "CareLink Network is the broader platform, while CareLink Network Remote Monitoring Services is a specific service for asynchronous device oversight."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:problem:longitudinal_device_data_management_over_time",
+      "context": "CareLink Network persists and governs device data over time."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:problem:asynchronous_clinical_review_without_real_time_guarantees",
+      "context": "CareLink Network enables asynchronous clinical review and separates ingestion from review."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:problem:governance_of_data_access_across_extended_time_horizons",
+      "context": "CareLink Network enforces product-aware access semantics for long-term governance."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:avoidance_of_real_time_clinical_control",
+      "context": "CareLink Network enforces the constraint to avoid real-time clinical control."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:problem:separation_of_data_collection_from_clinical_action",
+      "context": "CareLink Network solves the problem of separating data collection from clinical action."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "CareLink Network supports controlled observation, while SmartSync Astra supports controlled action."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:problem:remote_monitoring_governance_and_data_centric_challenge",
+      "context": "CareLink Network addresses the challenge of managing device-generated data in a governance-heavy, longitudinal context."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:no_edge_execution_constraint",
+      "context": "CareLink Network is architecturally constrained to cloud execution, preventing edge-based functions."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:no_real_time_safety_gates_constraint",
+      "context": "CareLink Network does not enforce real-time safety gates, focusing on governance and traceability."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:implanted_device_transmission_domain",
+      "context": "CareLink Network contains the Implanted Device & Transmission Domain as a functional unit."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:clinician_presence_not_assumed",
+      "context": "CareLink Network enforces the boundary that clinician presence is not assumed during device transmission."
+    },
+    {
+      "type": "solves",
+      "target_id": "orion:problem:asynchronous_data_arrival",
+      "context": "CareLink Network is designed to address the challenge of asynchronous data arrival from medical devices."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:secure_cloud_ingestion_domain",
+      "context": "CareLink Network owns the Secure Cloud Ingestion Domain, which serves as the entry point for remote device data."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:longitudinal_data_management_domain",
+      "context": "CareLink Network owns the Longitudinal Data Management Domain, responsible for persisting and organizing device data over time."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:device_independent_safety_certification",
+      "context": "CareLink Network is constrained by device independent safety certification, preventing reliance on device behavior."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:event_driven_ingestion",
+      "context": "CareLink Network owns the Event-Driven Ingestion component for device-triggered data processing."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:data_concept:data_lifecycle_state",
+      "context": "CareLink Network owns the explicit lifecycle state model for all data elements."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:data_concept:lifecycle_metadata",
+      "context": "CareLink Network owns the lifecycle metadata concept for auditability and traceability."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:data_lifecycle_anti_patterns_explicitly_prevented",
+      "context": "CareLink Network is constrained by explicit anti-pattern prevention to maintain compliance."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:carelink_network_intentional_limitation",
+      "context": "CareLink Network enforces intentional limitations to maintain audit-centric governance and compliance."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:carelink_network_is_not_real_time_clinical_interaction",
+      "context": "CareLink Network prohibits real-time clinical interaction to ensure asynchronous operation and safety."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:carelink_network_does_not_program_or_control_devices",
+      "context": "CareLink Network excludes device programming and control to maintain observational boundaries."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:carelink_network_no_session_scoped_action_authority",
+      "context": "CareLink Network is governed by the constraint prohibiting session-scoped action authority."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:real_time_safety_policy_enforcement",
+      "context": "CareLink Network is governed by the constraint enforcing retrospective safety policy enforcement."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:long_term_data_retention_risk_surface",
+      "context": "CareLink Network is governed by the constraint addressing long-term data retention risk."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:asynchronous_failure_models",
+      "context": "CareLink Network is governed by the constraint allowing asynchronous failure handling."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:carelink_network_cloud_first_only_constraint",
+      "context": "CareLink Network is governed by a cloud-first only constraint, restricting edge and offline workflows."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:carelink_network_non_goal_replacing_in_clinic_systems",
+      "context": "CareLink Network is governed by a constraint that prevents replacing in-clinic systems."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:carelink_network_non_goal_automation_of_clinical_follow_up",
+      "context": "CareLink Network is governed by a constraint that prevents automation of clinical follow-up."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:carelink_network_boundary_human_responsibility_is_preserved",
+      "context": "CareLink Network is governed by a boundary that preserves human responsibility for clinical judgment."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:orion_platform_services",
+      "context": "CareLink Network depends on Orion Platform Services for identity, authorization, audit, and governance."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:mvp_existence_placeholder_constraint",
+      "context": "CareLink Network is constrained by the MVP Existence Placeholder Constraint, preventing deep reasoning and capability transfer."
+    },
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:carelink_smartsync",
+      "context": "CareLink Network and CareLink SmartSync are distinct applications with separate workflows and constraints."
+    }
+  ],
+  "source_document": "chunk 1, chunk 10, chunk 12, chunk 18, chunk 2, chunk 4, chunk 5, chunk 6, chunk 8, chunk 9, chunk_7_pages_0_0; chunk 8, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-24T05:06:53+00:00"
+}

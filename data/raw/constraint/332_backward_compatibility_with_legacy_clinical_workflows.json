@@ -1,0 +1,30 @@
+{
+  "entity_id": "orion:constraint:backward_compatibility_with_legacy_clinical_workflows",
+  "entity_type": "constraint",
+  "name": "Backward Compatibility With Legacy Clinical Workflows",
+  "aliases": [
+    "Legacy Workflow Compatibility",
+    "Clinician Mental Model Constraint"
+  ],
+  "description": "This constraint requires the product to maintain compatibility with existing clinician mental models and workflows. Radical changes are avoided, retraining burdens are minimized, and legacy behaviors may persist even at the expense of architectural purity. The system cannot enforce disruptive workflow changes that would require significant retraining, ensuring clinician adoption and safety by respecting established workflows.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT introduce radical workflow changes",
+    "does NOT impose significant retraining burdens",
+    "does NOT prioritize architectural purity over safety"
+  ],
+  "why_it_exists": "This constraint exists to ensure clinician adoption and safety by respecting established workflows and minimizing disruption.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:non_goal_solving_all_product_or_market_needs",
+      "context": "Backward compatibility limits the scope of product changes and prevents addressing all market needs."
+    }
+  ],
+  "source_document": "chunk 8, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

@@ -1,0 +1,38 @@
+{
+  "entity_id": "orion:component:identity_semantics",
+  "entity_type": "component",
+  "name": "Identity Semantics",
+  "aliases": [],
+  "description": "Identity Semantics is responsible for defining and managing user identity across Orion products, ensuring consistent identity representation and preventing product-level overrides of platform identity logic. It does not orchestrate device interactions or manage clinical session workflows, and is constrained to identity management only.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Define and manage user identity",
+    "Ensure consistent identity representation"
+  ],
+  "non_responsibilities": [
+    "Does not orchestrate device interactions",
+    "Does not manage clinical session workflows"
+  ],
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:component:clinical_usability_constraints",
+      "context": "Identity Semantics enables Clinical Usability Constraints by providing consistent user identity for workflow enforcement."
+    },
+    {
+      "type": "enables",
+      "target_id": "orion:component:authorization_logic",
+      "context": "Identity Semantics enables Authorization Logic by supplying identity context for access control."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:component:authorization_logic",
+      "context": "Identity Semantics owns Authorization Logic as it supplies identity context for access control."
+    }
+  ],
+  "source_document": "chunk 12, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.898,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

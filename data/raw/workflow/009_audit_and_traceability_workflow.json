@@ -1,0 +1,42 @@
+{
+  "entity_id": "orion:workflow:audit_and_traceability_workflow",
+  "entity_type": "workflow",
+  "name": "Audit And Traceability Workflow",
+  "aliases": [
+    "Audit Workflow",
+    "Traceability Workflow"
+  ],
+  "description": "The Audit and Traceability Workflow captures significant security, session, or system events to provide an immutable record of activity. It attaches contextual metadata, applies integrity protections, and ensures records are available for authorized review. Audit failures block sensitive actions, and missing audit records invalidate workflows. The workflow is bounded by requirements for durable storage and authorized access.",
+  "owner": "orion:product:orion",
+  "trigger": "A significant security, session, or system event occurs.",
+  "steps": [
+    "Events are captured at the point of action.",
+    "Contextual metadata is attached.",
+    "Records are persisted securely.",
+    "Integrity protections are applied.",
+    "Records become available for authorized review."
+  ],
+  "completion_condition": "Audit record is durably stored.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:workflow_invariants",
+      "context": "Audit workflow enforces invariants by preventing untraceable actions and silent failures."
+    },
+    {
+      "type": "uses",
+      "target_id": "orion:data_concept:actor",
+      "context": "Actors are attributed in audit records for traceability and authorization."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:workflow:data_persistence_and_governance_workflow",
+      "context": "Audit records rely on persistence and governance workflow for durable storage and access control."
+    }
+  ],
+  "source_document": "chunk 3, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.945,
+  "last_updated": "2026-04-23T09:47:15+00:00"
+}

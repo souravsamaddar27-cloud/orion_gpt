@@ -1,0 +1,35 @@
+{
+  "entity_id": "orion:constraint:safety_aware_data_handling",
+  "entity_type": "constraint",
+  "name": "Safety-Aware Data Handling",
+  "aliases": [],
+  "description": "Safety-Aware Data Handling is a constraint ensuring that data must never induce unsafe behavior if misinterpreted within SmartSync Astra. This boundary prevents the system from acting on ambiguous or potentially hazardous data, requiring explicit validation and interpretation separation. It constrains all session and device data handling to maintain patient safety and system reliability.",
+  "constraint_type": "limitation",
+  "what_is_prevented": [
+    "Does NOT allow data to induce unsafe behavior if misinterpreted"
+  ],
+  "why_it_exists": "This constraint exists to prevent clinical risk from ambiguous or misinterpreted data, ensuring patient safety and system reliability.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:clinical_session",
+      "context": "Safety-Aware Data Handling constrains Clinical Session by enforcing validation and separation of interpretation."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:device_context",
+      "context": "Safety-Aware Data Handling constrains Device Context to prevent unsafe device state changes from ambiguous data."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:data_concept:device_telemetry_snapshot",
+      "context": "Safety-Aware Data Handling constrains Device Telemetry Snapshot by requiring explicit marking of stale or partial data."
+    }
+  ],
+  "owner": "orion:product:smartsync_astra",
+  "source_document": "chunk 6, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.957,
+  "last_updated": "2026-04-23T10:18:02+00:00"
+}

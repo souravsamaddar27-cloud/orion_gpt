@@ -1,0 +1,37 @@
+{
+  "entity_id": "orion:capability:secure_api_gateway_and_integration_governance",
+  "entity_type": "capability",
+  "name": "Secure API Gateway And Integration Governance",
+  "aliases": [],
+  "description": "Secure API Gateway And Integration Governance is a platform capability that enforces secure API gateways and governs integration contracts for all products interacting with external systems. It controls data exposure, isolates external failures, and audits integration activity. Individual products cannot bypass platform-level integration controls, ensuring consistent security and compliance.",
+  "owner": "orion:product:platform",
+  "responsibility_class": "Governs secure integration and contract enforcement for external systems.",
+  "what_it_owns": [
+    "Secure API gateways",
+    "Integration contract governance",
+    "Data exposure control",
+    "External failure isolation",
+    "Integration activity auditing"
+  ],
+  "what_it_does_not_own": [
+    "Product-specific integration logic",
+    "Direct external system access by products"
+  ],
+  "relationships": [
+    {
+      "type": "solves",
+      "target_id": "orion:problem:unsafe_integration_patterns_with_external_systems",
+      "context": "Secure API Gateway And Integration Governance solves unsafe integration patterns by enforcing platform-level controls."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:integration_as_system_level_risk_surface",
+      "context": "Secure API Gateway And Integration Governance depends on Integration As System-Level Risk Surface to ensure integration is governed at the platform level."
+    }
+  ],
+  "source_document": "chunk_17_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

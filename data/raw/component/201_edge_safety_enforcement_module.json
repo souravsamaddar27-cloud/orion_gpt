@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:component:edge_safety_enforcement_module",
+  "entity_type": "component",
+  "name": "Edge Safety Enforcement Module",
+  "aliases": [],
+  "description": "Edge Safety Enforcement Module is a local guardrail that enforces immediate safety constraints before actions reach the device. It performs pre-command safety checks, validates timing and sequencing constraints, halts unsafe operations locally, and enforces fail-safe behavior under uncertainty. The module does not own clinical decision logic, long-term audit policies, or authorization rules. Its operation is bounded by the requirement that safety checks must not depend on network availability.",
+  "owner": "orion:product:smartsync_astra",
+  "responsibilities": [
+    "Performing pre-command safety checks",
+    "Validating timing and sequencing constraints",
+    "Halting unsafe operations locally",
+    "Enforcing fail-safe behavior under uncertainty",
+    "Supporting safe abort operations",
+    "Providing immediate clinician feedback",
+    "Ensuring cloud unavailability does not compromise safety"
+  ],
+  "non_responsibilities": [
+    "Clinical decision logic",
+    "Long-term audit policies",
+    "Authorization rules"
+  ],
+  "why_exists": "Safety checks must not depend on network availability.",
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:component:device_interaction_manager",
+      "context": "Edge Safety Enforcement Module enables Device Interaction Manager to safely interact with devices by enforcing local safety checks."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:component:product_workflow_engine",
+      "context": "Edge Safety Enforcement Module constrains Product Workflow Engine by enforcing safety boundaries on workflow actions."
+    }
+  ],
+  "source_document": "chunk 19, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T10:03:27+00:00"
+}

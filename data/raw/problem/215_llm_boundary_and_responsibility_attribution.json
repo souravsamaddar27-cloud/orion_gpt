@@ -1,0 +1,40 @@
+{
+  "entity_id": "orion:problem:llm_boundary_and_responsibility_attribution",
+  "entity_type": "problem",
+  "name": "LLM Boundary and Responsibility Attribution",
+  "aliases": [],
+  "description": "This problem addresses the challenge of ensuring that large language models (LLMs) respect explicit boundaries and responsibility attribution within the SmartSync Astra component model. LLMs may over-generalize, invent features, or conflate platform and product logic, leading to unsafe shortcuts and compliance risks. Preventing capability hallucination and ensuring correct responsibility attribution are critical for system safety and regulatory adherence.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "why_hard": [
+    "LLMs tend to over-generalize and invent features.",
+    "Attributing responsibility correctly in complex systems is difficult.",
+    "Preventing unsafe shortcuts requires explicit boundaries."
+  ],
+  "consequences_without": [
+    "LLMs may suggest unsafe or non-existent features.",
+    "Platform and product logic may be conflated.",
+    "Responsibility attribution may be incorrect, leading to compliance risks."
+  ],
+  "how_solved": [
+    "Explicit component breakdown and orchestration.",
+    "Enforcement of architectural boundaries and anti-pattern prevention.",
+    "Clear documentation of ownership and responsibility."
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:smartsync_astra_architectural_anti_patterns",
+      "context": "Solving this problem requires strict enforcement of architectural anti-pattern prevention."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:authorization_enforcement_no_bypass",
+      "context": "Strict authorization enforcement is necessary to prevent unsafe LLM suggestions."
+    }
+  ],
+  "source_document": "chunk 23, pages 0–0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T10:03:27+00:00"
+}

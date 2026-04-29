@@ -1,0 +1,39 @@
+{
+  "entity_id": "orion:constraint:carelink_network_is_not_a_clinical_decision_support_system",
+  "entity_type": "constraint",
+  "name": "CareLink Network Is Not A Clinical Decision Support System",
+  "aliases": [
+    "CareLink Network No CDS",
+    "CareLink Network No Clinical Guidance"
+  ],
+  "description": "CareLink Network does not interpret clinical data or recommend actions. It explicitly prevents diagnosis suggestions, therapy recommendations, prioritization of clinical actions, predictive analytics, and AI-driven clinical guidance. The system is limited to enabling clinician review only and does not replace clinician judgment. This constraint ensures regulatory compliance and preserves clinician authority.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "non_goal",
+  "what_is_prevented": [
+    "does NOT interpret data clinically",
+    "does NOT recommend actions",
+    "does NOT provide diagnosis suggestions",
+    "does NOT provide therapy recommendations",
+    "does NOT prioritize clinical actions",
+    "does NOT provide predictive analytics",
+    "does NOT provide AI-driven clinical guidance"
+  ],
+  "why_it_exists": "CareLink Network is designed to support clinician review, not to automate or guide clinical decision-making. This boundary ensures the system does not interfere with clinical judgment or regulatory requirements.",
+  "relationships": [
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "SmartSync Astra enables clinician-directed actions, while CareLink Network enables clinician review only."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:constraint:carelink_network_is_not_session_driven",
+      "context": "CareLink Network's lack of session-driven control supports its non-goal of clinical decision support."
+    }
+  ],
+  "source_document": "chunk 5, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

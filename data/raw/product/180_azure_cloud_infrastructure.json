@@ -1,0 +1,31 @@
+{
+  "entity_id": "orion:product:azure_cloud_infrastructure",
+  "entity_type": "product",
+  "name": "Azure Cloud Infrastructure",
+  "aliases": [
+    "Azure"
+  ],
+  "description": "Azure Cloud Infrastructure is a regulated, scalable platform for hosting Orion services and supporting cloud-resident components. It enforces cloud security posture, enables regional deployment strategies, and supports monitoring and diagnostics. Azure must tolerate edge disconnects and cannot be relied upon for immediate safety decisions; data residency rules apply, and failures must degrade gracefully.",
+  "product_type": "platform_service",
+  "orion_tier": "tier_1",
+  "deployment_model": "cloud",
+  "status": "active",
+  "purpose": "Azure Cloud Infrastructure solves the challenge of scalable, resilient hosting for Orion services by providing regulated cloud resources, security enforcement, and regional deployment capabilities. It ensures that cloud dependencies do not compromise immediate safety decisions and supports graceful degradation under failure.",
+  "relationships": [
+    {
+      "type": "enables",
+      "target_id": "orion:product:orion_platform_services",
+      "context": "Azure Cloud Infrastructure hosts Orion Platform Services and supports their availability and resilience."
+    },
+    {
+      "type": "owns",
+      "target_id": "orion:constraint:cloud_services_tolerate_edge_disconnects",
+      "context": "Azure Cloud Infrastructure is governed by the constraint to tolerate edge disconnects."
+    }
+  ],
+  "source_document": "chunk_14_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

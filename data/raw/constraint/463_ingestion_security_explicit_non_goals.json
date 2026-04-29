@@ -1,0 +1,27 @@
+{
+  "entity_id": "orion:constraint:ingestion_security_explicit_non_goals",
+  "entity_type": "constraint",
+  "name": "Ingestion Security Explicit Non-Goals",
+  "aliases": [],
+  "description": "Ingestion Security Explicit Non-Goals defines behaviors deliberately excluded from ingestion security, such as trusting the network perimeter, assuming device honesty, and blindly accepting repeated payloads. These exclusions reduce risk and ensure robust security by requiring validation of all data sources and transmissions. The constraint exists to avoid common security pitfalls and maintain trustworthy data ingestion.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "non_goal",
+  "what_is_prevented": [
+    "Does NOT trust network perimeter",
+    "Does NOT assume device honesty",
+    "Does NOT blindly accept repeated payloads"
+  ],
+  "why_it_exists": "These non-goals are set to avoid common security pitfalls and ensure that only validated, trustworthy data is ingested.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:component:secure_data_ingestion_remote_context",
+      "context": "Ingestion security must not rely on network or device trust."
+    }
+  ],
+  "source_document": "chunk_0_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.791,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

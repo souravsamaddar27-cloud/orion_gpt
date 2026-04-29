@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:constraint:carelink_network_no_session_scoped_action_authority",
+  "entity_type": "constraint",
+  "name": "CareLink Network No Session Scoped Action Authority",
+  "aliases": [],
+  "description": "This constraint prohibits clinician-initiated sessions and session-scoped action authority within CareLink Network. The system operates without session start/end invariants or session-based safety gating, relying instead on time and data provenance for safety and audit. This boundary limits the use of session-based safety and audit mechanisms, ensuring persistent data is prioritized over session constructs.",
+  "owner": "orion:product:carelink_network",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow clinician-initiated sessions",
+    "does NOT provide session-scoped action authority",
+    "does NOT enforce session start/end invariants",
+    "does NOT provide session-based safety gating"
+  ],
+  "why_it_exists": "CareLink Network replaces session constructs with time and data provenance, focusing on persistent data rather than session-based safety anchors. This boundary ensures the system does not operate with session-based controls.",
+  "relationships": [
+    {
+      "type": "contrasts_with",
+      "target_id": "orion:product:smartsync_astra",
+      "context": "SmartSync Astra uses sessions as the core safety and audit anchor, while CareLink Network relies on time and data provenance."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:product:carelink_network",
+      "context": "This constraint limits CareLink Network to non-session-based safety and audit mechanisms."
+    }
+  ],
+  "source_document": "chunk 5, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-24T04:31:27+00:00"
+}

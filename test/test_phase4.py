@@ -27,6 +27,7 @@ from core.topic_memory import (
     TopicMemory,
     Turn,
     extract_topic,
+    filter_turns,
 )
 from generation import llm_client as llm_client_mod
 from generation.llm_client import LLMError, generate, healthcheck
@@ -177,6 +178,39 @@ class TestTopicMemory:
         with pytest.raises(FrozenInstanceError):
             m.current_topic = "y"  # type: ignore[misc]
 
+    def test_topic_history_tracks_changes(self):
+        m = TopicMemory()
+        m = m.update(topic="ingestion", intent="ORION_EXPLAIN", source="explicit")
+        m = m.update(topic="audit", intent="ORION_EXPLAIN", source="explicit")
+        assert m.topic_history == ("audit", "ingestion")
+        assert m.previous_topic == "ingestion"
+
+    def test_topic_history_caps_at_size(self):
+        m = TopicMemory()
+        for t in ["a", "b", "c", "d"]:
+            m = m.update(topic=t, intent="X", source="explicit")
+        # TOPIC_HISTORY_SIZE is 3, so oldest ('a') is evicted
+        assert len(m.topic_history) == settings.TOPIC_HISTORY_SIZE
+        assert m.topic_history == ("d", "c", "b")
+
+    def test_consecutive_duplicates_not_pushed(self):
+        m = TopicMemory()
+        m = m.update(topic="ingestion", intent="X", source="explicit")
+        m = m.update(topic="ingestion", intent="X", source="inherited")
+        m = m.update(topic="ingestion", intent="X", source="inherited")
+        assert m.topic_history == ("ingestion",)
+
+    def test_previous_topic_none_with_single_topic(self):
+        m = TopicMemory().update(topic="ingestion", intent="X", source="explicit")
+        assert m.previous_topic is None
+        assert m.has_topic_history is False
+
+    def test_has_topic_history(self):
+        m = TopicMemory()
+        m = m.update(topic="ingestion", intent="X", source="explicit")
+        m = m.update(topic="audit", intent="X", source="explicit")
+        assert m.has_topic_history is True
+
 
 class TestConversationWindow:
     def test_default_size(self):
@@ -210,6 +244,32 @@ class TestConversationWindow:
         w.clear()
         assert len(w) == 0
 
+    def test_recent_turns_returns_last_n(self):
+        w = ConversationWindow(maxlen=6)
+        for i in range(6):
+            w.append(f"q{i}", f"a{i}")
+        recent = w.recent_turns(4)
+        assert [t.user for t in recent] == ["q2", "q3", "q4", "q5"]
+
+    def test_recent_turns_all_when_fewer_than_n(self):
+        w = ConversationWindow(maxlen=6)
+        w.append("q0", "a0")
+        w.append("q1", "a1")
+        recent = w.recent_turns(4)
+        assert [t.user for t in recent] == ["q0", "q1"]
+
+    def test_summary_turns_returns_older(self):
+        w = ConversationWindow(maxlen=6)
+        for i in range(6):
+            w.append(f"q{i}", f"a{i}")
+        summary = w.summary_turns(4)
+        assert [t.user for t in summary] == ["q0", "q1"]
+
+    def test_summary_turns_empty_when_fewer_than_n(self):
+        w = ConversationWindow(maxlen=6)
+        w.append("q0", "a0")
+        assert w.summary_turns(4) == []
+
 
 # ---------------------------------------------------------------------------
 # extract_topic
@@ -235,6 +295,41 @@ class TestExtractTopic:
 
 
 # ---------------------------------------------------------------------------
+# filter_turns
+# ---------------------------------------------------------------------------
+
+class TestFilterTurns:
+    def test_no_topic_returns_all(self):
+        turns = [Turn("q1", "a1"), Turn("q2", "a2")]
+        assert filter_turns(turns, None) == turns
+
+    def test_empty_turns_returns_empty(self):
+        assert filter_turns([], "ingestion") == []
+
+    def test_filters_irrelevant_keeps_recent(self):
+        turns = [
+            Turn("tell me about ingestion", "ingestion info"),
+            Turn("what about audit", "audit info"),
+            Turn("how does analytics work", "analytics info"),
+            Turn("explain metrics", "metrics info"),
+        ]
+        result = filter_turns(turns, "ingestion", keep_recent=2)
+        # Turn 0 matches "ingestion", turns 2+3 are the last 2
+        assert len(result) == 3
+        assert result[0].user == "tell me about ingestion"
+        assert result[1].user == "how does analytics work"
+        assert result[2].user == "explain metrics"
+
+    def test_single_topic_keeps_all(self):
+        turns = [
+            Turn("tell me about ingestion", "info"),
+            Turn("more about ingestion", "more"),
+        ]
+        result = filter_turns(turns, "ingestion", keep_recent=2)
+        assert len(result) == 2
+
+
+# ---------------------------------------------------------------------------
 # Query enricher
 # ---------------------------------------------------------------------------
 
@@ -251,6 +346,15 @@ class TestQueryEnricher:
     def test_empty_query_returns_empty(self):
         assert enrich("", "ingestion") == ""
         assert enrich("   ", "ingestion") == ""
+
+    def test_fallback_topic_used_when_primary_is_none(self):
+        assert enrich("How does it scale?", None, fallback_topic="ingestion") == "ingestion: How does it scale?"
+
+    def test_fallback_topic_ignored_when_primary_exists(self):
+        assert enrich("How does it scale?", "audit", fallback_topic="ingestion") == "audit: How does it scale?"
+
+    def test_fallback_topic_ignored_when_self_identifying(self):
+        assert enrich("How does ingestion scale?", None, fallback_topic="audit") == "How does ingestion scale?"
 
 
 # ---------------------------------------------------------------------------
@@ -290,6 +394,44 @@ class TestPromptBuilder:
         assert "Q: hi" in user
         assert "A: hello" in user
 
+    def test_two_tier_history_rendering(self, fake_chunks):
+        """Older turns render as summaries, recent turns as full Q/A."""
+        window = ConversationWindow(maxlen=6)
+        for i in range(6):
+            window.append(f"question {i}", f"answer {i}")
+        p = build_prompt(query="q", chunks=fake_chunks, window=window)
+        user = p.messages[1]["content"]
+        # Oldest 2 turns should be summarised
+        assert "Previously discussed: question 0" in user
+        assert "Previously discussed: question 1" in user
+        # Recent 4 turns should be verbatim
+        assert "Q: question 2" in user
+        assert "A: answer 5" in user
+
+    def test_history_char_cap(self, fake_chunks):
+        """Rendered history must respect MAX_HISTORY_CHARS."""
+        window = ConversationWindow(maxlen=6)
+        long_q = "x" * 500
+        long_a = "y" * 500
+        for _ in range(6):
+            window.append(long_q, long_a)
+        p = build_prompt(query="q", chunks=fake_chunks, window=window)
+        user = p.messages[1]["content"]
+        # The history portion should be capped
+        assert p.stats["approx_chars"] < 12_000
+
+    def test_topic_filtering_removes_irrelevant_turns(self, fake_chunks):
+        """Passing a topic filters out turns that don't mention it."""
+        window = ConversationWindow(maxlen=6)
+        window.append("tell me about ingestion", "ingestion info")
+        window.append("what about audit", "audit info")
+        window.append("explain analytics", "analytics info")
+        window.append("more about ingestion", "more ingestion")
+        p = build_prompt(query="q", chunks=fake_chunks, window=window, topic="ingestion")
+        assert p.stats["turns_filtered"] == 1  # "audit" turn filtered
+        user = p.messages[1]["content"]
+        assert "audit" not in user
+
     def test_no_chunks_still_well_formed(self):
         p = build_prompt(query="q", chunks=[])
         assert "(no context retrieved)" in p.messages[0]["content"]
@@ -301,6 +443,7 @@ class TestPromptBuilder:
         assert p.stats["chunks_kept"] == 2
         assert p.stats["chunks_dropped"] == 0
         assert "approx_chars" in p.stats
+        assert "turns_filtered" in p.stats
 
     def test_is_frozen(self, fake_chunks):
         p = build_prompt(query="q", chunks=fake_chunks)
@@ -430,6 +573,28 @@ class TestOrchestrator:
         assert r.topic == "audit"
         # New topic resets turn_count to 1.
         assert orch.session.memory.turn_count == 1
+
+    def test_go_back_restores_previous_topic(self, patch_generate):
+        orch = Orchestrator()
+        orch.ask("Tell me about ingestion")
+        orch.ask("What about audit?")
+        r = orch.ask("go back to previous topic")
+        assert r.topic == "ingestion"
+        assert orch.session.memory.current_topic == "ingestion"
+
+    def test_go_back_without_history_stays_on_current(self, patch_generate):
+        orch = Orchestrator()
+        orch.ask("Tell me about ingestion")
+        r = orch.ask("go back")
+        # No previous topic exists → inherits current topic
+        assert r.topic == "ingestion"
+
+    def test_topic_history_survives_multiple_turns(self, patch_generate):
+        orch = Orchestrator()
+        orch.ask("Tell me about ingestion")
+        orch.ask("What about audit?")
+        orch.ask("Now explain authorization")
+        assert orch.session.memory.topic_history == ("authorization", "audit", "ingestion")
 
     def test_llm_failure_surfaces_in_answer(self, monkeypatch):
         """If generate() raises LLMError, the orchestrator returns a readable message."""

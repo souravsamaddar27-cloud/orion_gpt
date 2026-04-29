@@ -1,0 +1,34 @@
+{
+  "entity_id": "orion:capability:audit_storage",
+  "entity_type": "capability",
+  "name": "Audit Storage",
+  "aliases": [],
+  "description": "Audit Storage is a platform capability owned by Orion Platform that stores audit logs and records of clinical workflow actions and security events. It ensures durable retention and retrieval of audit data for compliance and review, supporting operational transparency. Audit Storage does not define what is audited, focusing solely on storage and retention.",
+  "owner": "orion:product:orion_platform",
+  "responsibility_class": "Stores audit logs and records for compliance and operational review.",
+  "what_it_owns": [
+    "Audit log storage",
+    "Audit data retention"
+  ],
+  "what_it_does_not_own": [
+    "Audit policy definition",
+    "Audit completeness"
+  ],
+  "relationships": [
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:policy_definition",
+      "context": "Audit Storage depends on Policy Definition to determine which actions and events require auditing."
+    },
+    {
+      "type": "depends_on",
+      "target_id": "orion:capability:identity_issuance",
+      "context": "Audit Storage depends on Identity Issuance to associate audit records with unique user identities."
+    }
+  ],
+  "source_document": "chunk_4_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.862,
+  "last_updated": "2026-04-23T10:39:33+00:00"
+}

@@ -1,0 +1,33 @@
+{
+  "entity_id": "orion:constraint:system_must_be_evolvable_under_regulatory_constraints",
+  "entity_type": "constraint",
+  "name": "System Evolvable Under Regulatory Constraints",
+  "aliases": [
+    "System Must Be Evolvable Under Regulatory Constraints"
+  ],
+  "description": "This constraint requires the CareLink SmartSync Azure Astra Application to be designed for evolvability while adhering to regulatory constraints. It prevents architectural rigidity that would hinder adaptation to new clinical requirements or regulations. The boundary ensures ongoing compliance and adaptability, prohibiting evolution without regulatory compliance.",
+  "owner": "orion:product:carelink_smartsync_azure_astra_application",
+  "constraint_type": "regulatory",
+  "what_is_prevented": [
+    "does NOT allow architectural rigidity that blocks regulatory adaptation",
+    "does NOT permit evolution without regulatory compliance"
+  ],
+  "why_it_exists": "Clinical systems must adapt to evolving regulations and requirements. This constraint exists to ensure the system remains compliant and flexible over time.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:every_interaction_must_be_attributable_and_auditable",
+      "context": "System evolvability requires traceable and auditable interactions for regulatory adaptation."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:constraint:platform_services_must_be_reused_not_reimplemented",
+      "context": "Evolvability is supported by reusing platform services instead of reimplementing them."
+    }
+  ],
+  "source_document": "chunk 11, pages 0–0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

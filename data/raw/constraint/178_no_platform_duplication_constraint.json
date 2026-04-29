@@ -1,0 +1,30 @@
+{
+  "entity_id": "orion:constraint:no_platform_duplication_constraint",
+  "entity_type": "constraint",
+  "name": "No Platform Duplication Constraint",
+  "aliases": [],
+  "description": "No Platform Duplication Constraint prevents the SmartSync Application Logic Domain from duplicating responsibilities already handled by the Orion platform. It ensures architectural clarity and avoids redundant logic, limiting the domain to product-specific intelligence and workflow orchestration. The constraint is enforced to maintain separation of concerns and prevent overlap.",
+  "owner": "orion:product:smartsync_application_logic_domain",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "Does NOT duplicate Orion platform responsibilities"
+  ],
+  "why_it_exists": "The constraint exists to ensure that product-specific logic does not overlap with platform-level services, maintaining architectural separation and clarity.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:product:smartsync_application_logic_domain",
+      "context": "No Platform Duplication Constraint limits SmartSync Application Logic Domain to product-specific responsibilities."
+    },
+    {
+      "type": "constrains",
+      "target_id": "orion:component:edge_execution_logic_domain",
+      "context": "No Platform Duplication Constraint limits Edge Execution Logic Domain to product-specific logic."
+    }
+  ],
+  "source_document": "chunk_13_pages_0_0",
+  "confidence": 0.95,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.874,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}

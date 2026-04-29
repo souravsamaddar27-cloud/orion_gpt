@@ -1,0 +1,26 @@
+{
+  "entity_id": "orion:constraint:azure_is_an_enabler_not_an_architectural_driver",
+  "entity_type": "constraint",
+  "name": "Azure Is an Enabler, Not an Architectural Driver",
+  "aliases": [],
+  "description": "Azure Is an Enabler, Not an Architectural Driver is a constraint ensuring that Azure is used as a supporting platform but does not dictate architectural decisions. The constraint maintains independence and portability by minimizing Azure-specific dependencies and avoiding cloud provider lock-in. It does not permit cloud-driven architecture.",
+  "owner": "orion:product:smartsync_astra",
+  "constraint_type": "boundary",
+  "what_is_prevented": [
+    "does NOT allow Azure to dictate architectural decisions",
+    "does NOT permit cloud provider lock-in"
+  ],
+  "why_it_exists": "This constraint exists to preserve architectural independence and avoid cloud provider lock-in, ensuring the system remains portable and maintainable.",
+  "relationships": [
+    {
+      "type": "constrains",
+      "target_id": "orion:capability:enterprise_integration_domain",
+      "context": "Azure Is an Enabler, Not an Architectural Driver constrains the Enterprise Integration Domain by preventing Azure-specific dependencies from influencing integration architecture."
+    }
+  ],
+  "source_document": "chunk_15_pages_0_0",
+  "confidence": 0.9,
+  "_pipeline_status": "canonical",
+  "_quality_score": 0.778,
+  "last_updated": "2026-04-23T10:03:26+00:00"
+}
