@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blue-8: #e6f0fa;
+  --color-blue-12: #d9e8f7;
+  --color-blue-70: #0063be;
+  --color-blue-80: #004f99;
+  --color-blue-100: #003366;
+  --color-black-10: #e5e5e5;
+  --color-black-30: #b3b3b3;
+  --color-black-55: #737373;
+  --color-black-77: #3b3b3b;
+  --color-neutral-0: #ffffff;
+  --color-neutral-50: #f5f5f5;
+  --color-surface: #fafbfc;
+}
+
+@layer base {
+  body {
+    @apply m-0 font-sans text-black-77 bg-neutral-0 antialiased;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Scrollbar hiding utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mask for message scroll fade */
+.mask-scroll-fade {
+  mask-image: linear-gradient(transparent, black 20px, black calc(100% - 20px), transparent);
+}
+
+/* Markdown prose styling for assistant messages */
+.prose p { margin: 0.5em 0; }
+.prose ul, .prose ol { margin: 0.5em 0; padding-left: 1.5em; }
+.prose li { margin: 0.25em 0; }
+.prose code {
+  @apply bg-neutral-50 px-1.5 py-0.5 rounded text-sm font-mono;
+}
+.prose pre {
+  @apply bg-neutral-50 p-3 rounded-lg overflow-x-auto text-sm my-2;
+}
+.prose pre code {
+  @apply bg-transparent p-0;
+}
+.prose h1, .prose h2, .prose h3 {
+  @apply font-semibold mt-3 mb-1;
+}
+.prose h1 { @apply text-lg; }
+.prose h2 { @apply text-base; }
+.prose h3 { @apply text-sm; }
+.prose a {
+  @apply text-blue-70 underline;
+}
+.prose blockquote {
+  @apply border-l-3 border-blue-70 pl-3 italic text-black-55 my-2;
+}

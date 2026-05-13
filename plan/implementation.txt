@@ -1,0 +1,416 @@
+Updated Architecture Decisions
+Component
+Decision
+Rationale
+Fine-Tuning (LoRA/QLoRA)
+Deferred
+Not until prompts are stable, RAG is tuned, and validation is in place. Avoids baking in bad patterns early.
+Retrieval Store
+FAISS
+Lightweight, fast, local-friendly. Good fit for MVP on a local machine.
+Deployment Target
+Internal Medtronic use
+Field engineers, support teams, or similar internal stakeholders.
+Inference Environment (MVP)
+Local machine
+Keeps iteration cycles fast, no infra dependencies during development.
+
+
+Memory System Analysis
+Topic Memory: Exactly Right
+Your decision to keep only Topic Memory as a first-class memory type is the correct call for an MVP. Here is why it works:
+Design Choice
+Why It Is Correct
+Short-lived (1-3 turns)
+Prevents stale context from poisoning retrieval. An Orion user asking about ingestion and then switching to KPIs should never get blended results.
+Overwritten on topic shift
+Hard reset eliminates context leakage, which is one of the biggest hallucination vectors in conversational RAG systems.
+Never stores conclusions or assumptions
+This is critical. If the model inferred something about Orion architecture in turn 2 and stored that inference, it could compound errors in turn 4. You avoid this entirely.
+
+Implementation Suggestion:
+Topic Memory should be a simple structured object, not a free-text blob. Something like:
+topic_memory = {
+   "current_topic": "ingestion pipeline",
+   "turn_set": 0,           # resets on topic shift
+   "confidence": "matched"   # or "inferred" — useful later for validation
+}
+The confidence field is optional for MVP, but becomes valuable when you later want to audit whether the system correctly identified the topic or guessed.
+
+Conversation Window: Correct Classification
+Calling this "not true memory" is an important architectural distinction. You are treating it as what it actually is: a sliding context buffer, not a reasoning dependency.
+Key implementation considerations:
+Window size of 2-5 turns is right. For an 8B model running locally, every token in the context window costs latency. Keeping this tight matters.
+Pass as context, not as structured input. The window should be injected into the prompt template as raw conversation history, not parsed or summarized.
+No retrieval influence. The conversation window should NOT affect which FAISS chunks are retrieved. Only the current query (potentially enriched by Topic Memory) should drive retrieval.
+This separation is important:
+[Current Query] + [Topic Memory] --> drives FAISS retrieval
+[Conversation Window]             --> injected into prompt for pronoun/continuity resolution only
+If you let the conversation window influence retrieval, you risk pulling in chunks from the previous topic during a transition, which directly undermines Pattern 4 (Topic Switching).
+
+Conversation Pattern Analysis
+Pattern 1: Simple Informational Questions
+Assessment: Straightforward. This is your baseline.
+Aspect
+Implementation
+Retrieval
+Single FAISS query, top-k chunks
+Memory
+None needed
+Prompt
+Standard template with retrieved context
+Risk
+Low. Hallucination risk is minimal if chunks are relevant.
+
+One thing to watch: Make sure your embedding model and chunking strategy are tuned so that broad questions like "What is Orion?" retrieve genuinely overview-level chunks, not random deep technical fragments. Chunk metadata tagging (e.g., "depth": "overview" vs "depth": "technical") in your JSON schema can help here.
+
+Pattern 2: Single Deep Technical Question
+Assessment: This is where your system proves its value.
+Aspect
+Implementation
+Retrieval
+FAISS query, but may need higher top-k or reranking to assemble full technical context
+Memory
+None needed
+Prompt
+Needs an "authoritative" instruction — the model must not speculate beyond retrieved content
+Risk
+Medium. The 8B model may try to "fill in gaps" if retrieved context is incomplete.
+
+Critical safeguard: Your prompt template for this pattern should include an explicit constraint like:
+"Answer ONLY based on the provided context. If the context does not contain
+sufficient information to fully answer, state what is known and explicitly
+flag what is not covered."
+This is your primary anti-hallucination lever before fine-tuning enters the picture.
+
+Pattern 3: Progressive Deepening
+Assessment: This is the pattern that justifies Topic Memory's existence.
+Here is the flow:
+Turn 1: "Explain ingestion"
+ --> Topic Memory set: { current_topic: "ingestion" }
+ --> FAISS retrieves overview-level ingestion chunks
+
+
+
+Turn 2: "How does it scale?"
+ --> Query is ambiguous without context
+ --> Topic Memory enriches query: "How does ingestion scale?"
+ --> FAISS retrieves scaling-specific ingestion chunks
+ --> Conversation window provides Turn 1 for continuity
+
+
+
+Turn 3: "What are the bottlenecks?"
+ --> Topic Memory still: "ingestion"
+ --> Enriched query: "What are the bottlenecks in ingestion?"
+ --> Deeper, more specific retrieval
+Key implementation detail: You need a query enrichment step before FAISS retrieval. The raw user query ("How does it scale?") will retrieve garbage from FAISS because it has no subject. The enrichment step should prepend or merge the topic:
+enriched_query = f"{topic_memory['current_topic']}: {raw_query}"
+This is simple, deterministic, and does not require LLM inference for query rewriting (which would add latency and another hallucination vector).
+
+Pattern 4: Topic Switching
+Assessment: This is your correctness safeguard.
+Signal
+Action
+Explicit reset ("Forget that", "Now explain...")
+Clear Topic Memory, clear Conversation Window, full reset
+Implicit shift (new topic detected)
+Overwrite Topic Memory, optionally clear window
+
+The hard problem here is implicit shift detection. How do you determine that "Tell me about KPIs" is a topic switch and not a deepening of the current topic (e.g., if the current topic is "metrics layer," KPIs might be a sub-topic)?
+Options for MVP:
+Keyword/heuristic approach: Maintain a list of top-level Orion topics from your JSON schema. If the query maps to a different top-level topic, trigger a reset. Simple, fast, no LLM call needed.
+Embedding similarity: Compare the new query's embedding against the current topic's embedding. If similarity drops below a threshold, trigger a reset. Slightly more robust, still fast.
+I would recommend option 1 for MVP since it is deterministic and your JSON schema already defines the topic boundaries.
+
+Overall Architecture Flow for MVP
+User Query
+   |
+   v
+[Topic Shift Detection] -- Yes --> [Reset Topic Memory + Window]
+   |                                        |
+   No                                       |
+   |                                        v
+   v                              [Set New Topic Memory]
+[Enrich Query with Topic Memory]             |
+   |  <--------------------------------------
+   v
+[FAISS Retrieval (enriched query)]
+   |
+   v
+[Assemble Prompt]
+ - System instruction (anti-hallucination constraints)
+ - Retrieved chunks
+ - Conversation window (last 2-5 turns)
+ - Enriched query
+   |
+   v
+[LLaMA 3.3 8B Inference]
+   |
+   v
+[Response to User]
+   |
+   v
+[Update Conversation Window]
+
+Summary Verdict
+Design Decision
+Rating
+Notes
+Topic Memory only
+Excellent
+Minimal, purposeful, no over-engineering
+Conversation Window as context, not memory
+Excellent
+Correct classification prevents architectural confusion
+4 patterns only for MVP
+Excellent
+Covers real user behavior without scope creep
+No fine-tuning yet
+Correct
+RAG + prompt stability must come first
+
+This is a tight, well-reasoned MVP scope. Ready for the indent logic system whenever you want to share it.
+
+
+
+
+
+Verdict: This Is the Right Cut
+You have correctly identified that a multi-brain architecture's intent system does not belong in a single-brain MVP. The logic you have kept is:
+Deterministic (no LLM-based classification needed)
+Fast (keyword matching, no inference overhead)
+Complete (covers all four conversation patterns you defined)
+
+Intent Logic Breakdown
+The Three-Branch Flow
+User Query
+   |
+   v
+[Reset Keywords?] -- Yes --> RESET_CONTEXT
+   |
+   No
+   |
+   v
+[Comparison Keywords?] -- Yes --> BLOCKED_INTENT
+   |
+   No
+   |
+   v
+ORION_EXPLAIN (default)
+This is elegant because:
+Property
+Benefit
+Order matters
+Reset is checked first, so "forget that and compare X to Y" triggers a reset, not a block. This is the correct priority.
+Default is explain
+No ambiguity. No "unclassified" state. Every query that is not a reset or a comparison gets handled.
+No LLM in the intent loop
+Zero added latency, zero hallucination risk in classification.
+
+
+RESET_CONTEXT: Mapping to Pattern 4
+Your reset keywords act as the trigger for Pattern 4 (Topic Switching). When fired:
+Action:
+ 1. Clear topic_memory
+ 2. Clear conversation_window
+ 3. Process remainder of query as fresh ORION_EXPLAIN (if content exists)
+Important implementation detail: Consider whether the reset query also contains a new question. For example:
+"Forget that, tell me about architecture"
+This is a reset AND a new explain in one turn. Your system should:
+Fire RESET_CONTEXT
+Clear state
+Then classify the remaining content ("tell me about architecture") as ORION_EXPLAIN
+Process it fresh
+If you do not handle this, the user has to send two messages (one to reset, one to ask), which breaks conversational flow.
+Suggested implementation:
+python
+def classify_intent(query):
+   if has_reset_keywords(query):
+       remaining = strip_reset_prefix(query)
+       return ("RESET_CONTEXT", remaining if remaining else None)
+   if has_comparison_keywords(query):
+       return ("BLOCKED_INTENT", None)
+   return ("ORION_EXPLAIN", query)
+The remaining pass-through allows a single turn to reset and re-engage.
+
+BLOCKED_INTENT: The Comparison Guard
+This is a smart defensive pattern. Here is why it matters:
+Without the guard
+With the guard
+"Compare Orion ingestion to batch ETL" gets routed to ORION_EXPLAIN
+Same query hits BLOCKED_INTENT
+FAISS retrieves Orion ingestion chunks
+System returns a clear, controlled response
+Model hallucinates a comparison with no grounding
+No hallucination possible
+
+Response template for BLOCKED_INTENT:
+"Comparison queries are not supported in this version.
+I can explain individual Orion topics in depth.
+Would you like me to explain [detected topic] instead?"
+This is better than a hard wall because it redirects the user into a supported pattern.
+Keyword list to maintain:
+python
+COMPARISON_KEYWORDS = [
+   "compare", "vs", "versus", "difference between",
+   "similar to", "how does it differ", "better than",
+   "worse than", "pros and cons", "tradeoffs between"
+]
+Keep this list explicit and reviewable. Do not use fuzzy matching here. False positives (blocking legitimate explain queries) are worse than false negatives (letting a rare comparison slip through to ORION_EXPLAIN, where it will just get an incomplete answer).
+
+Context System Analysis
+Topic Context: Minimal and Sufficient
+Your specification aligns perfectly with the memory system you defined earlier:
+python
+topic_context = {
+   "current_topic": "ingestion",  # last identified Orion domain
+   "turn_count": 2,               # turns since topic was set
+   "source": "explicit"           # or "inferred"
+}
+Lifecycle:
+Event
+Action
+New query classified as ORION_EXPLAIN
+Extract topic, update current_topic if changed
+Follow-up with no explicit topic
+Retain current_topic, increment turn_count
+turn_count exceeds 3
+Optional: flag as potentially stale (do not auto-clear)
+RESET_CONTEXT fires
+Clear entirely
+
+Topic extraction for MVP: Since your JSON data has a defined schema with Orion domains (ingestion, analytics, architecture, KPIs, etc.), you can extract topics by matching query terms against your known domain list. No NLP model needed.
+python
+ORION_DOMAINS = [
+   "ingestion", "analytics", "architecture", "KPIs",
+   "metrics", "LOS", "pipeline", "data model", ...
+]
+
+
+
+def extract_topic(query):
+   for domain in ORION_DOMAINS:
+       if domain.lower() in query.lower():
+           return domain
+   return None  # no explicit topic detected, retain previous
+
+Intent Context: My Recommendation
+You marked this as optional. I agree, but here is the one scenario where it earns its keep:
+Turn 1: "Explain Orion ingestion" → ORION_EXPLAIN
+Turn 2: "Why?"
+Without intent context, Turn 2 is ambiguous. "Why?" could mean:
+"Why does ingestion work that way?" (deepening)
+"Why did you give me that answer?" (meta)
+With last_intent: ORION_EXPLAIN stored, you can confidently route "Why?" as a progressive deepening of the current topic. The cost is one extra field in your state object. I would include it.
+python
+context = {
+   "topic": "ingestion",
+   "last_intent": "ORION_EXPLAIN",
+   "turn_count": 1
+}
+
+Full MVP State Machine
+Combining your memory system and intent logic, here is the complete state machine:
+                   ┌─────────────────────────┐
+                   │      USER QUERY         │
+                   └────────────┬────────────┘
+                                │
+                                v
+                   ┌─────────────────────────┐
+                   │   INTENT CLASSIFICATION  │
+                   │  (deterministic, no LLM) │
+                   └────────────┬────────────┘
+                                │
+             ┌──────────────────┼──────────────────┐
+             │                  │                   │
+             v                  v                   v
+    RESET_CONTEXT        BLOCKED_INTENT      ORION_EXPLAIN
+             │                  │                   │
+             v                  v                   v
+    Clear topic_context   Return block       Extract topic
+    Clear conv_window     message +           │
+    Process remainder     redirect offer      v
+             │                              Update topic_context
+             │                                   │
+             v                                   v
+    ┌────────────────┐                  ┌────────────────┐
+    │  ORION_EXPLAIN  │                  │ Enrich query   │
+    │  (fresh start)  │                  │ with topic     │
+    └───────┬────────┘                  └───────┬────────┘
+            │                                    │
+            └──────────────┬─────────────────────┘
+                           │
+                           v
+                  ┌─────────────────┐
+                  │  FAISS Retrieval │
+                  └────────┬────────┘
+                           │
+                           v
+                  ┌─────────────────┐
+                  │ Assemble Prompt  │
+                  │ + Conv Window    │
+                  └────────┬────────┘
+                           │
+                           v
+                  ┌─────────────────┐
+                  │ LLaMA {MAC_ADDRESS}    │
+                  └────────┬────────┘
+                           │
+                           v
+                  ┌─────────────────┐
+                  │ Response + State │
+                  │ Update           │
+                  └─────────────────┘
+
+What You Do NOT Need (Confirmed Exclusions for MVP)
+Excluded Component
+Why
+LLM-based intent classification
+Keyword matching is sufficient for 3 branches
+Deep-dive vs explain intent split
+One intent (ORION_EXPLAIN) handles both via retrieval depth
+Analytics vs implementation split
+Single brain, single retrieval path
+Multi-brain routing
+Only Orion Knowledge Brain exists
+Confidence scoring on intents
+Deterministic rules have no confidence to score
+Intent history beyond last turn
+Over-engineering for 4 patterns
+
+
+Summary
+Component
+MVP Implementation
+Complexity
+Intent Detection
+3-branch keyword matching
+Minimal
+Topic Context
+Single-field state with turn counter
+Minimal
+Intent Context
+Optional single field (last_intent)
+Trivial
+Reset Handling
+Clear all state, re-process remainder
+Simple
+Comparison Blocking
+Keyword guard with redirect
+Simple
+
+This is production-viable, testable, and leaves you a clean upgrade path to multi-brain and LLM-based classification later without rearchitecting.
+
+
+
+Confirmed Stack:
+
+Component               Decision
+Inference Engine        vLLM (GPU)
+Model Precision         INT4 AWQ (fits 12 GB VRAM) (Activation-aware Weight Quantization)
+Quantization Library    autoawq
+Embedding Model         gte-base-en-v1.5 (runs on CPU)
+Vector Store            FAISS (CPU)
+LLM Client              openai (vLLM's OpenAI-compatible API)
+

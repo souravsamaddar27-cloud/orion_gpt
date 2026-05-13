@@ -1,0 +1,52 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# --- Virtual env (recreated via setup.ps1 / requirements.txt) ---
+.venv/
+venv/
+env/
+
+# --- Test & type caches ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+
+# --- Secrets / local config ---
+.env
+.env.*
+!.env.example
+
+# --- Logs / scratch ---
+logs/
+*.log
+render_check.txt
+
+# --- Generated RAG artifacts (rebuildable from source data) ---
+data/chunks.json
+data/faiss.index
+data/faiss_meta.json
+
+# --- Business data: not committed. Teammates receive it out-of-band. ---
+# The sample schema at plan/entity_template.json is a safe stand-in for the pipeline.
+data/orion_data.json
+data/raw/
+# --- HuggingFace / torch caches (rarely inside repo, but guard anyway) ---
+.cache/
+huggingface/
